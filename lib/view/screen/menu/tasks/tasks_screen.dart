@@ -1,0 +1,113 @@
+// ignore_for_file: deprecated_member_use
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:worksentry/controller/ui/tasks/tasks_controller.dart';
+import 'package:worksentry/controller/ui/theme/theme_controller.dart';
+import 'package:worksentry/view/utils/app_color.dart';
+import 'package:worksentry/view/utils/app_string.dart';
+import 'package:worksentry/view/utils/widgets/common_padding.dart';
+
+import 'widgets/add_task_bar.dart';
+import 'widgets/task_group_section.dart';
+import 'widgets/tasks_category_toggle.dart';
+import 'widgets/tasks_header.dart';
+import 'widgets/tasks_time_filter_bar.dart';
+
+class TasksScreen extends StatelessWidget {
+  const TasksScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final TasksController controller = Get.isRegistered<TasksController>()
+        ? Get.find<TasksController>()
+        : Get.put(TasksController());
+    final ThemeController themeController = Get.find<ThemeController>();
+
+    return CommonPadding(
+      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+      child: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Top App Bar Header
+            const TasksHeader(),
+
+            const SizedBox(height: 20),
+
+            taskScreenData(themeController, controller),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Widget taskScreenData(
+  ThemeController themeController,
+  TasksController controller,
+) {
+  return Column(
+    children: [
+      // Greeting Summary Header: Keep work moving
+      Obx(() {
+        final bool isDark = themeController.isDarkMode.value;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              AppString.keepWorkMoving,
+              style: TextStyle(
+                fontSize: Get.width * 0.075,
+                fontWeight: FontWeight.w800,
+                color: AppColor.getTitleTextColor(isDark),
+                letterSpacing: -0.5,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              AppString.tasksSummarySub,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                color: AppColor.getSubtitleTextColor(isDark),
+              ),
+            ),
+          ],
+        );
+      }),
+
+      const SizedBox(height: 20),
+
+      // Tasks vs Issues Category Toggle
+      const TasksCategoryToggle(),
+
+      const SizedBox(height: 14),
+
+      // Time Filter Bar (All, Today, Overdue, Tomorrow, This week)
+      const TasksTimeFilterBar(),
+
+      const SizedBox(height: 20),
+
+      // Add Task Button, Add Task List link, Download icon & Search Field
+      const AddTaskBarSection(),
+
+      const SizedBox(height: 24),
+
+      // Task Group Sections List
+      Obx(() {
+        final groups = controller.filteredTaskGroups;
+        return Column(
+          children: groups.map<Widget>((group) {
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12.0),
+              child: TaskGroupSection(group: group),
+            );
+          }).toList(),
+        );
+      }),
+
+      const SizedBox(height: 16),
+    ],
+  );
+}

@@ -1,0 +1,147 @@
+// ignore_for_file: deprecated_member_use
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:worksentry/controller/ui/theme/theme_controller.dart';
+import 'package:worksentry/view/utils/app_color.dart';
+
+class CommonHeader extends StatelessWidget {
+  final String title;
+  final VoidCallback? onNotificationTap;
+  final VoidCallback? onProfileTap;
+  final VoidCallback? onBackTap;
+  final String notificationBadgeCount;
+  final String profileInitials;
+  final bool showThemeToggle;
+  final bool showBackButton;
+
+  const CommonHeader({
+    super.key,
+    required this.title,
+    this.onNotificationTap,
+    this.onProfileTap,
+    this.onBackTap,
+    this.notificationBadgeCount = '99+',
+    this.profileInitials = 'SS',
+    this.showThemeToggle = false,
+    this.showBackButton = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeController themeController = Get.find<ThemeController>();
+
+    return Obx(() {
+      final bool isDark = themeController.isDarkMode.value;
+
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              if (showBackButton) ...[
+                IconButton(
+                  onPressed: onBackTap ?? () => Get.back(),
+                  icon: Icon(
+                    Icons.chevron_left_rounded,
+                    color: AppColor.getTitleTextColor(isDark),
+                    size: 28,
+                  ),
+                  constraints: const BoxConstraints(),
+                  padding: const EdgeInsets.only(right: 8),
+                ),
+              ],
+              Text(
+                title,
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: AppColor.getTitleTextColor(isDark),
+                  letterSpacing: -0.3,
+                ),
+              ),
+            ],
+          ),
+
+          Row(
+            children: [
+              // Theme Toggle Button (Only displayed when showThemeToggle = true)
+              if (showThemeToggle)
+                IconButton(
+                  onPressed: themeController.toggleTheme,
+                  icon: Icon(
+                    isDark
+                        ? Icons.light_mode_rounded
+                        : Icons.dark_mode_rounded,
+                    color: AppColor.getTitleTextColor(isDark),
+                    size: 22,
+                  ),
+                ),
+
+              // Notification Bell Icon with Badge
+              Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  IconButton(
+                    onPressed: onNotificationTap ?? () {},
+                    icon: Icon(
+                      Icons.notifications_none_rounded,
+                      color: AppColor.getTitleTextColor(isDark),
+                      size: 24,
+                    ),
+                  ),
+                  if (notificationBadgeCount.isNotEmpty)
+                    Positioned(
+                      right: 6,
+                      top: 6,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 5,
+                          vertical: 1.5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColor.errorRed,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          notificationBadgeCount,
+                          style: const TextStyle(
+                            fontSize: 9,
+                            fontWeight: FontWeight.bold,
+                            color: AppColor.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+
+              const SizedBox(width: 4),
+
+              // Circle Profile Avatar
+              GestureDetector(
+                onTap: onProfileTap,
+                child: Container(
+                  width: 38,
+                  height: 38,
+                  decoration: const BoxDecoration(
+                    color: AppColor.primaryButton,
+                    shape: BoxShape.circle,
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    profileInitials,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: AppColor.white,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      );
+    });
+  }
+}
