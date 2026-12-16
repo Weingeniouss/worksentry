@@ -21,7 +21,7 @@ class HomeScreen extends StatelessWidget {
     }
 
     return CommonPadding(
-      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+      padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 12.0),
       child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: Column(

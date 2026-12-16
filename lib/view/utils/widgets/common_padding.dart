@@ -8,7 +8,7 @@ class CommonPadding extends StatelessWidget {
   const CommonPadding({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+    this.padding = const EdgeInsets.symmetric(horizontal: 14.0, vertical: 12.0),
   });
 
   @override
