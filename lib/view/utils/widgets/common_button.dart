@@ -19,12 +19,12 @@ class CommonButton extends StatelessWidget {
     required this.text,
     required this.onPressed,
     this.backgroundColor = AppColor.primaryButton,
-    this.textColor = AppColor.buttonText,
+    this.textColor = AppColor.white,
     this.width = double.infinity,
     this.height = 52.0,
     this.borderRadius = 12.0,
     this.fontSize = 16.0,
-    this.fontWeight = FontWeight.w600,
+    this.fontWeight = FontWeight.w700,
     this.isLoading = false,
   });
 
@@ -38,6 +38,7 @@ class CommonButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundColor,
           disabledBackgroundColor: backgroundColor.withValues(alpha: 0.6),
+          foregroundColor: textColor,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(borderRadius),

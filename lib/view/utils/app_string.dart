@@ -294,6 +294,243 @@ class AppString {
   static const String approveBtn = 'Approve';
   static const String rejectBtn = 'Reject';
 
+  // Productivity Report Strings
+  static const String productivityReportTitle = 'Productivity';
+  static const String memberProductivityTitle = 'Member productivity';
+  static const String perDepartment = 'Per department';
+  static const String perMember = 'Per member';
+  static const String dec4Filters = 'Dec 4 · Filters';
+  static const String workingTimeLabel = 'WORKING TIME';
+  static const String workingTimeVal = '100h 57m';
+  static const String timePerDayHeader = 'Time per day';
+  static const String chartTab = 'Chart';
+  static const String tableTab = 'Table';
+  static const String dec4Label = 'Dec 4';
+  static const String productiveLabel = 'Productive';
+  static const String productiveVal = '62h 28m';
+  static const String nonProductiveLabel = 'Non-productive';
+  static const String nonProductiveVal = '0h 03m';
+  static const String neutralLabel = 'Neutral';
+  static const String neutralVal = '21h 17m';
+  static const String inactiveLabel = 'Inactive';
+  static const String inactiveVal = '17h 09m';
+  static const String productiveAppsHeader = 'Productive apps · 19 apps';
+  static const String viewAll19Link = 'View all 19';
+  static const String nonProductiveAppsHeader = 'Non-productive apps · 2 apps';
+  static const String neutralAppsHeader = 'Neutral apps · 56 apps';
+
+  // Tracked Hours Screen Strings
+  static const String trackedHoursTitle = 'Tracked hours';
+  static const String trackedAmountTitle = 'Tracked amount';
+  static const String hoursTab = 'Hours';
+  static const String amountTab = 'Amount';
+  static const String byDayLoggedHours = 'By day · Logged hours';
+  static const String totalsHeader = 'TOTALS';
+  static const String totalMemberLabel = 'Member';
+  static const String totalProjectLabel = 'Project';
+  static const String totalLabel = 'Total';
+
+  // Activity Level Report Strings
+  static const String activityByProjectTitle = 'Activity by project';
+  static const String activityByMemberTitle = 'Activity by member';
+  static const String projectsTab = 'Projects';
+  static const String membersTab = 'Members';
+  static const String searchMembersHint = 'Search members';
+  static const String averageLabel = 'Average';
+
+  // Apps & Websites Report Strings
+  static const String appsAndWebsitesTitle = 'Apps & websites';
+  static const String searchAppsProjectsMembersHint =
+      'Search apps, projects or members';
+  static const String productivityLabel = 'Productivity';
+  static const String durationLabelText = 'Duration';
+
+  // Login Activities Report Strings
+  static const String loginActivitiesTitle = 'Login activities';
+  static const String searchMemberIpPlaceHint = 'Search member, IP or place';
+  static const String ipAddressLabel = 'IP address';
+  static const String appVersionLabel = 'App version';
+  static const String locationLabel = 'Location';
+  static const String timeLabel = 'Time';
+
+  // Screenshots Report Strings
+  static const String screenshotsTitle = 'Screenshots';
+  static const String filtersLabel = 'Filters';
+  static const String manualTimeRequestsLink = 'Manual time requests';
+  static const String every10MinTab = 'Every 10 min';
+  static const String allScreenshotsTab = 'All screenshots';
+  static const String exportAllLink = 'Export all';
+  static const String captureUnavailable = 'Capture unavailable';
+  static const String idleTimeStatus = 'Idle time';
+  static const String timelineContinuesNote = 'Timeline continues at 16:20';
+
+  // Designations Screen Strings
+  static const String designationsTitle = 'Designations';
+  static const String addDesignationBtn = '+ Add designation';
+  static const String searchDesignationsHint = 'Search designations';
+  static const String membersLabel = 'Members';
+  static const String addPeople = 'Add people';
+  static const String notVisible = 'Not visible';
+
+  // Add Designation Form Strings
+  static const String addDesignationTitle = 'Add designation';
+  static const String nameReq = 'Name *';
+  static const String designationNameHint = 'e.g. Software Engineer';
+  static const String designationNameError = 'Enter a designation name';
+  static const String descriptionLabel = 'Description';
+  static const String optionalHint = 'Optional';
+
+  // Breaks Screen Strings
+  static const String breaksTitle = 'Breaks';
+  static const String addBreakBtn = '+ Add break';
+  static const String searchBreaksHint = 'Search breaks';
+  static const String typeReq = 'Type *';
+  static const String paid = 'Paid';
+  static const String unpaid = 'Unpaid';
+  static const String breakNameHint = 'e.g. Lunch';
+  static const String breakNameError = 'Enter a break name';
+  static const String addBreakTitle = 'Add break';
+
+  // Support & Tickets Screen Strings
+  static const String supportAndTicketsTitle = 'Support & tickets';
+  static const String searchSupportTicketsHint = 'Search support tickets';
+  static const String createTicketBtn = '+ Create ticket';
+  static const String noTicketsTheseDaysTitle = 'No tickets on these days';
+  static const String noTicketsTheseDaysSub =
+      'Pick other dates, or create a ticket if you need help.';
+  static const String supportWheneverHeader = 'Support, whenever you need it';
+  static const String supportWheneverSub =
+      'We are available 24/7 to solve issues and answer your questions.';
+
+  // Create Ticket Form Strings
+  static const String createTicketTitle = 'Create ticket';
+  static const String createTicketSub =
+      'Our team answers by email, usually within a working day.';
+  static const String subjectReq = 'Subject *';
+  static const String subjectHint =
+      'e.g. Screenshots stopped on one computer';
+  static const String subjectError = 'Enter a subject';
+  static const String chooseTypeHint = 'Choose a type';
+  static const String operatingSystem = 'Operating system';
+  static const String chooseSystemHint = 'Choose a system';
+  static const String ticketDescriptionReq = 'Description *';
+  static const String ticketDescriptionHint =
+      'What happened, what you expected, and the steps to see it.';
+  static const String addAttachmentsLink = 'Add attachments';
+  static const String attachmentsNote =
+      'Screenshots (JPG, PNG) or the desktop app’s report log (JSON). 10 MB in total.';
+
+  // Holidays Screen Strings
+  static const String holidaysTitle = 'Holidays';
+  static const String holidayCalendarTitle = 'Holiday calendar';
+  static const String listTab = 'List';
+  static const String calendarTab = 'Calendar';
+  static const String addHolidayBtn = '+ Add holiday';
+  static const String searchHolidaysHint = 'Search holidays';
+  static const String noHolidaysInDatesTitle = 'No holidays in these dates';
+  static const String noHolidaysInDatesSub =
+      'Add the days your company is closed.';
+  static const String monthTab = 'Month';
+  static const String yearTab = 'Year';
+  static const String todayLink = 'Today';
+
+  // Add Holiday Form Strings
+  static const String addHolidayTitle = 'Add holiday';
+  static const String holidayType = 'Holiday';
+  static const String memorialDayType = 'Memorial day';
+  static const String holidayNameHint = 'e.g. New Year\'s Day';
+  static const String holidayNameError = 'Enter a name';
+  static const String datesReq = 'Dates *';
+  static const String selectDateRangeHint = 'Select date range';
+  static const String appliesToLabel = 'Applies to';
+  static const String wholeWorkspace = 'Whole workspace';
+  static const String selectedTeams = 'Selected teams';
+  static const String nonWorkingDayCheckbox = 'Non-working day';
+  static const String nonWorkingDayNote =
+      'Members are not expected to work. Work on this day can earn comp-off, depending on the Attendance settings.';
+  static const String messageLabel = 'Message';
+  static const String messageHint = 'e.g. Happy New Year from all of us!';
+
+  // People & Teams Screen Strings
+  static const String peopleTitle = 'People';
+  static const String activeTab = 'Active';
+  static const String inactiveTab = 'Inactive';
+  static const String addPeopleBtn = '+ Add people';
+  static const String inviteByEmailLink = 'Invite by email →';
+  static const String addWithFullDetailsLink = 'Add with full details →';
+  static const String bulkInviteFromFileLink = 'Bulk invite from a file →';
+  static const String roleAndDepartment = 'Role & department';
+  static const String contactLabel = 'Contact';
+  static const String billRateLabel = 'Bill rate';
+  static const String projectsLabel = 'Projects';
+
+  // Invite Person Form Strings
+  static const String invitePersonTitle = 'Invite person';
+  static const String invitePersonSub =
+      'They get an email with a link to join this workspace.';
+  static const String firstNameError = 'First name is required';
+  static const String enterLastNameHint = 'Enter last name';
+  static const String employee = 'Employee';
+  static const String roleSubNote = 'Employee unless you choose another role.';
+  static const String sendInviteBtn = 'Send invite';
+
+  // Add Person Form Strings
+  static const String addPersonTitle = 'Add person';
+  static const String personalHeader = 'Personal';
+  static const String personalSub =
+      'Their name and how to reach them. The email is where the invite goes.';
+  static const String enterEmailHint = 'Enter email';
+  static const String phoneLabel = 'Phone';
+  static const String phoneCodeHint = '+91';
+
+  // Teams Screen Strings
+  static const String teamsTitle = 'Teams';
+  static const String searchTeamsPeopleHint = 'Search teams or people';
+  static const String noTeamsYetTitle = 'No teams yet';
+  static const String noTeamsYetSub =
+      'Group people who work together. Teams can be used to filter reports and to set team holidays.';
+  static const String addTeamBtn = '+ Add team';
+
+  // Team Overview Screen Strings
+  static const String teamOverviewTitle = 'Team overview';
+  static const String mondayDec7Sub = 'Monday, December 7, 2026 · All teams';
+  static const String allTeamsHeader = 'All teams';
+  static const String dec7th2026Header = 'December 7th, 2026';
+  static const String adminRoleHeader = 'Admin';
+  static const String welcomeSurbhiSub = 'Welcome, Surbhi Soni';
+  static const String currentTimeSub = '12:41 PM';
+  static const String dec2026Month = 'Dec 2026';
+  static const String thisMonthBilling = 'This month billing';
+  static const String lastInvoicePaid = 'Last invoice paid';
+  static const String todayHeader = 'Today';
+  static const String yesterdayHeader = 'Yesterday';
+  static const String thisWeekHeader = 'This week';
+  static const String lastWeekHeader = 'Last week';
+  static const String activeProjectsLabel = 'Active projects';
+  static const String topPerformersHeader = 'Top performers';
+  static const String leastPerformersHeader = 'Least performers';
+  static const String ongoingProjectsTasksHeader = 'Ongoing projects & tasks';
+  static const String leaveRequestsHeader = 'Leave requests';
+  static const String zeroPending = '0 pending';
+  static const String noPendingRequestsText = 'No pending requests';
+  static const String newLeaveRequestsShowHere =
+      'New leave requests show here.';
+  static const String comparisonHeader = 'Comparison';
+  static const String todayVsYesterdaySub = 'Today vs yesterday';
+  static const String billableHoursLabel = 'Billable hours';
+  static const String timeSpentHeader = 'Time spent';
+  static const String tasksAppsSub = 'Tasks / Apps';
+  static const String deadlinesHeader = 'Deadlines';
+  static const String deadlinesSubText = 'Missed 575 · Approaching 12';
+  static const String recentScreenshotsHeader = 'Recent screenshots';
+  static const String supportHeader = 'Support';
+  static const String openATicketLink = 'Open a ticket';
+  static const String adminEmployeeStats = 'Admin 4 Employee 19';
+  static const String desktopAppHeader = 'Desktop app';
+  static const String desktopAppSub =
+      'Members track time with the desktop app.';
+  static const String downloadLink = 'Download';
+
   // Bottom Navigation Labels
   static const String navHome = 'Home';
   static const String navAttendance = 'Attendance';

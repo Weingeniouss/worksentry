@@ -4,9 +4,28 @@ import 'package:worksentry/view/screen/credential/signup_screen.dart';
 import 'package:worksentry/view/screen/menu/home/leave/leave_screen.dart';
 import 'package:worksentry/view/screen/menu/home/manual_time/add_manual_time/add_manual_time_screen.dart';
 import 'package:worksentry/view/screen/menu/home/manual_time/manual_time_screen.dart';
+import 'package:worksentry/view/screen/menu/home/team_overview/team_overview_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/breaks/add_break/add_break_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/breaks/breaks_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/designations/add_designation/add_designation_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/designations/designations_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/holidays/add_holiday/add_holiday_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/holidays/holidays_screen.dart';
 import 'package:worksentry/view/screen/menu/profile/invoices/invoices_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/people_teams/add_person_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/people_teams/invite_person_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/people_teams/people_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/people_teams/teams_screen.dart';
 import 'package:worksentry/view/screen/menu/profile/projects/new_project/new_project_screen.dart';
 import 'package:worksentry/view/screen/menu/profile/projects/projects_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/support_tickets/create_ticket/create_ticket_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/support_tickets/support_tickets_screen.dart';
+import 'package:worksentry/view/screen/menu/reports/activity_level/activity_level_screen.dart';
+import 'package:worksentry/view/screen/menu/reports/apps_and_websites/apps_and_websites_screen.dart';
+import 'package:worksentry/view/screen/menu/reports/login_activities/login_activities_screen.dart';
+import 'package:worksentry/view/screen/menu/reports/productivity/productivity_report_screen.dart';
+import 'package:worksentry/view/screen/menu/reports/screenshots/screenshots_screen.dart';
+import 'package:worksentry/view/screen/menu/reports/tracked_hours/tracked_hours_screen.dart';
 import 'package:worksentry/view/screen/splash/splash_screen.dart';
 import 'package:worksentry/view/utils/bottom/main_menu_screen.dart';
 import 'app_routes.dart';
@@ -58,6 +77,82 @@ class AppPages {
     GetPage(
       name: AppRoutes.leave,
       page: () => const LeaveScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.productivityReport,
+      page: () => const ProductivityReportScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.trackedHours,
+      page: () => const TrackedHoursScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.activityLevelReport,
+      page: () => const ActivityLevelScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.appsAndWebsitesReport,
+      page: () => const AppsAndWebsitesScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.loginActivitiesReport,
+      page: () => const LoginActivitiesScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.screenshotsReport,
+      page: () => const ScreenshotsScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.designations,
+      page: () => const DesignationsScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.addDesignation,
+      page: () => const AddDesignationScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.breaks,
+      page: () => const BreaksScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.addBreak,
+      page: () => const AddBreakScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.supportTickets,
+      page: () => const SupportTicketsScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.createTicket,
+      page: () => const CreateTicketScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.holidays,
+      page: () => const HolidaysScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.addHoliday,
+      page: () => const AddHolidayScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.people,
+      page: () => const PeopleScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.invitePerson,
+      page: () => const InvitePersonScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.addPerson,
+      page: () => const AddPersonScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.teams,
+      page: () => const TeamsScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.teamOverview,
+      page: () => const TeamOverviewScreen(),
     ),
   ];
 }

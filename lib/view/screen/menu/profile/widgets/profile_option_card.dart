@@ -26,6 +26,7 @@ class ProfileOptionCard extends StatelessWidget {
       return GestureDetector(
         onTap: onTap,
         child: Container(
+          width: double.infinity,
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             color: AppColor.getCardColor(isDark),

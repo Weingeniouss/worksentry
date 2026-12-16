@@ -8,6 +8,10 @@ class HomeController extends GetxController {
     currentNavIndex.value = index;
   }
 
+  void onTeamOverviewTap() {
+    Get.toNamed(AppRoutes.teamOverview);
+  }
+
   void onManualTimeTap() {
     Get.toNamed(AppRoutes.manualTime);
   }

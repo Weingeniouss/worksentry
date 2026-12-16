@@ -10,4 +10,23 @@ abstract class AppRoutes {
   static const manualTime = '/manual_time';
   static const addManualTime = '/add_manual_time';
   static const leave = '/leave';
+  static const productivityReport = '/productivity_report';
+  static const trackedHours = '/tracked_hours';
+  static const activityLevelReport = '/activity_level_report';
+  static const appsAndWebsitesReport = '/apps_and_websites_report';
+  static const loginActivitiesReport = '/login_activities_report';
+  static const screenshotsReport = '/screenshots_report';
+  static const designations = '/designations';
+  static const addDesignation = '/add_designation';
+  static const breaks = '/breaks';
+  static const addBreak = '/add_break';
+  static const supportTickets = '/support_tickets';
+  static const createTicket = '/create_ticket';
+  static const holidays = '/holidays';
+  static const addHoliday = '/add_holiday';
+  static const people = '/people';
+  static const invitePerson = '/invite_person';
+  static const addPerson = '/add_person';
+  static const teams = '/teams';
+  static const teamOverview = '/team_overview';
 }

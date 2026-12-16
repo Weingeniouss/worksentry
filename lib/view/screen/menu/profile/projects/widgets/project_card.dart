@@ -26,6 +26,7 @@ class ProjectCard extends StatelessWidget {
       return GestureDetector(
         onTap: onTap,
         child: Container(
+          width: double.infinity,
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             color: AppColor.getCardColor(isDark),
@@ -51,12 +52,16 @@ class ProjectCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    project.name,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: AppColor.getTitleTextColor(isDark),
+                  Expanded(
+                    child: Text(
+                      project.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: AppColor.getTitleTextColor(isDark),
+                      ),
                     ),
                   ),
                   Icon(
@@ -73,12 +78,14 @@ class ProjectCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    AppString.timeTrackedTodayLabel,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w400,
-                      color: AppColor.getSubtitleTextColor(isDark),
+                  Expanded(
+                    child: Text(
+                      AppString.timeTrackedTodayLabel,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w400,
+                        color: AppColor.getSubtitleTextColor(isDark),
+                      ),
                     ),
                   ),
                   Text(
@@ -98,12 +105,14 @@ class ProjectCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    AppString.shareOfTrackedTimeLabel,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w400,
-                      color: AppColor.getSubtitleTextColor(isDark),
+                  Expanded(
+                    child: Text(
+                      AppString.shareOfTrackedTimeLabel,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w400,
+                        color: AppColor.getSubtitleTextColor(isDark),
+                      ),
                     ),
                   ),
                   Text(

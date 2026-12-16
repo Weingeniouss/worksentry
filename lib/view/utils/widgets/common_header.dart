@@ -36,33 +36,44 @@ class CommonHeader extends StatelessWidget {
       return Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Row(
-            children: [
-              if (showBackButton) ...[
-                IconButton(
-                  onPressed: onBackTap ?? () => Get.back(),
-                  icon: Icon(
-                    Icons.chevron_left_rounded,
-                    color: AppColor.getTitleTextColor(isDark),
-                    size: 28,
+          // Left Section: Back Button + Responsive Title
+          Expanded(
+            child: Row(
+              children: [
+                if (showBackButton) ...[
+                  IconButton(
+                    onPressed: onBackTap ?? () => Get.back(),
+                    icon: Icon(
+                      Icons.chevron_left_rounded,
+                      color: AppColor.getTitleTextColor(isDark),
+                      size: 28,
+                    ),
+                    constraints: const BoxConstraints(),
+                    padding: const EdgeInsets.only(right: 6),
                   ),
-                  constraints: const BoxConstraints(),
-                  padding: const EdgeInsets.only(right: 8),
+                ],
+                Expanded(
+                  child: Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      color: AppColor.getTitleTextColor(isDark),
+                      letterSpacing: -0.3,
+                    ),
+                  ),
                 ),
               ],
-              Text(
-                title,
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                  color: AppColor.getTitleTextColor(isDark),
-                  letterSpacing: -0.3,
-                ),
-              ),
-            ],
+            ),
           ),
 
+          const SizedBox(width: 8),
+
+          // Right Section: Theme Toggle, Notifications, Profile Circle
           Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
               // Theme Toggle Button (Only displayed when showThemeToggle = true)
               if (showThemeToggle)

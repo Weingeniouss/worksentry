@@ -60,7 +60,9 @@ class ProfileScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w700,
-              color: AppColor.getTitleTextColor(themeController.isDarkMode.value),
+              color: AppColor.getTitleTextColor(
+                themeController.isDarkMode.value,
+              ),
             ),
           ),
         ),
@@ -91,7 +93,9 @@ class ProfileScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w700,
-              color: AppColor.getTitleTextColor(themeController.isDarkMode.value),
+              color: AppColor.getTitleTextColor(
+                themeController.isDarkMode.value,
+              ),
             ),
           ),
         ),

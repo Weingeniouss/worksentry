@@ -37,7 +37,9 @@ class LeaveSegmentToggle extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? AppColor.getCardColor(isDark)
+                        ? (isDark
+                            ? AppColor.primaryButton
+                            : AppColor.getCardColor(isDark))
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(10),
                     boxShadow: isSelected
@@ -59,7 +61,7 @@ class LeaveSegmentToggle extends StatelessWidget {
                       fontSize: 14,
                       fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                       color: isSelected
-                          ? AppColor.primaryButton
+                          ? (isDark ? AppColor.white : AppColor.primaryButton)
                           : AppColor.getSubtitleTextColor(isDark),
                     ),
                   ),

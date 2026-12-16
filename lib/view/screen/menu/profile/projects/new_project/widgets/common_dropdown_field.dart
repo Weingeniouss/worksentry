@@ -8,6 +8,7 @@ class CommonDropdownField extends StatelessWidget {
   final String label;
   final String valueText;
   final String hintText;
+  final String? helperText;
   final VoidCallback onTap;
 
   const CommonDropdownField({
@@ -15,6 +16,7 @@ class CommonDropdownField extends StatelessWidget {
     required this.label,
     required this.valueText,
     required this.hintText,
+    this.helperText,
     required this.onTap,
   });
 
@@ -84,6 +86,16 @@ class CommonDropdownField extends StatelessWidget {
               ),
             ),
           ),
+          if (helperText != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              helperText!,
+              style: TextStyle(
+                fontSize: 12,
+                color: AppColor.getSubtitleTextColor(isDark),
+              ),
+            ),
+          ],
         ],
       );
     });

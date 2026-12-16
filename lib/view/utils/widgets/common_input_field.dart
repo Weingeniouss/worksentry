@@ -12,6 +12,7 @@ class CommonInputField extends StatelessWidget {
   final Widget? suffixIcon;
   final TextInputType keyboardType;
   final String? helperText;
+  final Color? borderColor;
   final ValueChanged<String>? onChanged;
 
   const CommonInputField({
@@ -23,6 +24,7 @@ class CommonInputField extends StatelessWidget {
     this.suffixIcon,
     this.keyboardType = TextInputType.text,
     this.helperText,
+    this.borderColor,
     this.onChanged,
   });
 
@@ -32,6 +34,8 @@ class CommonInputField extends StatelessWidget {
 
     return Obx(() {
       final bool isDark = themeController.isDarkMode.value;
+      final Color activeBorderColor =
+          borderColor ?? AppColor.getInputBorderColor(isDark);
 
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,14 +88,14 @@ class CommonInputField extends StatelessWidget {
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(
-                    color: AppColor.getInputBorderColor(isDark),
+                    color: activeBorderColor,
                     width: 1.0,
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(
-                    color: AppColor.primaryButton,
+                  borderSide: BorderSide(
+                    color: borderColor ?? AppColor.primaryButton,
                     width: 1.5,
                   ),
                 ),

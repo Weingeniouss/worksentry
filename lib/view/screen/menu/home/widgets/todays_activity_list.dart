@@ -12,7 +12,9 @@ class TodaysActivityList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final HomeController controller = Get.find<HomeController>();
+    final HomeController controller = Get.isRegistered<HomeController>()
+        ? Get.find<HomeController>()
+        : Get.put(HomeController());
     final ThemeController themeController = Get.find<ThemeController>();
 
     return Obx(() {
@@ -34,7 +36,7 @@ class TodaysActivityList extends StatelessWidget {
                 ),
               ),
               GestureDetector(
-                onTap: controller.onViewAllActivity,
+                onTap: controller.onTeamOverviewTap,
                 child: const Text(
                   AppString.viewAll,
                   style: TextStyle(
@@ -56,7 +58,7 @@ class TodaysActivityList extends StatelessWidget {
             assetPath: AppIcon.profile,
             fallbackIcon: Icons.person_outline_rounded,
             isDark: isDark,
-            onTap: () {},
+            onTap: controller.onTeamOverviewTap,
           ),
 
           const SizedBox(height: 12),
@@ -68,7 +70,7 @@ class TodaysActivityList extends StatelessWidget {
             assetPath: AppIcon.profile,
             fallbackIcon: Icons.person_outline_rounded,
             isDark: isDark,
-            onTap: () {},
+            onTap: controller.onTeamOverviewTap,
           ),
 
           const SizedBox(height: 12),
@@ -80,7 +82,7 @@ class TodaysActivityList extends StatelessWidget {
             assetPath: AppIcon.reports,
             fallbackIcon: Icons.bar_chart_rounded,
             isDark: isDark,
-            onTap: () {},
+            onTap: controller.onTeamOverviewTap,
           ),
         ],
       );

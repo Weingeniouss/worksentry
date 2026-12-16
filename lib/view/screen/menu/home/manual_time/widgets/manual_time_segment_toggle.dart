@@ -59,7 +59,7 @@ class ManualTimeSegmentToggle extends StatelessWidget {
                       fontSize: 14,
                       fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                       color: isSelected
-                          ? AppColor.primaryButton
+                          ? (isDark ? AppColor.white : AppColor.primaryButton)
                           : AppColor.getSubtitleTextColor(isDark),
                     ),
                   ),
