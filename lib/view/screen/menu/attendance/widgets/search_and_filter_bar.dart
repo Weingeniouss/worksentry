@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:worksentry/controller/ui/attendance/attendance_controller.dart';
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/utils/app_color.dart';
+import 'package:worksentry/view/utils/app_icon.dart';
 import 'package:worksentry/view/utils/app_string.dart';
 
 class SearchAndFilterBar extends StatelessWidget {
@@ -28,7 +29,7 @@ class SearchAndFilterBar extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: isDark ? AppColor.successGreen : const Color(0xFF059669),
+                  color: isDark ? AppColor.successGreen : AppColor.greenText,
                 ),
               ),
               GestureDetector(
@@ -79,13 +80,13 @@ class SearchAndFilterBar extends StatelessWidget {
                   color: AppColor.getInputHintColor(isDark),
                 ),
                 prefixIcon: Icon(
-                  Icons.search_rounded,
+                  AppIcon.search,
                   color: AppColor.getInputHintColor(isDark),
                   size: 22,
                 ),
                 suffixIcon: IconButton(
                   icon: Icon(
-                    Icons.tune_rounded,
+                    AppIcon.tune,
                     color: AppColor.getLabelTextColor(isDark),
                     size: 20,
                   ),

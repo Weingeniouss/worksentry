@@ -30,6 +30,12 @@ class AppColor {
   static const Color linkBlue = Color(0xFF3B82F6);
   static const Color primaryBlue = Color(0xFF2B3AEB);
 
+  // --- Productivity Chart Colors ---
+  static const Color productiveGreen = Color(0xFF52B788);
+  static const Color nonProductiveRed = Color(0xFFE53E3E);
+  static const Color neutralSlate = Color(0xFF94A3B8);
+  static const Color inactiveAmber = Color(0xFFF59E0B);
+
   // --- Trial Banner & Nav Colors ---
   static const Color trialCardBg = Color(0xFFFFFBEB);
   static const Color darkTrialCardBg = Color(0xFF2A2215);
@@ -43,6 +49,21 @@ class AppColor {
   static const Color successGreen = Color(0xFF10B981);
   static const Color warningOrange = Color(0xFFF59E0B);
   static const Color infoBlue = Color(0xFF3B82F6);
+
+  // --- Segment Track & Slate Colors ---
+  static const Color segmentTrack = Color(0xFFF1F5F9);
+  static const Color darkSegmentTrack = Color(0xFF1E293B);
+  static const Color segmentToggleBg = Color(0xFFEBEFF8);
+  static const Color slatePreview = Color(0xFFE2E8F0);
+  static const Color darkSlatePreview = Color(0xFF334155);
+
+  // --- Approved & Reject Badge Colors ---
+  static const Color greenText = Color(0xFF059669);
+  static const Color greenBadgeBg = Color(0xFFE6F4EA);
+  static const Color darkGreenBadgeBg = Color(0xFF064E3B);
+  static const Color redBadgeBg = Color(0xFFFCE8E6);
+  static const Color darkRedBadgeBg = Color(0xFF7F1D1D);
+  static const Color amberText = Color(0xFFD97706);
 
   // --- Progress bar ---
   static const Color progressTrack = Color(0xFFE2E8F0);
@@ -93,4 +114,10 @@ class AppColor {
 
   static Color getNavActiveBgColor(bool isDark) =>
       isDark ? darkNavActiveBg : navActiveBg;
+
+  static Color getSegmentTrackColor(bool isDark) =>
+      isDark ? darkSegmentTrack : segmentTrack;
+
+  static Color getSlatePreviewColor(bool isDark) =>
+      isDark ? darkSlatePreview : slatePreview;
 }

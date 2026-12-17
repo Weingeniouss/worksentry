@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/utils/app_color.dart';
+import 'package:worksentry/view/utils/app_icon.dart';
 
 class CommonHeader extends StatelessWidget {
   final String title;
@@ -44,7 +45,7 @@ class CommonHeader extends StatelessWidget {
                   IconButton(
                     onPressed: onBackTap ?? () => Get.back(),
                     icon: Icon(
-                      Icons.chevron_left_rounded,
+                      AppIcon.chevronLeft,
                       color: AppColor.getTitleTextColor(isDark),
                       size: 28,
                     ),
@@ -80,9 +81,7 @@ class CommonHeader extends StatelessWidget {
                 IconButton(
                   onPressed: themeController.toggleTheme,
                   icon: Icon(
-                    isDark
-                        ? Icons.light_mode_rounded
-                        : Icons.dark_mode_rounded,
+                    isDark ? AppIcon.lightMode : AppIcon.darkMode,
                     color: AppColor.getTitleTextColor(isDark),
                     size: 22,
                   ),
@@ -95,7 +94,7 @@ class CommonHeader extends StatelessWidget {
                   IconButton(
                     onPressed: onNotificationTap ?? () {},
                     icon: Icon(
-                      Icons.notifications_none_rounded,
+                      AppIcon.notifications,
                       color: AppColor.getTitleTextColor(isDark),
                       size: 24,
                     ),

@@ -4,41 +4,47 @@ import 'package:worksentry/view/utils/app_icon.dart';
 import 'package:worksentry/view/utils/app_string.dart';
 
 class NavItemModel {
+  final int index;
+  final String label;
   final String? assetPath;
   final IconData? iconData;
   final IconData? activeIconData;
-  final String label;
 
   NavItemModel({
+    required this.index,
+    required this.label,
     this.assetPath,
     this.iconData,
     this.activeIconData,
-    required this.label,
   });
 
   static List<NavItemModel> getNavItems() {
     return [
       NavItemModel(
-        assetPath: null,
-        iconData: Icons.home_outlined,
-        activeIconData: Icons.home_rounded,
+        index: 0,
         label: AppString.navHome,
+        iconData: AppIcon.homeOutlined,
+        activeIconData: AppIcon.homeRounded,
       ),
       NavItemModel(
-        assetPath: AppIcon.attendance,
+        index: 1,
         label: AppString.navAttendance,
+        assetPath: AppIcon.attendance,
       ),
       NavItemModel(
-        assetPath: AppIcon.tasks,
+        index: 2,
         label: AppString.navTasks,
+        assetPath: AppIcon.tasks,
       ),
       NavItemModel(
-        assetPath: AppIcon.reports,
+        index: 3,
         label: AppString.navReports,
+        assetPath: AppIcon.reports,
       ),
       NavItemModel(
-        assetPath: AppIcon.profile,
+        index: 4,
         label: AppString.navProfile,
+        assetPath: AppIcon.profile,
       ),
     ];
   }

@@ -6,13 +6,40 @@ class AppIcon {
   static const String logo = 'asset/icon/logo/logo.png';
 
   // Screen PNG Icon Assets
-  static const String attendance = 'asset/icon/screen/Attendance.png';
-  static const String clock = 'asset/icon/screen/Clock.png';
-  static const String profile = 'asset/icon/screen/Profile.png';
-  static const String reports = 'asset/icon/screen/Reports.png';
-  static const String tasks = 'asset/icon/screen/Tasks.png';
+  static const String basicIcon = 'asset/icon/screen/';
 
-  // Password Visibility Icons
+  static const String attendance = '${basicIcon}Attendance.png';
+  static const String clock = '${basicIcon}Clock.png';
+  static const String profile = '${basicIcon}Profile.png';
+  static const String reports = '${basicIcon}Reports.png';
+  static const String tasks = '${basicIcon}Tasks.png';
+
+  // Password & System Icons
   static const IconData visibility = Icons.visibility_outlined;
   static const IconData visibilityOff = Icons.visibility_off_outlined;
+  static const IconData infoOutline = Icons.info_outline_rounded;
+  static const IconData chevronLeft = Icons.chevron_left_rounded;
+  static const IconData chevronRight = Icons.chevron_right_rounded;
+  static const IconData search = Icons.search_rounded;
+  static const IconData tune = Icons.tune_rounded;
+  static const IconData download = Icons.south_rounded;
+  static const IconData fileDownload = Icons.file_download_outlined;
+  static const IconData calendarMonth = Icons.calendar_month_outlined;
+  static const IconData calendarToday = Icons.calendar_today_outlined;
+  static const IconData eventAvailable = Icons.event_available_outlined;
+  static const IconData accessTime = Icons.access_time_rounded;
+  static const IconData barChart = Icons.bar_chart_rounded;
+  static const IconData tableChart = Icons.table_chart_outlined;
+  static const IconData personOutline = Icons.person_outline_rounded;
+  static const IconData assignment = Icons.assignment_turned_in_outlined;
+  static const IconData lightMode = Icons.light_mode_rounded;
+  static const IconData darkMode = Icons.dark_mode_rounded;
+  static const IconData notifications = Icons.notifications_none_rounded;
+  static const IconData arrowDropDown = Icons.arrow_drop_down;
+  static const IconData radioButtonChecked = Icons.radio_button_checked_rounded;
+  static const IconData radioButtonOff = Icons.radio_button_off_rounded;
+  static const IconData circleOutline = Icons.circle_outlined;
+  static const IconData cropOriginal = Icons.crop_original_rounded;
+  static const IconData homeOutlined = Icons.home_outlined;
+  static const IconData homeRounded = Icons.home_rounded;
 }

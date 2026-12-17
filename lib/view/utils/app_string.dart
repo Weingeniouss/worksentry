@@ -83,6 +83,7 @@ class AppString {
   static const String idleTime = 'Idle time';
   static const String holidays = 'Holidays';
   static const String breaks = 'Breaks';
+  static const String nameNotVisible = 'Name not visible';
 
   // Tasks Screen Strings
   static const String tasksTitle = 'Tasks';
@@ -93,6 +94,9 @@ class AppString {
   static const String addTask = '+ Add task';
   static const String addTaskList = '+ Add task list';
   static const String searchTasksHint = 'Search tasks or projects';
+  static const String inProgressStatus = 'In Progress';
+  static const String holdStatus = 'Hold';
+  static const String completedStatus = 'Completed';
 
   // Reports Screen Strings
   static const String reportsTitle = 'Reports';
@@ -293,6 +297,9 @@ class AppString {
       'Nov 7, 2026 – Dec 7, 2026 · Pending';
   static const String approveBtn = 'Approve';
   static const String rejectBtn = 'Reject';
+  static const String weekendDay = 'Weekend';
+  static const String fullDayCredit = 'Full day';
+  static const String halfDayCredit = 'Half day';
 
   // Productivity Report Strings
   static const String productivityReportTitle = 'Productivity';
@@ -530,6 +537,8 @@ class AppString {
   static const String desktopAppSub =
       'Members track time with the desktop app.';
   static const String downloadLink = 'Download';
+  static const String productivityTrendNote = '1% more productive than yesterday';
+  static const String productiveLabelLower = 'productive';
 
   // Bottom Navigation Labels
   static const String navHome = 'Home';

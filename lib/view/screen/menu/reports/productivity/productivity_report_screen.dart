@@ -31,14 +31,14 @@ class ProductivityReportScreen extends StatelessWidget {
 
           const SizedBox(height: 20),
 
-          // Main Scrollable Body Content
-          Expanded(child: _buildReportContent(themeController, controller)),
+          // Main Scrollable Content Body
+          Expanded(child: _buildProductivityContent(themeController, controller)),
         ],
       ),
     );
   }
 
-  Widget _buildReportContent(
+  Widget _buildProductivityContent(
     ThemeController themeController,
     ProductivityReportController controller,
   ) {
@@ -47,7 +47,7 @@ class ProductivityReportScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Per department vs Per member Segment Bar
+          // Department vs Member Segment Toggle Bar
           Obx(() {
             final bool isDark = themeController.isDarkMode.value;
             final int selectedSegment = controller.selectedViewSegment.value;
@@ -56,7 +56,7 @@ class ProductivityReportScreen extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                color: AppColor.getSegmentTrackColor(isDark),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Row(
@@ -96,7 +96,7 @@ class ProductivityReportScreen extends StatelessWidget {
                                 ? FontWeight.w700
                                 : FontWeight.w500,
                             color: isSelected
-                                ? AppColor.primaryButton
+                                ? (isDark ? AppColor.white : AppColor.primaryButton)
                                 : AppColor.getSubtitleTextColor(isDark),
                           ),
                         ),
@@ -110,194 +110,91 @@ class ProductivityReportScreen extends StatelessWidget {
 
           const SizedBox(height: 16),
 
-          // Date & Filter Selector Card
-          Obx(() {
-            final bool isDark = themeController.isDarkMode.value;
-            return GestureDetector(
-              onTap: controller.onFilterTap,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 14,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColor.getCardColor(isDark),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: AppColor.getInputBorderColor(isDark),
-                    width: 1.0,
+          // Date & Filters Button
+          GestureDetector(
+            onTap: controller.onFilterTap,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: BoxDecoration(
+                color: AppColor.getCardColor(themeController.isDarkMode.value),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(
+                  color: AppColor.getInputBorderColor(
+                    themeController.isDarkMode.value,
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: isDark
-                          ? Colors.black.withValues(alpha: 0.2)
-                          : Colors.black.withValues(alpha: 0.02),
-                      blurRadius: 4,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.calendar_month_outlined,
-                      size: 20,
-                      color: AppColor.getLabelTextColor(isDark),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        AppString.dec4Filters,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: AppColor.getTitleTextColor(isDark),
-                        ),
-                      ),
-                    ),
-                    Icon(
-                      Icons.tune_rounded,
-                      size: 20,
-                      color: AppColor.getLabelTextColor(isDark),
-                    ),
-                  ],
+                  width: 1.0,
                 ),
               ),
-            );
-          }),
-
-          const SizedBox(height: 18),
-
-          // Dynamic Metrics based on Per Department (0) vs Per Member (1)
-          Obx(() {
-            final bool isMemberView = controller.selectedViewSegment.value == 1;
-
-            return Column(
-              children: [
-                // Working Time Royal Blue Card
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(22.0),
-                  decoration: BoxDecoration(
-                    color: AppColor.primaryButton,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColor.primaryButton.withValues(alpha: 0.25),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.tune_rounded,
+                    size: 18,
+                    color: AppColor.getLabelTextColor(
+                      themeController.isDarkMode.value,
+                    ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        AppString.workingTimeLabel,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: AppColor.white,
-                          letterSpacing: 0.8,
-                        ),
+                  const SizedBox(width: 8),
+                  Text(
+                    AppString.dec4Filters,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: AppColor.getTitleTextColor(
+                        themeController.isDarkMode.value,
                       ),
-                      const SizedBox(height: 12),
-                      Text(
-                        isMemberView ? '5h 22m' : AppString.workingTimeVal,
-                        style: const TextStyle(
-                          fontSize: 36,
-                          fontWeight: FontWeight.w800,
-                          color: AppColor.white,
-                          letterSpacing: -0.5,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
+                ],
+              ),
+            ),
+          ),
 
-                const SizedBox(height: 20),
+          const SizedBox(height: 20),
 
-                // Time Per Day Card
-                const TimePerDayCard(),
+          // Time Per Day Card (Chart / Table)
+          const TimePerDayCard(),
 
-                const SizedBox(height: 20),
+          const SizedBox(height: 20),
 
-                // Productive Apps Card
-                AppsBreakdownCard(
-                  headerTitle: isMemberView
-                      ? 'Productive apps · 5 apps'
-                      : AppString.productiveAppsHeader,
-                  appsList: isMemberView
-                      ? [
-                          AppUsageItem(appName: 'Sentry', timeText: '1h 46m'),
-                          AppUsageItem(appName: 'V', timeText: '0h 23m'),
-                          AppUsageItem(appName: 'C', timeText: '0h 22m'),
-                          AppUsageItem(appName: 'Github', timeText: '0h 10m'),
-                          AppUsageItem(appName: 'Go', timeText: '0h 01m'),
-                        ]
-                      : [
-                          AppUsageItem(appName: 'C', timeText: '26h 12m'),
-                          AppUsageItem(appName: 'Go', timeText: '18h 23m'),
-                          AppUsageItem(appName: 'V', timeText: '7h 05m'),
-                          AppUsageItem(appName: 'Sentry', timeText: '6h 36m'),
-                          AppUsageItem(appName: 'Github', timeText: '1h 39m'),
-                          AppUsageItem(appName: 'Claude', timeText: '0h 34m'),
-                        ],
-                  viewAllText: isMemberView ? null : AppString.viewAll19Link,
-                  onViewAllTap: isMemberView
-                      ? null
-                      : controller.onViewAllProductiveApps,
-                ),
+          // Productive Apps List Card
+          AppsBreakdownCard(
+            headerTitle: AppString.productiveAppsHeader,
+            appsList: [
+              AppUsageItem(appName: 'Android Studio', timeText: '4h 12m'),
+              AppUsageItem(appName: 'VS Code', timeText: '2h 45m'),
+              AppUsageItem(appName: 'Figma', timeText: '1h 30m'),
+              AppUsageItem(appName: 'GitKraken', timeText: '0h 45m'),
+              AppUsageItem(appName: 'Postman', timeText: '0h 30m'),
+            ],
+            viewAllText: AppString.viewAll19Link,
+            onViewAllTap: controller.onViewAllProductiveApps,
+          ),
 
-                const SizedBox(height: 18),
+          const SizedBox(height: 16),
 
-                // Non-productive Apps Card
-                AppsBreakdownCard(
-                  headerTitle: isMemberView
-                      ? 'Non-productive apps · 0 apps'
-                      : AppString.nonProductiveAppsHeader,
-                  emptyText: isMemberView ? 'None in this range' : null,
-                  appsList: isMemberView
-                      ? []
-                      : [
-                          AppUsageItem(appName: 'Max', timeText: '0h 02m'),
-                          AppUsageItem(appName: 'Moz', timeText: '0h 01m'),
-                        ],
-                ),
+          // Non-Productive Apps List Card
+          AppsBreakdownCard(
+            headerTitle: AppString.nonProductiveAppsHeader,
+            appsList: [
+              AppUsageItem(appName: 'YouTube', timeText: '0h 02m'),
+              AppUsageItem(appName: 'Facebook', timeText: '0h 01m'),
+            ],
+          ),
 
-                const SizedBox(height: 18),
+          const SizedBox(height: 16),
 
-                // Neutral Apps Card
-                AppsBreakdownCard(
-                  headerTitle: isMemberView
-                      ? 'Neutral apps · 6 apps'
-                      : AppString.neutralAppsHeader,
-                  appsList: isMemberView
-                      ? [
-                          AppUsageItem(
-                              appName: 'Arpit.R@Weingenious.In',
-                              timeText: '0h 11m'),
-                          AppUsageItem(
-                              appName: '(3) Arpit.R@Weingenious.In',
-                              timeText: '0h 02m'),
-                          AppUsageItem(
-                              appName: '(1) Arpit.R@Weingenious.In',
-                              timeText: '0h 02m'),
-                          AppUsageItem(appName: 'Tab Switch', timeText: '0h 02m'),
-                          AppUsageItem(appName: 'Settings', timeText: '0h 01m'),
-                          AppUsageItem(
-                              appName: '(2) Arpit.R@Weingenious.In',
-                              timeText: '0h 01m'),
-                        ]
-                      : [
-                          AppUsageItem(appName: 'Go', timeText: '13h 25m'),
-                          AppUsageItem(appName: 'C', timeText: '1h 48m'),
-                          AppUsageItem(appName: 'Tab Switch', timeText: '1h 16m'),
-                        ],
-                ),
-              ],
-            );
-          }),
+          // Neutral Apps List Card
+          AppsBreakdownCard(
+            headerTitle: AppString.neutralAppsHeader,
+            appsList: [
+              AppUsageItem(appName: 'Chrome', timeText: '12h 45m'),
+              AppUsageItem(appName: 'Slack', timeText: '4h 10m'),
+              AppUsageItem(appName: 'Finder', timeText: '1h 20m'),
+              AppUsageItem(appName: 'Terminal', timeText: '0h 50m'),
+            ],
+          ),
 
           const SizedBox(height: 20),
         ],

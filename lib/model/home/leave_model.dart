@@ -1,3 +1,5 @@
+import 'package:worksentry/view/utils/app_string.dart';
+
 class WorkedDayOffModel {
   final String id;
   final String memberName;
@@ -16,7 +18,7 @@ class WorkedDayOffModel {
     required this.workedTime,
     required this.suggestedCredit,
     required this.credit,
-    this.status = 'Pending',
+    this.status = AppString.pendingTab,
   });
 
   static List<WorkedDayOffModel> getMockWorkedDaysOff() {
@@ -25,10 +27,10 @@ class WorkedDayOffModel {
         id: '1',
         memberName: 'Yogesh Beldar',
         date: 'Sat, 05 Dec 2026',
-        day: 'Weekend',
+        day: AppString.weekendDay,
         workedTime: '0h 57m',
         suggestedCredit: '0 day',
-        credit: 'Full day',
+        credit: AppString.fullDayCredit,
       ),
       WorkedDayOffModel(
         id: '2',
@@ -37,43 +39,43 @@ class WorkedDayOffModel {
         day: '—',
         workedTime: '0h 02m',
         suggestedCredit: '0 day',
-        credit: 'Full day',
+        credit: AppString.fullDayCredit,
       ),
       WorkedDayOffModel(
         id: '3',
         memberName: 'Shiwangi Agrawal',
         date: 'Sat, 28 Nov 2026',
-        day: 'Weekend',
+        day: AppString.weekendDay,
         workedTime: '1h 35m',
         suggestedCredit: '0 day',
-        credit: 'Full day',
+        credit: AppString.fullDayCredit,
       ),
       WorkedDayOffModel(
         id: '4',
         memberName: 'Het Lodariya',
         date: 'Sun, 22 Nov 2026',
-        day: 'Weekend',
+        day: AppString.weekendDay,
         workedTime: '0h 04m',
         suggestedCredit: '0 day',
-        credit: 'Full day',
+        credit: AppString.fullDayCredit,
       ),
       WorkedDayOffModel(
         id: '5',
         memberName: 'Bhomil Rathod',
         date: 'Sat, 07 Nov 2026',
-        day: 'Weekend',
+        day: AppString.weekendDay,
         workedTime: '3h 49m',
         suggestedCredit: '0.5 day',
-        credit: 'Half day',
+        credit: AppString.halfDayCredit,
       ),
       WorkedDayOffModel(
         id: '6',
         memberName: 'Kuldeep Singh',
         date: 'Sat, 07 Nov 2026',
-        day: 'Weekend',
+        day: AppString.weekendDay,
         workedTime: '2h 41m',
         suggestedCredit: '0.5 day',
-        credit: 'Half day',
+        credit: AppString.halfDayCredit,
       ),
     ];
   }
@@ -110,7 +112,7 @@ class ApprovedLeaveModel {
         leaveType: 'Other',
         dates: 'Dec 24 – Dec 25, 2026',
         days: '2',
-        duration: 'Full day',
+        duration: AppString.fullDayCredit,
         note: 'going out of station with family',
       ),
       ApprovedLeaveModel(
@@ -119,7 +121,7 @@ class ApprovedLeaveModel {
         leaveType: 'Annual leave',
         dates: 'Dec 15, 2026',
         days: '1',
-        duration: 'Full day',
+        duration: AppString.fullDayCredit,
         note: 'friend marriage',
       ),
       ApprovedLeaveModel(
@@ -166,7 +168,7 @@ class RejectedLeaveModel {
         leaveType: 'Vacation',
         dates: 'Nov 12, 2026 – Nov 13, 2026',
         days: '2',
-        duration: 'Full day',
+        duration: AppString.fullDayCredit,
         note: 'Go to home town for diwali vacation.',
       ),
     ];

@@ -1,3 +1,5 @@
+import 'package:worksentry/view/utils/app_string.dart';
+
 class BreakModel {
   final String id;
   final String title;
@@ -18,14 +20,14 @@ class BreakModel {
       BreakModel(
         id: '1',
         title: 'Lunch Break',
-        type: 'Paid',
+        type: AppString.paid,
         timeRange: '1:30 PM – 2:00 PM',
         duration: '30 min',
       ),
       BreakModel(
         id: '2',
         title: 'Tea Break',
-        type: 'Paid',
+        type: AppString.paid,
         timeRange: '4:00 PM – 4:10 PM',
         duration: '10 min',
       ),

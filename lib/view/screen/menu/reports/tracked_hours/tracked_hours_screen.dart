@@ -5,7 +5,6 @@ import 'package:worksentry/controller/ui/reports/tracked_hours_controller.dart';
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/screen/menu/home/leave/widgets/search_with_download_bar.dart';
 import 'package:worksentry/view/utils/app_color.dart';
-import 'package:worksentry/view/utils/app_string.dart';
 import 'package:worksentry/view/utils/widgets/common_scaffold.dart';
 
 import 'widgets/tracked_amount_card.dart';
@@ -49,7 +48,7 @@ class TrackedHoursScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Hours vs Amount Segment Toggle
+          // Hours vs Amount Segment Toggle Bar
           Obx(() {
             final bool isDark = themeController.isDarkMode.value;
             final int selectedSegment = controller.selectedViewSegment.value;
@@ -58,7 +57,7 @@ class TrackedHoursScreen extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                color: AppColor.getSegmentTrackColor(isDark),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Row(
@@ -98,7 +97,7 @@ class TrackedHoursScreen extends StatelessWidget {
                                 ? FontWeight.w700
                                 : FontWeight.w500,
                             color: isSelected
-                                ? AppColor.primaryButton
+                                ? (isDark ? AppColor.white : AppColor.primaryButton)
                                 : AppColor.getSubtitleTextColor(isDark),
                           ),
                         ),
@@ -110,27 +109,11 @@ class TrackedHoursScreen extends StatelessWidget {
             );
           }),
 
-          const SizedBox(height: 14),
-
-          // Subtitle Text: By day · Logged hours
-          Obx(
-            () => Text(
-              AppString.byDayLoggedHours,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w400,
-                color: AppColor.getSubtitleTextColor(
-                  themeController.isDarkMode.value,
-                ),
-              ),
-            ),
-          ),
-
           const SizedBox(height: 16),
 
           // Search Bar with Download Icon
           SearchWithDownloadBar(
-            hintText: 'Search members or projects',
+            hintText: 'Search member or project',
             searchController: controller.searchController,
             onFilterTap: controller.onFilterTap,
             onDownloadTap: controller.onDownloadTap,
@@ -138,37 +121,44 @@ class TrackedHoursScreen extends StatelessWidget {
 
           const SizedBox(height: 20),
 
-          // Tracked Cards List (Hours vs Amount)
+          // Dynamic Body (Hours vs Amount)
           Obx(() {
             final bool isAmountView = controller.selectedViewSegment.value == 1;
 
             if (isAmountView) {
               final amountItems = controller.filteredTrackedAmounts;
               return Column(
-                children: amountItems.map<Widget>((item) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 14.0),
-                    child: TrackedAmountCard(item: item),
-                  );
-                }).toList(),
+                children: [
+                  Column(
+                    children: amountItems.map<Widget>((item) {
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 14.0),
+                        child: TrackedAmountCard(item: item),
+                      );
+                    }).toList(),
+                  ),
+                  const SizedBox(height: 6),
+                  const TrackedHoursTotalsCard(),
+                ],
               );
             } else {
-              final hourItems = controller.filteredTrackedHours;
+              final hoursItems = controller.filteredTrackedHours;
               return Column(
-                children: hourItems.map<Widget>((item) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 14.0),
-                    child: TrackedHoursCard(item: item),
-                  );
-                }).toList(),
+                children: [
+                  Column(
+                    children: hoursItems.map<Widget>((item) {
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 14.0),
+                        child: TrackedHoursCard(item: item),
+                      );
+                    }).toList(),
+                  ),
+                  const SizedBox(height: 6),
+                  const TrackedHoursTotalsCard(),
+                ],
               );
             }
           }),
-
-          const SizedBox(height: 6),
-
-          // Totals Card at Bottom
-          const TrackedHoursTotalsCard(),
 
           const SizedBox(height: 16),
         ],

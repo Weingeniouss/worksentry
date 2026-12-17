@@ -81,7 +81,7 @@ class HolidayCalendarCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                color: AppColor.getSegmentTrackColor(isDark),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Row(
@@ -121,7 +121,7 @@ class HolidayCalendarCard extends StatelessWidget {
                                 ? FontWeight.w700
                                 : FontWeight.w500,
                             color: isSelected
-                                ? AppColor.primaryButton
+                                ? (isDark ? AppColor.white : AppColor.primaryButton)
                                 : AppColor.getSubtitleTextColor(isDark),
                           ),
                         ),

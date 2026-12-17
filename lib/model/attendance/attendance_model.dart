@@ -1,3 +1,5 @@
+import 'package:worksentry/view/utils/app_string.dart';
+
 class AttendanceMemberModel {
   final String id;
   final String name;
@@ -58,7 +60,7 @@ class AttendanceMemberModel {
       ),
       AttendanceMemberModel(
         id: '4',
-        name: 'Name not visible',
+        name: AppString.nameNotVisible,
         project: 'Weingenious',
         totalHours: '6h 55m',
         startTime: '09:57',
@@ -113,7 +115,7 @@ class AttendanceMemberModel {
       ),
       AttendanceMemberModel(
         id: '9',
-        name: 'Name not visible',
+        name: AppString.nameNotVisible,
         project: 'Elmire, Kavera',
         totalHours: '4h 45m',
         startTime: '10:08',

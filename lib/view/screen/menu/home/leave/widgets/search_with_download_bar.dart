@@ -5,6 +5,7 @@ import 'package:worksentry/controller/ui/menu/home/leave_controller.dart';
 import 'package:worksentry/controller/ui/reports/tracked_hours_controller.dart';
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/utils/app_color.dart';
+import 'package:worksentry/view/utils/app_icon.dart';
 
 class SearchWithDownloadBar extends StatelessWidget {
   final String hintText;
@@ -83,7 +84,7 @@ class SearchWithDownloadBar extends StatelessWidget {
               color: AppColor.getInputHintColor(isDark),
             ),
             prefixIcon: Icon(
-              Icons.search_rounded,
+              AppIcon.search,
               color: AppColor.getInputHintColor(isDark),
               size: 22,
             ),
@@ -92,7 +93,7 @@ class SearchWithDownloadBar extends StatelessWidget {
               children: [
                 IconButton(
                   icon: Icon(
-                    Icons.tune_rounded,
+                    AppIcon.tune,
                     color: AppColor.getLabelTextColor(isDark),
                     size: 20,
                   ),
@@ -100,7 +101,7 @@ class SearchWithDownloadBar extends StatelessWidget {
                 ),
                 IconButton(
                   icon: Icon(
-                    Icons.south_rounded,
+                    AppIcon.download,
                     color: AppColor.getLabelTextColor(isDark),
                     size: 20,
                   ),

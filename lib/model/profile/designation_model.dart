@@ -1,3 +1,5 @@
+import 'package:worksentry/view/utils/app_string.dart';
+
 class DesignationModel {
   final String id;
   final String title;
@@ -17,19 +19,19 @@ class DesignationModel {
         id: '1',
         title: 'Accountant',
         description: 'Accountant Designation',
-        membersText: 'Add people',
+        membersText: AppString.addPeople,
       ),
       DesignationModel(
         id: '2',
         title: 'Accounts Executive',
         description: 'Accounts Executive Designation',
-        membersText: 'Add people',
+        membersText: AppString.addPeople,
       ),
       DesignationModel(
         id: '3',
         title: 'Admin Executive',
         description: 'Admin Executive Designation',
-        membersText: 'Add people',
+        membersText: AppString.addPeople,
       ),
       DesignationModel(
         id: '4',
@@ -41,7 +43,7 @@ class DesignationModel {
         id: '5',
         title: 'Backend Lead',
         description: 'Backend Lead Designation',
-        membersText: 'Not visible',
+        membersText: AppString.notVisible,
       ),
       DesignationModel(
         id: '6',
@@ -59,13 +61,13 @@ class DesignationModel {
         id: '8',
         title: 'Chief Executive Officer',
         description: 'Chief Executive Officer Designation',
-        membersText: 'Add people',
+        membersText: AppString.addPeople,
       ),
       DesignationModel(
         id: '9',
         title: 'Chief Operating Officer',
         description: 'Chief Operating Officer Designation',
-        membersText: 'Add people',
+        membersText: AppString.addPeople,
       ),
     ];
   }

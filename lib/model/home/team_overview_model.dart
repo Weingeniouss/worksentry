@@ -1,85 +1,50 @@
 class TodayActivityMemberModel {
   final String memberName;
-  final String inTime;
-  final String logged;
-  final String billable;
-  final String amount;
-  final String productive;
-  final String nonProductive;
-  final String inactive;
+  final String statText;
+  final double progress;
 
   TodayActivityMemberModel({
     required this.memberName,
-    required this.inTime,
-    required this.logged,
-    required this.billable,
-    required this.amount,
-    required this.productive,
-    required this.nonProductive,
-    required this.inactive,
+    required this.statText,
+    required this.progress,
   });
 
   static List<TodayActivityMemberModel> getMockTodayActivities() {
     return [
       TodayActivityMemberModel(
-        memberName: 'Kuldeep Singh',
-        inTime: '09:59',
-        logged: '1h 22m',
-        billable: '1h 22m',
-        amount: '₹0.00',
-        productive: '88%',
-        nonProductive: '0%',
-        inactive: '0%',
+        memberName: 'Harsh Patel',
+        statText: '1h 20m · 85%',
+        progress: 0.85,
       ),
       TodayActivityMemberModel(
         memberName: 'Mahesh Vadecha',
-        inTime: '09:59',
-        logged: '1h 21m',
-        billable: '1h 10m',
-        amount: '₹0.00',
-        productive: '76%',
-        nonProductive: '0%',
-        inactive: '0%',
+        statText: '1h 28m · 82%',
+        progress: 0.82,
       ),
       TodayActivityMemberModel(
         memberName: 'Tushar Kachariya',
-        inTime: '10:04',
-        logged: '1h 17m',
-        billable: '1h 06m',
-        amount: '₹0.00',
-        productive: '67%',
-        nonProductive: '0%',
-        inactive: '—',
+        statText: '1h 13m · 70%',
+        progress: 0.70,
       ),
       TodayActivityMemberModel(
-        memberName: 'Shubham Hingne',
-        inTime: '10:06',
-        logged: '1h 20m',
-        billable: '1h 08m',
-        amount: '₹0.00',
-        productive: '0%',
-        nonProductive: '0%',
-        inactive: '11%',
+        memberName: 'Smit Khalasi',
+        statText: '1h 02m · 68%',
+        progress: 0.68,
       ),
       TodayActivityMemberModel(
-        memberName: 'Ketan Mehta',
-        inTime: 'Absent',
-        logged: '—',
-        billable: '—',
-        amount: '—',
-        productive: '—',
-        nonProductive: '—',
-        inactive: '—',
+        memberName: 'Pratham Desai',
+        statText: '1h 11m · 66%',
+        progress: 0.66,
       ),
       TodayActivityMemberModel(
-        memberName: 'Khemesh Soni',
-        inTime: 'Absent',
-        logged: '—',
-        billable: '—',
-        amount: '—',
-        productive: '—',
-        nonProductive: '—',
-        inactive: '—',
+        memberName: 'Nilesh Paradva',
+        statText: '1h 21m · 55%',
+        progress: 0.55,
+      ),
+      TodayActivityMemberModel(
+        memberName: 'Arpit Radadiya',
+        statText: '0h 58m · 50%',
+        progress: 0.50,
       ),
     ];
   }
@@ -88,6 +53,13 @@ class TodayActivityMemberModel {
 class PerformerModel {
   final String name;
   final String percentage;
+  final double progress;
+  final bool isLeast;
 
-  PerformerModel({required this.name, required this.percentage});
+  PerformerModel({
+    required this.name,
+    required this.percentage,
+    required this.progress,
+    this.isLeast = false,
+  });
 }
