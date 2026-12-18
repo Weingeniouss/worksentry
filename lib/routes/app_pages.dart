@@ -20,12 +20,15 @@ import 'package:worksentry/view/screen/menu/profile/projects/new_project/new_pro
 import 'package:worksentry/view/screen/menu/profile/projects/projects_screen.dart';
 import 'package:worksentry/view/screen/menu/profile/support_tickets/create_ticket/create_ticket_screen.dart';
 import 'package:worksentry/view/screen/menu/profile/support_tickets/support_tickets_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/workload/workload_screen.dart';
 import 'package:worksentry/view/screen/menu/reports/activity_level/activity_level_screen.dart';
 import 'package:worksentry/view/screen/menu/reports/apps_and_websites/apps_and_websites_screen.dart';
 import 'package:worksentry/view/screen/menu/reports/login_activities/login_activities_screen.dart';
 import 'package:worksentry/view/screen/menu/reports/productivity/productivity_report_screen.dart';
+import 'package:worksentry/view/screen/menu/reports/real_time/real_time_screen.dart';
 import 'package:worksentry/view/screen/menu/reports/screenshots/screenshots_screen.dart';
 import 'package:worksentry/view/screen/menu/reports/tracked_hours/tracked_hours_screen.dart';
+import 'package:worksentry/view/screen/menu/tasks/new_task/new_task_screen.dart';
 import 'package:worksentry/view/screen/splash/splash_screen.dart';
 import 'package:worksentry/view/utils/bottom/main_menu_screen.dart';
 import 'app_routes.dart';
@@ -153,6 +156,18 @@ class AppPages {
     GetPage(
       name: AppRoutes.teamOverview,
       page: () => const TeamOverviewScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.newTask,
+      page: () => const NewTaskScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.workload,
+      page: () => const WorkloadScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.realTime,
+      page: () => const RealTimeScreen(),
     ),
   ];
 }

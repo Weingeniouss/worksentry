@@ -12,6 +12,7 @@ import 'widgets/task_group_section.dart';
 import 'widgets/tasks_category_toggle.dart';
 import 'widgets/tasks_header.dart';
 import 'widgets/tasks_time_filter_bar.dart';
+import 'widgets/tasks_view_mode_toggle.dart';
 
 class TasksScreen extends StatelessWidget {
   const TasksScreen({super.key});
@@ -49,30 +50,39 @@ Widget taskScreenData(
 ) {
   return Column(
     children: [
-      // Greeting Summary Header: Keep work moving
+      // Greeting Summary Header: Keep work moving & Table/Board Toggle
       Obx(() {
         final bool isDark = themeController.isDarkMode.value;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(
-              AppString.keepWorkMoving,
-              style: TextStyle(
-                fontSize: Get.width * 0.075,
-                fontWeight: FontWeight.w800,
-                color: AppColor.getTitleTextColor(isDark),
-                letterSpacing: -0.5,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    AppString.keepWorkMoving,
+                    style: TextStyle(
+                      fontSize: Get.width * 0.075,
+                      fontWeight: FontWeight.w800,
+                      color: AppColor.getTitleTextColor(isDark),
+                      letterSpacing: -0.5,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    AppString.tasksSummarySub,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w400,
+                      color: AppColor.getSubtitleTextColor(isDark),
+                    ),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 6),
-            Text(
-              AppString.tasksSummarySub,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-                color: AppColor.getSubtitleTextColor(isDark),
-              ),
-            ),
+            const TasksViewModeToggle(),
           ],
         );
       }),
@@ -84,7 +94,7 @@ Widget taskScreenData(
 
       const SizedBox(height: 14),
 
-      // Time Filter Bar (All, Today, Overdue, Tomorrow, This week)
+      // Time Filter Bar (All, Today, Overdue, Tomorrow, This week, Unscheduled, Blocked)
       const TasksTimeFilterBar(),
 
       const SizedBox(height: 20),

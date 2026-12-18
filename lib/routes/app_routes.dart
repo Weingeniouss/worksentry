@@ -29,4 +29,7 @@ abstract class AppRoutes {
   static const addPerson = '/add_person';
   static const teams = '/teams';
   static const teamOverview = '/team_overview';
+  static const newTask = '/new_task';
+  static const workload = '/workload';
+  static const realTime = '/real_time';
 }

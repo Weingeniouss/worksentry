@@ -2,12 +2,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:worksentry/model/tasks/task_model.dart';
+import 'package:worksentry/routes/app_routes.dart';
+import 'package:worksentry/view/screen/menu/tasks/widgets/new_task_list_dialog.dart';
+import 'package:worksentry/view/utils/app_string.dart';
 import 'package:worksentry/view/utils/app_toast.dart';
 
 class TasksController extends GetxController {
   final TextEditingController searchController = TextEditingController();
   final RxInt selectedCategoryIndex = 0.obs; // 0 = Tasks, 1 = Issues
-  final RxInt selectedTimeFilterIndex = 0.obs; // 0 = All, 1 = Today, 2 = Overdue, 3 = Tomorrow, 4 = This week
+  final RxInt selectedTimeFilterIndex =
+      0.obs; // 0 = All, 1 = Today, 2 = Overdue, 3 = Tomorrow, 4 = This week, 5 = Unscheduled, 6 = Blocked
+  final RxInt selectedViewModeIndex = 0.obs; // 0 = Table, 1 = Board
   final RxList<TaskGroupModel> taskGroups = <TaskGroupModel>[].obs;
   final RxString searchQuery = ''.obs;
 
@@ -17,6 +22,8 @@ class TasksController extends GetxController {
     'Overdue',
     'Tomorrow',
     'This week',
+    AppString.unscheduled,
+    AppString.blocked,
   ];
 
   @override
@@ -29,17 +36,35 @@ class TasksController extends GetxController {
   }
 
   List<TaskGroupModel> get filteredTaskGroups {
-    if (searchQuery.value.isEmpty) {
+    if (searchQuery.value.isEmpty && selectedTimeFilterIndex.value == 0) {
       return taskGroups;
     }
 
     final List<TaskGroupModel> result = [];
     for (var group in taskGroups) {
       final matchingTasks = group.tasks.where((task) {
-        final titleMatch = task.title.toLowerCase().contains(searchQuery.value);
-        final projectMatch = task.projectName.toLowerCase().contains(searchQuery.value);
+        final titleMatch =
+            task.title.toLowerCase().contains(searchQuery.value);
+        final projectMatch =
+            task.projectName.toLowerCase().contains(searchQuery.value);
         final codeMatch = task.code.toLowerCase().contains(searchQuery.value);
-        return titleMatch || projectMatch || codeMatch;
+        final matchesQuery = searchQuery.value.isEmpty ||
+            titleMatch ||
+            projectMatch ||
+            codeMatch;
+
+        // Apply Time / Category Filter logic
+        bool matchesFilter = true;
+        if (selectedTimeFilterIndex.value == 5) {
+          // Unscheduled
+          matchesFilter = task.date.isEmpty || task.date == '—';
+        } else if (selectedTimeFilterIndex.value == 6) {
+          // Blocked
+          matchesFilter = task.status.toLowerCase() == 'hold' ||
+              task.status.toLowerCase() == 'blocked';
+        }
+
+        return matchesQuery && matchesFilter;
       }).toList();
 
       if (matchingTasks.isNotEmpty) {
@@ -61,24 +86,39 @@ class TasksController extends GetxController {
     selectedTimeFilterIndex.value = index;
   }
 
+  void selectViewMode(int index) {
+    selectedViewModeIndex.value = index;
+  }
+
   void onAddTask() {
-    AppToast.showSuccess(
-      title: 'New Task',
-      description: 'Opening task creation form...',
-    );
+    Get.toNamed(AppRoutes.newTask);
   }
 
   void onAddTaskList() {
-    AppToast.showInfo(
-      title: 'Task List',
-      description: 'Opening task list creation dialog...',
+    Get.dialog(
+      const NewTaskListDialog(),
+      barrierDismissible: true,
     );
   }
 
-  void onDownloadTasks() {
+  void onImportTasks() {
     AppToast.showInfo(
-      title: 'Export',
+      title: AppString.importTasks,
+      description: 'Opening file picker to import tasks (CSV/JSON)...',
+    );
+  }
+
+  void onExportTasks() {
+    AppToast.showInfo(
+      title: AppString.exportTasks,
       description: 'Exporting task report...',
+    );
+  }
+
+  void onFilterTap() {
+    AppToast.showInfo(
+      title: AppString.filtersLabel,
+      description: 'Opening task filter options...',
     );
   }
 

@@ -17,136 +17,72 @@ class TasksTimeFilterBar extends StatelessWidget {
       final bool isDark = themeController.isDarkMode.value;
       final int selectedIndex = controller.selectedTimeFilterIndex.value;
 
-      return Column(
-        children: [
-          // Row 1: Container with All, Today, Overdue
-          Container(
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              color: isDark ? AppColor.darkCardBackground : const Color(0xFFEBEFF8),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: _buildFilterPill(
-                    title: controller.timeFilterOptions[0], // All
-                    isSelected: selectedIndex == 0,
-                    onTap: () => controller.selectTimeFilter(0),
-                    isDark: isDark,
-                  ),
-                ),
-                Expanded(
-                  child: _buildFilterPill(
-                    title: controller.timeFilterOptions[1], // Today
-                    isSelected: selectedIndex == 1,
-                    onTap: () => controller.selectTimeFilter(1),
-                    isDark: isDark,
-                  ),
-                ),
-                Expanded(
-                  child: _buildFilterPill(
-                    title: controller.timeFilterOptions[2], // Overdue
-                    isSelected: selectedIndex == 2,
-                    onTap: () => controller.selectTimeFilter(2),
-                    isDark: isDark,
-                  ),
-                ),
-              ],
-            ),
-          ),
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          color: AppColor.getSegmentTrackColor(isDark),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          physics: const BouncingScrollPhysics(),
+          child: Row(
+            children: List.generate(controller.timeFilterOptions.length, (index) {
+              final bool isSelected = selectedIndex == index;
+              final String filterTitle = controller.timeFilterOptions[index];
 
-          const SizedBox(height: 12),
-
-          // Row 2: Tomorrow, This week
-          Row(
-            children: [
-              Expanded(
-                child: _buildFilterPillText(
-                  title: controller.timeFilterOptions[3], // Tomorrow
-                  isSelected: selectedIndex == 3,
-                  onTap: () => controller.selectTimeFilter(3),
-                  isDark: isDark,
+              return Padding(
+                padding: const EdgeInsets.only(right: 4.0),
+                child: GestureDetector(
+                  onTap: () => controller.selectTimeFilter(index),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isSelected
+                          ? (isDark
+                              ? AppColor.primaryButton
+                              : AppColor.getCardColor(isDark))
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(10),
+                      boxShadow: isSelected
+                          ? [
+                              BoxShadow(
+                                color: isDark
+                                    ? Colors.black.withValues(alpha: 0.3)
+                                    : Colors.black.withValues(alpha: 0.05),
+                                blurRadius: 4,
+                                offset: const Offset(0, 2),
+                              ),
+                            ]
+                          : [],
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(
+                      filterTitle,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: isSelected
+                            ? FontWeight.w700
+                            : FontWeight.w500,
+                        color: isSelected
+                            ? (isDark
+                                ? AppColor.white
+                                : AppColor.primaryButton)
+                            : AppColor.getSubtitleTextColor(isDark),
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-              Expanded(
-                child: _buildFilterPillText(
-                  title: controller.timeFilterOptions[4], // This week
-                  isSelected: selectedIndex == 4,
-                  onTap: () => controller.selectTimeFilter(4),
-                  isDark: isDark,
-                ),
-              ),
-            ],
+              );
+            }),
           ),
-        ],
+        ),
       );
     });
-  }
-
-  Widget _buildFilterPill({
-    required String title,
-    required bool isSelected,
-    required VoidCallback onTap,
-    required bool isDark,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: isSelected
-              ? (isDark ? AppColor.primaryButton : AppColor.white)
-              : AppColor.transparent,
-          borderRadius: BorderRadius.circular(10),
-          boxShadow: isSelected && !isDark
-              ? [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.04),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
-                  ),
-                ]
-              : null,
-        ),
-        child: Text(
-          title,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-            color: isSelected
-                ? (isDark ? AppColor.white : AppColor.primaryButton)
-                : AppColor.getSubtitleTextColor(isDark),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFilterPillText({
-    required String title,
-    required bool isSelected,
-    required VoidCallback onTap,
-    required bool isDark,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Align(
-        alignment: Alignment.center,
-        child: Text(
-          title,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-            color: isSelected
-                ? AppColor.primaryButton
-                : AppColor.getSubtitleTextColor(isDark),
-          ),
-        ),
-      ),
-    );
   }
 }

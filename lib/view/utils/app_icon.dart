@@ -20,6 +20,7 @@ class AppIcon {
   static const IconData infoOutline = Icons.info_outline_rounded;
   static const IconData chevronLeft = Icons.chevron_left_rounded;
   static const IconData chevronRight = Icons.chevron_right_rounded;
+  static const IconData arrowForward = Icons.arrow_forward_rounded;
   static const IconData search = Icons.search_rounded;
   static const IconData tune = Icons.tune_rounded;
   static const IconData download = Icons.south_rounded;
@@ -42,4 +43,19 @@ class AppIcon {
   static const IconData cropOriginal = Icons.crop_original_rounded;
   static const IconData homeOutlined = Icons.home_outlined;
   static const IconData homeRounded = Icons.home_rounded;
+  static const IconData trendingUp = Icons.trending_up_rounded;
+  static const IconData autoAwesome = Icons.auto_awesome_outlined;
+  static const IconData speed = Icons.speed_rounded;
+  static const IconData folderOpen = Icons.folder_open_outlined;
+  static const IconData ticket = Icons.confirmation_number_outlined;
+  static const IconData creditCard = Icons.credit_card_rounded;
+  static const IconData pieChart = Icons.pie_chart_outline_rounded;
+  static const IconData tableRows = Icons.table_rows_outlined;
+  static const IconData viewWeek = Icons.view_week_outlined;
+  static const IconData viewColumn = Icons.view_column_outlined;
+  static const IconData layers = Icons.layers_outlined;
+  static const IconData showChart = Icons.show_chart_rounded;
+  static const IconData attachMoney = Icons.attach_money_rounded;
+  static const IconData warningAmber = Icons.warning_amber_rounded;
+  static const IconData sensors = Icons.sensors_rounded;
 }

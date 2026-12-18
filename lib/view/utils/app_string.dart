@@ -97,6 +97,63 @@ class AppString {
   static const String inProgressStatus = 'In Progress';
   static const String holdStatus = 'Hold';
   static const String completedStatus = 'Completed';
+  static const String unscheduled = 'Unscheduled';
+  static const String blocked = 'Blocked';
+  static const String importTasks = 'Import tasks';
+  static const String exportTasks = 'Export tasks';
+  static const String tableMode = 'Table';
+  static const String boardMode = 'Board';
+
+  // New Task List Form Strings
+  static const String newTaskListTitle = 'New task list';
+  static const String newTaskListSub =
+      'Group a project\'s tasks, e.g. by sprint or feature.';
+  static const String taskListNameReq = 'Task list name *';
+  static const String enterTaskListNameHint = 'Enter task list name';
+  static const String taskListNameError = 'Task list name is required';
+  static const String enterTaskListDescHint = 'Enter task list description...';
+  static const String createListBtn = 'Create list';
+
+  // New Task Form Strings
+  static const String newTaskTitle = 'New task';
+  static const String taskBasicsSub =
+      'Where the task belongs and what needs doing.';
+  static const String selectProjectHint = 'Select project';
+  static const String taskListLabel = 'Task list';
+  static const String noTaskListHint = 'No task list';
+  static const String newDevelopmentType = 'New Development';
+  static const String taskNameReq = 'Task name *';
+  static const String enterTaskNameHint = 'Enter task name';
+  static const String enterTaskNameError = 'Enter a task name';
+  static const String enterDescriptionHint = 'Enter description...';
+
+  static const String statusAndPeopleHeader = 'Status & people';
+  static const String statusAndPeopleSub = 'Where it stands and who works on it.';
+  static const String priorityLabel = 'Priority';
+  static const String assigneesLabel = 'Assignees';
+  static const String addAssigneesBtn = '+ Add assignees';
+  static const String nonePriority = 'None';
+  static const String openStatus = 'Open';
+
+  static const String scheduleEstimateHeader = 'Schedule & estimate';
+  static const String scheduleEstimateSub =
+      'When it starts, when it is due and how long it should take.';
+  static const String startDateLabel = 'Start date';
+  static const String dueDateLabel = 'Due date';
+  static const String estimateReq = 'Estimate *';
+  static const String zeroHrs = '0 hrs';
+  static const String zeroMin = '0 min';
+
+  static const String tagsAttachmentsHeader = 'Tags & attachments';
+  static const String tagsAttachmentsSub =
+      'Labels to find it later, and files such as screenshots or logs.';
+  static const String tagsLabel = 'Tags';
+  static const String tagsHint = '# Design, Frontend, Urgent... +';
+  static const String tapToAddTag = 'Tap + to add a tag.';
+  static const String attachmentsCountHeader = 'Attachments (0)';
+  static const String taskAttachmentsNote =
+      'Images, documents, archives, code\nUp to 5 MB each';
+  static const String saveTaskBtn = 'Save task';
 
   // Reports Screen Strings
   static const String reportsTitle = 'Reports';
@@ -119,6 +176,166 @@ class AppString {
   static const String screenshotsSub = 'Review captured work activity';
   static const String loginActivities = 'Login activities';
   static const String loginActivitiesSub = 'Login time, device and location';
+
+  // Reports Screen Group Headers & Detailed Cards
+  static const String peopleAndTimeHeader = 'PEOPLE AND TIME';
+  static const String projectsAndMoneyHeader = 'PROJECTS AND MONEY';
+  static const String comingSoonLabel = 'Coming soon';
+  static const String onScreenFormat = 'On screen';
+  static const String excelPdfCsvFormat = 'Excel, PDF, CSV';
+  static const String excelCsvFormat = 'Excel, CSV';
+
+  static const String employeeProductivityTitle = 'Employee productivity';
+  static const String employeeProductivitySub =
+      'Productive, non-productive and neutral time, activity and the apps and websites used, for a member or a department.';
+  static const String employeeProductivityFilters =
+      'Filters: Dates, members, projects, team, designation';
+
+  static const String teamProductivityTitle = 'Team productivity';
+  static const String teamProductivitySub =
+      'Everyone side by side for a date range: tracked, productive, non-productive, neutral and idle time, and productive %, with totals.';
+  static const String teamProductivityFilters =
+      'Filters: Dates, department, team, projects, members';
+  static const String reportsComingSoonFooter =
+      'Excel, PDF and CSV, like the other reports, once it is ready.';
+
+  static const String attendanceReportSub =
+      'Who was present, late or left early on a day, and each member\'s days, leave, payable days and overtime over a range.';
+  static const String attendanceReportFilters =
+      'Filters: Day or dates, members, projects, team, status';
+
+  static const String timesheetsTitle = 'Timesheets';
+  static const String timesheetsSub =
+      'Logged or billable hours (or amounts) per member and project by day, week or month, and the weekly timesheets to approve.';
+  static const String timesheetsFilters =
+      'Filters: Dates, period, members, projects, designations, status';
+  static const String timesheetApprovalsTitle = 'Timesheet Approvals';
+
+  static const String workloadUtilizationTitle = 'Workload utilization';
+  static const String workloadUtilizationSub =
+      'Capacity, allocated and logged time per person and week, utilization and billable utilization, and who is over-allocated.';
+  static const String workloadUtilizationFilters =
+      'Filters: Dates, members, projects, team';
+  static const String workloadTitle = 'Workload';
+
+  static const String projectProgressTitle = 'Project progress';
+  static const String projectProgressSub =
+      'Status, health, timeline, time tracked against the estimate and budget spent, for every project.';
+  static const String projectProgressFilters =
+      'Filters: Status, client, lead, type, health';
+
+  static const String clientBillingTitle = 'Client billing';
+  static const String clientBillingSub =
+      'Billable time per client before it is invoiced, the changes made to it, and the invoices with what is paid and still owed.';
+  static const String clientBillingFilters =
+      'Filters: Client, period, status, currency';
+  static const String billingReviewTitle = 'Billing Review';
+  static const String clientInvoicesTitle = 'Client Invoices';
+
+  static const String revenueTitle = 'Revenue';
+  static const String revenueSub =
+      'Invoiced and collected amounts per month, client and project, in each currency, with what is outstanding and overdue.';
+  static const String revenueFilters = 'Filters: Dates, client, currency';
+
+  static const String profitabilityTitle = 'Profitability';
+  static const String profitabilitySub =
+      'Billed revenue, the cost of the time spent, profit and margin per project and client for a period, against the estimate.';
+  static const String profitabilityFilters =
+      'Filters: Dates, client, projects, status';
+
+  static const String screenshotsCardTitle = 'Screenshots';
+  static const String screenshotsCardSub =
+      'Review captured work activity, idle time and screenshot timeline.';
+  static const String screenshotsCardFilters =
+      'Filters: Dates, members, projects, team';
+
+  static const String loginActivitiesCardTitle = 'Login activities';
+  static const String loginActivitiesCardSub =
+      'Track user login times, app versions, IP addresses, and login locations.';
+  static const String loginActivitiesCardFilters =
+      'Filters: Dates, members, IP, place';
+
+  static const String realTimeCardSub =
+      'Monitor active member activity, working app, current task and live status in real time.';
+  static const String realTimeCardFilters =
+      'Filters: Statuses, projects, apps, members';
+
+  // Real Time Screen Strings
+  static const String realTimeTitle = 'Real Time';
+  static const String liveBadgeLabel = '● Live';
+  static const String searchMembersProjectsTasksHint =
+      'Search members, projects, tasks';
+  static const String allAppsHint = 'All apps';
+  static const String refreshBtnText = 'Refresh';
+
+  static const String membersMetricLabel = 'Members';
+  static const String workingNowMetricLabel = 'Working now';
+  static const String idleOrOnBreakMetricLabel = 'Idle or on break';
+  static const String nonProductiveMetricLabel = 'Non-productive';
+
+  static const String liveMemberActivityHeader = 'Live member activity';
+  static const String liveMemberActivitySub =
+      '15 visible members · 16 working now';
+  static const String activeStatusBadge = '• Active';
+  static const String projectLabelText = 'Project';
+  static const String taskLabelText = 'Task';
+  static const String appLabelText = 'App';
+  static const String activityDotLink = 'Activity •';
+  static const String screenshotLinkText = 'Screenshot';
+  static const String viewDetailsLinkText = 'View details';
+
+  // Projects Screen Controls
+  static const String activeTabLabel = 'Active';
+  static const String archivedTabLabel = 'Archived';
+  static const String searchNameOrProjectIdHint = 'Search name or project ID';
+  static const String createProjectBtnText = '+ Create project';
+  static const String allStatusesHint = 'All statuses';
+  static const String columnsBtnText = 'Columns';
+  static const String exportBtnText = 'Export';
+
+  // Projects Metric Summary Cards
+  static const String totalProjectsLabel = 'Total projects';
+  static const String revenueBudgetInrLabel = 'Revenue budget\n(INR)';
+  static const String internalCostInrLabel = 'Internal cost (INR)';
+  static const String estProfitInrLabel = 'Est. profit (INR)';
+  static const String needsAttentionLabel = 'Needs attention';
+
+  // Workload Screen Strings
+  static const String workloadScreenTitle = 'Workload';
+  static const String exportLink = 'Export ↓';
+  static const String dateRangeNovDecVal = 'Nov 23 – Dec 18, 2026';
+  static const String weeklyPeriodHint = 'Weekly';
+
+  static const String capacityLabel = 'Capacity';
+  static const String capacityValueText = '3723:00';
+  static const String capacitySubText = '8.5 h a day';
+
+  static const String allocatedLabel = 'Allocated';
+  static const String allocatedValueText = '27320:00';
+  static const String allocatedSubText = '23597:00 over-allocated';
+
+  static const String loggedLabel = 'Logged';
+  static const String loggedValueText = '2729:27';
+  static const String loggedSubText = '2698:31 not approved';
+
+  static const String utilizationLabel = 'Utilization';
+  static const String utilizationValueText = '73%';
+  static const String utilizationSubText = 'Total capacity';
+
+  static const String billableUtilizationLabel = 'Billable utilization';
+  static const String billableUtilizationValueText = '57%';
+  static const String billableUtilizationSubText = '2127:10 billable';
+
+  static const String workloadLegendHeader = 'Workload legend';
+  static const String noCapacityLegend = 'No capacity';
+  static const String under60Legend = 'Under 60%';
+  static const String range60To100Legend = '60–100%';
+  static const String over100Legend = 'Over 100%';
+  static const String notApprovedYetLegend = 'Not approved yet';
+
+  static const String weeklyWorkloadMembersHeader =
+      'Weekly workload · 23 visible members';
+  static const String memberHeader = 'Member';
 
   // Profile Screen Strings
   static const String profileTitle = 'Profile';

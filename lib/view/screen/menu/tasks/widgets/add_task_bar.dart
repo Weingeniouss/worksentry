@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:worksentry/controller/ui/tasks/tasks_controller.dart';
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/utils/app_color.dart';
+import 'package:worksentry/view/utils/app_icon.dart';
 import 'package:worksentry/view/utils/app_string.dart';
 import 'package:worksentry/view/utils/widgets/common_button.dart';
 
@@ -28,7 +29,7 @@ class AddTaskBarSection extends StatelessWidget {
 
           const SizedBox(height: 16),
 
-          // + Add task list link & Tray Download Icon Row
+          // + Add task list link & Action Icons Row (Import, Export)
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -43,20 +44,34 @@ class AddTaskBarSection extends StatelessWidget {
                   ),
                 ),
               ),
-              IconButton(
-                onPressed: controller.onDownloadTasks,
-                icon: Icon(
-                  Icons.file_download_outlined,
-                  color: AppColor.getLabelTextColor(isDark),
-                  size: 22,
-                ),
+              Row(
+                children: [
+                  IconButton(
+                    onPressed: controller.onImportTasks,
+                    tooltip: AppString.importTasks,
+                    icon: Icon(
+                      Icons.file_upload_outlined,
+                      color: AppColor.getLabelTextColor(isDark),
+                      size: 22,
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: controller.onExportTasks,
+                    tooltip: AppString.exportTasks,
+                    icon: Icon(
+                      AppIcon.fileDownload,
+                      color: AppColor.getLabelTextColor(isDark),
+                      size: 22,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
 
           const SizedBox(height: 12),
 
-          // Search Field Bar
+          // Search Field Bar with Tune Filter Icon
           Container(
             decoration: BoxDecoration(
               color: AppColor.getInputFillColor(isDark),
@@ -88,17 +103,17 @@ class AddTaskBarSection extends StatelessWidget {
                   color: AppColor.getInputHintColor(isDark),
                 ),
                 prefixIcon: Icon(
-                  Icons.search_rounded,
+                  AppIcon.search,
                   color: AppColor.getInputHintColor(isDark),
                   size: 22,
                 ),
                 suffixIcon: IconButton(
                   icon: Icon(
-                    Icons.tune_rounded,
+                    AppIcon.tune,
                     color: AppColor.getLabelTextColor(isDark),
                     size: 20,
                   ),
-                  onPressed: () {},
+                  onPressed: controller.onFilterTap,
                 ),
                 border: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(

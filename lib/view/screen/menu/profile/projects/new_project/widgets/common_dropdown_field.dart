@@ -9,7 +9,9 @@ class CommonDropdownField extends StatelessWidget {
   final String valueText;
   final String hintText;
   final String? helperText;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
+  final List<String>? items;
+  final ValueChanged<String>? onItemSelected;
 
   const CommonDropdownField({
     super.key,
@@ -17,8 +19,90 @@ class CommonDropdownField extends StatelessWidget {
     required this.valueText,
     required this.hintText,
     this.helperText,
-    required this.onTap,
+    this.onTap,
+    this.items,
+    this.onItemSelected,
   });
+
+  void _showDropdownSheet(BuildContext context, bool isDark) {
+    if (items == null || items!.isEmpty) return;
+
+    Get.bottomSheet(
+      Container(
+        constraints: BoxConstraints(
+          maxHeight: Get.height * 0.5,
+        ),
+        decoration: BoxDecoration(
+          color: AppColor.getCardColor(isDark),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 12),
+            Container(
+              width: 36,
+              height: 4,
+              decoration: BoxDecoration(
+                color: AppColor.getInputHintColor(isDark).withValues(alpha: 0.4),
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Expanded(
+              child: SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                child: Column(
+                  children: items!.map((item) {
+                    final bool isSelected = item == valueText;
+
+                    return GestureDetector(
+                      onTap: () {
+                        if (onItemSelected != null) {
+                          onItemSelected!(item);
+                        }
+                        Get.back();
+                      },
+                      child: Container(
+                        width: double.infinity,
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 4,
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 14,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? AppColor.getNavActiveBgColor(isDark)
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          item,
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight:
+                                isSelected ? FontWeight.w700 : FontWeight.w500,
+                            color: isSelected
+                                ? AppColor.primaryButton
+                                : AppColor.getTitleTextColor(isDark),
+                          ),
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+        ),
+      ),
+      isScrollControlled: true,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,17 +115,25 @@ class CommonDropdownField extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-              color: AppColor.getLabelTextColor(isDark),
+          if (label.isNotEmpty) ...[
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+                color: AppColor.getLabelTextColor(isDark),
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
+            const SizedBox(height: 8),
+          ],
           GestureDetector(
-            onTap: onTap,
+            onTap: () {
+              if (onTap != null) {
+                onTap!();
+              } else {
+                _showDropdownSheet(context, isDark);
+              }
+            },
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               decoration: BoxDecoration(
@@ -64,23 +156,24 @@ class CommonDropdownField extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    hasValue ? valueText : hintText,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w400,
-                      color: hasValue
-                          ? AppColor.getTitleTextColor(isDark)
-                          : AppColor.getInputHintColor(isDark),
+                  Expanded(
+                    child: Text(
+                      hasValue ? valueText : hintText,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        color: hasValue
+                            ? AppColor.getTitleTextColor(isDark)
+                            : AppColor.getInputHintColor(isDark),
+                      ),
                     ),
                   ),
-                  Text(
-                    'v',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: AppColor.getInputHintColor(isDark),
-                    ),
+                  Icon(
+                    Icons.keyboard_arrow_down_rounded,
+                    size: 20,
+                    color: AppColor.getInputHintColor(isDark),
                   ),
                 ],
               ),

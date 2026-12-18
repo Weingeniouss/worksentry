@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/utils/app_color.dart';
+import 'package:worksentry/view/utils/app_icon.dart';
 import 'package:worksentry/view/utils/app_string.dart';
 
 class AttendanceMetricsGrid extends StatelessWidget {
@@ -12,67 +13,75 @@ class AttendanceMetricsGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeController themeController = Get.find<ThemeController>();
 
+    final List<Map<String, dynamic>> metrics = [
+      {
+        'label': AppString.presentLabel,
+        'count': AppString.presentCount,
+        'dotColor': AppColor.productiveGreen,
+        'icon': AppIcon.personOutline,
+      },
+      {
+        'label': AppString.absentLabel,
+        'count': AppString.absentCount,
+        'dotColor': AppColor.nonProductiveRed,
+        'icon': Icons.person_off_outlined,
+      },
+      {
+        'label': AppString.lateLabel,
+        'count': '16',
+        'dotColor': AppColor.inactiveAmber,
+        'icon': AppIcon.accessTime,
+      },
+      {
+        'label': AppString.leftEarlyLabel,
+        'count': '0',
+        'dotColor': AppColor.inactiveAmber,
+        'icon': Icons.logout_rounded,
+      },
+      {
+        'label': 'On time',
+        'count': '3',
+        'dotColor': AppColor.primaryButton,
+        'icon': AppIcon.eventAvailable,
+      },
+    ];
+
     return Obx(() {
       final bool isDark = themeController.isDarkMode.value;
 
-      return Column(
-        children: [
-          Row(
-            children: [
-              Expanded(
+      return SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        physics: const BouncingScrollPhysics(),
+        child: Row(
+          children: metrics.map<Widget>((item) {
+            return Padding(
+              padding: const EdgeInsets.only(right: 12.0),
+              child: SizedBox(
+                width: 155,
                 child: _buildMetricCard(
-                  count: AppString.presentCount,
-                  label: AppString.presentLabel,
-                  countColor: isDark ? AppColor.successGreen : const Color(0xFF059669),
+                  label: item['label'],
+                  count: item['count'],
+                  dotColor: item['dotColor'],
+                  icon: item['icon'],
                   isDark: isDark,
                 ),
               ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: _buildMetricCard(
-                  count: AppString.absentCount,
-                  label: AppString.absentLabel,
-                  countColor: AppColor.getTitleTextColor(isDark),
-                  isDark: isDark,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(width: 14, height: 14),
-          Row(
-            children: [
-              Expanded(
-                child: _buildMetricCard(
-                  count: AppString.lateCount,
-                  label: AppString.lateLabel,
-                  countColor: AppColor.getTitleTextColor(isDark),
-                  isDark: isDark,
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: _buildMetricCard(
-                  count: AppString.leftEarlyCount,
-                  label: AppString.leftEarlyLabel,
-                  countColor: AppColor.getTitleTextColor(isDark),
-                  isDark: isDark,
-                ),
-              ),
-            ],
-          ),
-        ],
+            );
+          }).toList(),
+        ),
       );
     });
   }
 
   Widget _buildMetricCard({
-    required String count,
     required String label,
-    required Color countColor,
+    required String count,
+    required Color dotColor,
+    required IconData icon,
     required bool isDark,
   }) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColor.getCardColor(isDark),
         borderRadius: BorderRadius.circular(16),
@@ -93,21 +102,56 @@ class AttendanceMetricsGrid extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Row(
+                  children: [
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: dotColor,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 5),
+                    Icon(
+                      icon,
+                      size: 15,
+                      color: AppColor.getSubtitleTextColor(isDark),
+                    ),
+                    const SizedBox(width: 5),
+                    Expanded(
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.getSubtitleTextColor(isDark),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                AppIcon.infoOutline,
+                size: 14,
+                color: AppColor.getInputHintColor(isDark),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
           Text(
             count,
             style: TextStyle(
-              fontSize: 26,
+              fontSize: 22,
               fontWeight: FontWeight.w800,
-              color: countColor,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w400,
-              color: AppColor.getSubtitleTextColor(isDark),
+              color: AppColor.getTitleTextColor(isDark),
             ),
           ),
         ],

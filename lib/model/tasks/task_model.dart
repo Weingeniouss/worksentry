@@ -5,9 +5,9 @@ class TaskModel {
   final String code;
   final String projectName;
   final String title;
-  final String status; // In Progress, Open, Hold, Completed
+  final String status; // In Progress, Open, Hold, Completed, Blocked
   final String priority; // None, Low, Medium, High
-  final String date;
+  final String date; // Date or Unscheduled
   final String assigneeInitials;
 
   TaskModel({
@@ -210,18 +210,28 @@ class TaskGroupModel {
         ],
       ),
       TaskGroupModel(
-        groupName: 'Sales & Marketing',
-        count: 1,
+        groupName: 'Unscheduled & Blocked Tasks',
+        count: 2,
         tasks: [
           TaskModel(
-            id: '16',
-            code: 'S&M-T1',
-            projectName: 'Sales & Marketing',
-            title: 'Sales and Marketing',
-            status: 'Open',
-            priority: 'None',
-            date: '31 Jan 2027',
-            assigneeInitials: 'SH',
+            id: '17',
+            code: 'UB-T1',
+            projectName: 'Orlove Diamonds',
+            title: 'Initial brief review and estimate',
+            status: AppString.openStatus,
+            priority: 'Low',
+            date: AppString.unscheduled,
+            assigneeInitials: 'AR',
+          ),
+          TaskModel(
+            id: '18',
+            code: 'UB-T2',
+            projectName: 'Kohira',
+            title: 'API integration blocked by third party key',
+            status: AppString.blocked,
+            priority: 'High',
+            date: '31 Dec 2026',
+            assigneeInitials: 'KS',
           ),
         ],
       ),

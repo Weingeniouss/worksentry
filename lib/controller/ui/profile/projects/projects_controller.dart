@@ -10,6 +10,18 @@ class ProjectsController extends GetxController {
   final RxList<ProjectModel> projectsList = <ProjectModel>[].obs;
   final RxString searchQuery = ''.obs;
 
+  final RxInt selectedTab = 0.obs; // 0 = Active, 1 = Archived
+  final RxString selectedStatus = 'All statuses'.obs;
+  final RxInt selectedViewMode = 0.obs; // 0 = Table, 1 = Board
+
+  final List<String> statusOptions = [
+    'All statuses',
+    'Active',
+    'Open',
+    'On hold',
+    'Completed',
+  ];
+
   @override
   void onInit() {
     super.onInit();
@@ -20,12 +32,38 @@ class ProjectsController extends GetxController {
   }
 
   List<ProjectModel> get filteredProjects {
-    if (searchQuery.value.isEmpty) {
-      return projectsList;
-    }
     return projectsList.where((project) {
-      return project.name.toLowerCase().contains(searchQuery.value);
+      final matchesQuery = searchQuery.value.isEmpty ||
+          project.name.toLowerCase().contains(searchQuery.value);
+
+      return matchesQuery;
     }).toList();
+  }
+
+  void selectTab(int index) {
+    selectedTab.value = index;
+  }
+
+  void selectStatus(String status) {
+    selectedStatus.value = status;
+  }
+
+  void selectViewMode(int index) {
+    selectedViewMode.value = index;
+  }
+
+  void onExport() {
+    AppToast.showInfo(
+      title: 'Export',
+      description: 'Exporting projects data...',
+    );
+  }
+
+  void onColumnsTap() {
+    AppToast.showInfo(
+      title: 'Columns',
+      description: 'Customizing table columns...',
+    );
   }
 
   void onNewProject() {

@@ -144,7 +144,9 @@ class TaskCard extends StatelessWidget {
       case 'open':
         return AppColor.linkBlue;
       case 'hold':
-        return AppColor.primaryButton;
+        return AppColor.warningOrange;
+      case 'blocked':
+        return AppColor.errorRed;
       case 'completed':
         return AppColor.successGreen;
       default:
