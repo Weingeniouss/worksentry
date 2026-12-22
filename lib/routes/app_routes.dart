@@ -32,4 +32,11 @@ abstract class AppRoutes {
   static const newTask = '/new_task';
   static const workload = '/workload';
   static const realTime = '/real_time';
+  static const settings = '/settings';
+  static const workspace = '/workspace';
+  static const roleChangeLog = '/role_change_log';
+  static const rolesAndPermissions = '/roles_and_permissions';
+  static const notificationsSettings = '/notifications_settings';
+  static const emailReports = '/email_reports';
+  static const screenshotsSettings = '/screenshots_settings';
 }

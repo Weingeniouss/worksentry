@@ -306,7 +306,7 @@ class ReportsScreen extends StatelessWidget {
         const SizedBox(height: 24),
 
         // SECTION 2: PROJECTS AND MONEY
-        _buildSectionHeader(AppString.peopleAndTimeHeader, themeController),
+        _buildSectionHeader(AppString.projectsAndMoneyHeader, themeController),
         const SizedBox(height: 14),
 
         // 9. Project progress Card
@@ -348,7 +348,24 @@ class ReportsScreen extends StatelessWidget {
 
         const SizedBox(height: 16),
 
-        // 11. Revenue Card (Coming soon)
+        // 11. Invoices Card
+        DetailedReportCategoryCard(
+          icon: AppIcon.barChart,
+          title: AppString.invoicesTitle,
+          description: AppString.invoicesReportSub,
+          filterText: AppString.invoicesReportFilters,
+          actionLinks: [
+            ReportActionLink(
+              title: AppString.invoicesTitle,
+              formatText: AppString.excelPdfCsvFormat,
+              onTap: () => Get.toNamed(AppRoutes.invoices),
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 16),
+
+        // 12. Revenue Card (Coming soon)
         const DetailedReportCategoryCard(
           icon: AppIcon.creditCard,
           title: AppString.revenueTitle,
@@ -360,7 +377,7 @@ class ReportsScreen extends StatelessWidget {
 
         const SizedBox(height: 16),
 
-        // 12. Profitability Card (Coming soon)
+        // 13. Profitability Card (Coming soon)
         const DetailedReportCategoryCard(
           icon: AppIcon.pieChart,
           title: AppString.profitabilityTitle,
@@ -368,6 +385,137 @@ class ReportsScreen extends StatelessWidget {
           description: AppString.profitabilitySub,
           filterText: AppString.profitabilityFilters,
           footerText: AppString.reportsComingSoonFooter,
+        ),
+
+        const SizedBox(height: 24),
+
+        // SECTION 3: ADMINISTRATION & WORKSPACE
+        _buildSectionHeader(
+          AppString.administrationAndWorkspaceHeader,
+          themeController,
+        ),
+        const SizedBox(height: 14),
+
+        // 14. People & Teams Card
+        DetailedReportCategoryCard(
+          icon: AppIcon.personOutline,
+          title: AppString.peopleAndTeams,
+          description: AppString.peopleAndTeamsSub,
+          filterText: AppString.peopleAndTeamsReportFilters,
+          actionLinks: [
+            ReportActionLink(
+              title: AppString.peopleTitle,
+              formatText: AppString.onScreenFormat,
+              onTap: () => Get.toNamed(AppRoutes.people),
+            ),
+            ReportActionLink(
+              title: AppString.teamsTitle,
+              formatText: AppString.onScreenFormat,
+              onTap: () => Get.toNamed(AppRoutes.teams),
+            ),
+          ],
+        ),
+
+        // const SizedBox(height: 16),
+
+        // 15. Workspace Rules Card
+        // DetailedReportCategoryCard(
+        //   icon: AppIcon.tune,
+        //   title: AppString.workspaceSettings,
+        //   description: AppString.workspaceReportSub,
+        //   filterText: AppString.workspaceReportFilters,
+        //   actionLinks: [
+        //     ReportActionLink(
+        //       title: AppString.workspaceSettings,
+        //       formatText: AppString.onScreenFormat,
+        //       onTap: () => Get.toNamed(AppRoutes.workspace),
+        //     ),
+        //   ],
+        // ),
+
+        const SizedBox(height: 16),
+
+        // 16. Designations Card
+        DetailedReportCategoryCard(
+          icon: AppIcon.personOutline,
+          title: AppString.designationsTitle,
+          description: AppString.designationsReportSub,
+          filterText: AppString.designationsReportFilters,
+          actionLinks: [
+            ReportActionLink(
+              title: AppString.designationsTitle,
+              formatText: AppString.onScreenFormat,
+              onTap: () => Get.toNamed(AppRoutes.designations),
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 16),
+
+        // 17. Departments Card
+        DetailedReportCategoryCard(
+          icon: AppIcon.personOutline,
+          title: AppString.departments,
+          description: AppString.departmentsReportSub,
+          filterText: AppString.departmentsReportFilters,
+          actionLinks: [
+            ReportActionLink(
+              title: AppString.departments,
+              formatText: AppString.onScreenFormat,
+              onTap: () => Get.toNamed(AppRoutes.designations),
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 16),
+
+        // 18. Holidays Card
+        DetailedReportCategoryCard(
+          icon: AppIcon.calendarToday,
+          title: AppString.holidaysTitle,
+          description: AppString.holidaysReportSub,
+          filterText: AppString.holidaysReportFilters,
+          actionLinks: [
+            ReportActionLink(
+              title: AppString.holidaysTitle,
+              formatText: AppString.onScreenFormat,
+              onTap: () => Get.toNamed(AppRoutes.holidays),
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 16),
+
+        // 19. Breaks Card
+        DetailedReportCategoryCard(
+          icon: AppIcon.accessTime,
+          title: AppString.breaksTitle,
+          description: AppString.breaksReportSub,
+          filterText: AppString.breaksReportFilters,
+          actionLinks: [
+            ReportActionLink(
+              title: AppString.breaksTitle,
+              formatText: AppString.onScreenFormat,
+              onTap: () => Get.toNamed(AppRoutes.breaks),
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 16),
+
+        // 20. Support & tickets Card
+        DetailedReportCategoryCard(
+          icon: AppIcon.ticket,
+          title: AppString.supportAndTicketsTitle,
+          description: AppString.supportTicketsReportSub,
+          filterText: AppString.supportTicketsReportFilters,
+          actionLinks: [
+            ReportActionLink(
+              title: AppString.supportAndTicketsTitle,
+              formatText: AppString.onScreenFormat,
+              onTap: () => Get.toNamed(AppRoutes.supportTickets),
+            ),
+          ],
         ),
 
         const SizedBox(height: 20),

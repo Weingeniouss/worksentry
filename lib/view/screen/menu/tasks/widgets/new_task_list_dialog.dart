@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:worksentry/controller/ui/tasks/new_task_list_controller.dart';
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
-import 'package:worksentry/view/screen/menu/profile/projects/new_project/widgets/common_dropdown_field.dart';
+import 'package:worksentry/view/screen/menu/reports/projects/new_project/widgets/common_dropdown_field.dart';
 import 'package:worksentry/view/utils/app_color.dart';
 import 'package:worksentry/view/utils/app_icon.dart';
 import 'package:worksentry/view/utils/app_string.dart';

@@ -25,6 +25,7 @@ class AppIcon {
   static const IconData tune = Icons.tune_rounded;
   static const IconData download = Icons.south_rounded;
   static const IconData fileDownload = Icons.file_download_outlined;
+  static const IconData refresh = Icons.refresh_rounded;
   static const IconData calendarMonth = Icons.calendar_month_outlined;
   static const IconData calendarToday = Icons.calendar_today_outlined;
   static const IconData eventAvailable = Icons.event_available_outlined;

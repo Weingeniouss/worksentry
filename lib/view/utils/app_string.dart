@@ -180,6 +180,8 @@ class AppString {
   // Reports Screen Group Headers & Detailed Cards
   static const String peopleAndTimeHeader = 'PEOPLE AND TIME';
   static const String projectsAndMoneyHeader = 'PROJECTS AND MONEY';
+  static const String administrationAndWorkspaceHeader =
+      'ADMINISTRATION & WORKSPACE';
   static const String comingSoonLabel = 'Coming soon';
   static const String onScreenFormat = 'On screen';
   static const String excelPdfCsvFormat = 'Excel, PDF, CSV';
@@ -259,6 +261,284 @@ class AppString {
       'Monitor active member activity, working app, current task and live status in real time.';
   static const String realTimeCardFilters =
       'Filters: Statuses, projects, apps, members';
+
+  static const String designationsReportSub =
+      'Manage roles and member assignments across workspace departments.';
+  static const String designationsReportFilters =
+      'Filters: Members, roles, department';
+  static const String departmentsReportSub =
+      'Manage workspace departments and member distribution.';
+  static const String departmentsReportFilters =
+      'Filters: Department, members';
+  static const String holidaysReportSub =
+      'Workspace and team non-working days and holiday calendar.';
+  static const String holidaysReportFilters =
+      'Filters: Month, year, workspace, teams';
+  static const String breaksReportSub =
+      'Paid and unpaid break schedules and duration logs.';
+  static const String breaksReportFilters =
+      'Filters: Type, break name, members';
+  static const String supportTicketsReportSub =
+      'Track open tickets, support issues and resolution status.';
+  static const String supportTicketsReportFilters =
+      'Filters: Subject, operating system, status';
+
+  static const String peopleAndTeamsReportFilters =
+      'Filters: Members, roles, department, workspace';
+  static const String workspaceReportSub =
+      'Company details and rules that apply to everyone in this workspace.';
+  static const String workspaceReportFilters =
+      'Filters: Permissions, activity limits, time zone';
+  static const String invoicesReportSub =
+      'Invoices, total transactions, paid billing history and payment period logs.';
+  static const String invoicesReportFilters =
+      'Filters: Client, period, status, invoice ID';
+
+  // Settings Screen Strings
+  static const String settingsTitle = 'Settings';
+  static const String accountAndWorkspaceHeader = 'Account & workspace';
+  static const String profileSettings = 'Profile settings';
+  static const String workspaceSettings = 'Workspace';
+  static const String roleChangeLog = 'Role change log';
+  static const String rolesAndPermissions = 'Roles & permissions';
+
+  static const String workManagementHeader = 'Work management';
+  static const String trackerSettings = 'Tracker';
+
+  static const String preferencesHeader = 'Preferences';
+  static const String notificationsSettings = 'Notifications';
+  static const String emailReportsSettings = 'Email reports';
+  static const String billingSettings = 'Billing';
+  static const String weingeniousTechnocrats = 'Weingenious Technocrats';
+
+  // Screenshots Settings Screen Strings
+  static const String screenshotsSettingsTitle = 'Screenshots';
+  static const String screenshotsSettingsSub =
+      'How screenshots are taken and who may delete or download them.';
+  static const String captureHeader = 'Capture';
+  static const String screenshotModeLabel = 'Screenshot mode';
+  static const String screenshotModeSub =
+      'How the desktop app captures screens.';
+  static const String screenshotsInBackgroundOption =
+      'Screenshots in the background';
+
+  static const String permissionsHeader = 'Permissions';
+  static const String employeesCanDeleteScreenshotsLabel =
+      'Employees can delete screenshots';
+  static const String projectManagersCanDeleteScreenshotsLabel =
+      'Project managers can delete screenshots';
+  static const String employeesCanViewTheirOwnScreenshotsLabel =
+      'Employees can view their own screenshots';
+  static const String allowScreenshotDownloadsLabel =
+      'Allow screenshot downloads';
+  static const String allowScreenshotDownloadsSub =
+      'When off, only the Admin can download.';
+
+  // Roles & Permissions Screen Strings
+  static const String rolesAndPermissionsSub =
+      'What each role can see and do, and exceptions for single people.';
+  static const String rolePermissionsTab = 'Role permissions';
+  static const String userExceptionsTab = 'User exceptions';
+  static const String privacySettingsTab = 'Privacy settings';
+  static const String changeHistoryTab = 'Change history';
+
+  static const String editingRoleLabel = 'Editing role';
+  static const String executiveManagerRole = 'Executive Manager';
+  static const String peopleAndEnabledStats = '0 people • 42 of 64 enabled';
+  static const String allModulesHint = 'All modules';
+  static const String onlyChangesLabel = 'Only changes';
+  static const String adminsFullAccessTitle =
+      'Admins (5) always have full access';
+  static const String adminsFullAccessSub =
+      'Admin-only and universal permissions are always protected.';
+  static const String permissionGroupsHeaderPrefix = 'Permission groups · ';
+
+  static const String userExceptionsSub =
+      'Give one person more or less than their role allows. Deny always wins.';
+  static const String searchPeopleHint = 'Search people';
+  static const String chooseAPersonTitle = 'Choose a person';
+  static const String chooseAPersonSub =
+      'Pick someone on the left to see and change their exceptions.';
+  static const String exceptionsForPrefix = 'Exceptions for ';
+
+  static const String privacySettingsSub =
+      'These company switches change what roles may do. The role grid shows an "i" on every cell that depends on one of them.';
+
+  static const String anyRoleHint = 'Any role';
+  static const String anyPersonHint = 'Any person';
+  static const String exportCsvBtn = 'Export CSV';
+
+  static const String changedFromDefaultLegend = 'Changed from default';
+  static const String emailCodePrivacyLegend =
+      'Email code or privacy-dependent permission';
+  static const String changesReachNotice =
+      'Changes reach signed-in people within about a minute.';
+  static const String discardBtnText = 'Discard';
+
+  // Email Reports Screen Strings
+  static const String emailReportsTitle = 'Email reports';
+  static const String emailReportsSub =
+      'Daily, weekly, monthly and task summary emails.';
+  static const String emailReportsInfoBanner =
+      'Get a short summary of your team\'s work by email. Each report is off until you switch it on. Numbers follow your attendance settings and match the dashboard and Attendance page.';
+
+  static const String dailyReportTitle = 'Daily report';
+  static const String dailyReportSub =
+      'Every working morning: who worked yesterday, hours worked, and who was late, left early or had low activity.';
+  static const String sendAtLabel = 'Send at';
+  static const String yourCompanyTimeLabel = 'Your company time.';
+  static const String alsoSendOnDaysOffLabel = 'Also send on days off';
+  static const String alsoSendOnDaysOffSub =
+      'Send a report for weekends and holidays too.';
+  static const String sendWhenNobodyWorkedLabel = 'Send when nobody worked';
+  static const String sendWhenNobodyWorkedSub =
+      'Off: no email when no time was tracked.';
+  static const String whatIsInTheEmailHeader = 'What is in the email';
+  static const String whatIsInTheEmailSub =
+      'Always included: who was at work, hours and activity, who needs attention and who was on leave. Add:';
+  static const String teamHoursCheckedLabel =
+      'Team hours (everyone who worked, with In/out times)';
+  static const String hoursByProjectCheckedLabel = 'Hours by project';
+  static const String waitingForApprovalCheckedLabel = 'Waiting for approval';
+
+  static const String weeklyReportTitle = 'Weekly report';
+  static const String weeklyReportSub =
+      'Once a week: how the week went compared with the week before, and people who were late or absent several times.';
+  static const String weekRunsLabel = 'Week runs';
+  static const String weekRunsSub =
+      'Which 7 days count as one week. Most companies use Monday to Sunday.';
+  static const String sendOnLabel = 'Send on';
+  static const String sendOnSub =
+      'The report covers the last full week before this day.';
+
+  static const String monthlyReportTitle = 'Monthly report';
+  static const String monthlyReportSub =
+      'Once a month: hours, attendance for each person (ready for payroll) and an Excel download.';
+  static const String monthlySendOnSub =
+      'First working day skips weekends and holidays so reports do not arrive on a Sunday.';
+  static const String attendanceTableLabel = 'Attendance table';
+  static const String attendanceTableSub =
+      'The email shows up to 50 people; the Excel download has everyone.';
+
+  static const String taskSummaryTitle = 'Task summary';
+  static const String taskSummarySub =
+      'Every working morning: completed tasks, time spent on each task, new tasks and overdue tasks.';
+  static const String taskSummarySendOnDaysOffSub =
+      'Send a summary for weekends and holidays too.';
+  static const String groupTasksByLabel = 'Group tasks by';
+  static const String groupTasksBySub =
+      'Person: what each person did. Project: what happened in each project.';
+  static const String taskSummaryIncludedIntro =
+      'A short summary is always at the top. Include:';
+  static const String completedTasksLabel = 'Completed tasks';
+  static const String timeSpentOnTasksLabel = 'Time spent on tasks';
+  static const String newTasksLabel = 'New tasks';
+  static const String overdueTasksLabel = 'Overdue tasks';
+  static const String timeTrackedNoTaskLabel = 'Time tracked with no task';
+
+  static const String pointSomeoneOutTitle = 'When to point someone out';
+  static const String pointSomeoneOutSub =
+      'Weekly and monthly reports list a person only when something happens several times. For example, "Late 3 days" lists anyone late on 3 or more days of the week. Untick a line to never show it.';
+  static const String resetToDefaultsLink = 'Reset to defaults';
+  static const String personColumnHeader = 'Person';
+  static const String weeklyColumnHeader = 'Weekly';
+  static const String monthlyColumnHeader = 'Monthly';
+  static const String pointSomeoneOutNote =
+      'Late and left early use your start/end times and allowed margin from Attendance settings. Low activity uses your low activity level. Leave and holidays are not counted.';
+
+  static const String whoIsInReportsTitle = 'Who is in the reports';
+  static const String whoIsInReportsSub =
+      'The same for the daily, weekly and monthly report.';
+  static const String teamsHeaderLabel = 'Teams';
+  static const String noTeamsChosenSub =
+      'No team chosen: everyone in the company. No teams yet.';
+  static const String peopleNotInReportsHeader = 'People not in the reports';
+  static const String peopleNotInReportsSub =
+      'Leave out people who do not need to be reported on, such as owners or managers who do not track time. Admins among them still receive reports.';
+
+  static const String whoGetsReportsTitle = 'Who gets the reports';
+  static const String sendToAllAdminsLabel = 'Send to all Admins';
+  static const String sendToAllAdminsSub =
+      'Each Admin can switch reports off under My email or from the email.';
+
+  static const String myEmailHeader = 'My email';
+  static const String myEmailSub =
+      'Only for you. Applies when Admins get the reports.';
+  static const String iReceiveDailyReport = 'I receive the daily report';
+  static const String iReceiveWeeklyReport = 'I receive the weekly report';
+  static const String iReceiveMonthlyReport = 'I receive the monthly report';
+  static const String iReceiveTaskSummary = 'I receive the task summary';
+
+  static const String otherPeopleHeader = 'Other people';
+  static const String otherPeopleSub =
+      'Anyone else, such as HR or an accountant. Up to 10 people. They must confirm by email before reports are sent.';
+  static const String samePeopleForAllReportsCheckbox =
+      'Same people for all reports';
+  static const String noOtherPeopleYetText = 'No other people yet';
+
+  static const String recentReportsTitle = 'Recent reports';
+  static const String onState = 'On';
+  static const String offState = 'Off';
+
+  // Notifications Settings Screen Strings
+  static const String notificationsTitle = 'Notifications';
+  static const String notificationsSub = 'Manage which events send notifications.';
+  static const String defaultGlobalSettingsHeader = 'Default global settings';
+  static const String enableInAppNotifications = 'Enable in-app notifications';
+  static const String enableEmailNotifications = 'Enable email notifications';
+  static const String saveBtnText = 'Save';
+
+  static const String categoryDefaultsHeader = 'Category defaults';
+  static const String categoryDefaultsSub =
+      'Set notification preferences by category. Each switch saves automatically.';
+  static const String notificationTypeHeader = 'Notification type';
+  static const String inAppHeader = 'In-app';
+  static const String emailHeader = 'Email';
+
+  static const String leaveRequestsLabel = 'Leave requests';
+  static const String manualTimeLabel = 'Manual time';
+  static const String idleTimeLabel = 'Idle time';
+
+  // Role Change Log Screen Strings
+  static const String roleChangeLogTitle = 'Role change log';
+  static const String roleChangeLogSub = 'Who changed whose role, and when.';
+  static const String roleHistoryHeader = 'Role history';
+  static const String zeroRecordsLabel = '0 records';
+  static const String noRoleChangesYetTitle = 'No role changes yet';
+  static const String noRoleChangesYetSub =
+      'Role changes will appear here when a workspace member\'s role is updated.';
+
+  // Profile Settings Screen Strings
+  static const String profileSettingsTitle = 'Profile settings';
+  static const String passwordHeader = 'Password';
+  static const String passwordNoticeSub =
+      'After changing your password, you will be signed out. Sign in again with your new password.';
+  static const String currentPasswordReq = 'Current password *';
+  static const String enterCurrentPasswordHint = 'Enter current password';
+  static const String newPasswordReq = 'New password *';
+  static const String enterNewPasswordHint = 'Enter new password';
+  static const String passwordComplexityNote =
+      'At least 8 characters, with an uppercase letter, a lowercase letter, a number and a special character.';
+  static const String confirmNewPasswordReq = 'Confirm new password *';
+  static const String confirmNewPasswordHint = 'Confirm new password';
+  static const String saveChangesBtn = 'Save changes';
+
+  static const String appearanceHeader = 'Appearance';
+  static const String appearanceSub =
+      'Choose light, dark or follow your device settings.';
+  static const String themeLabel = 'Theme';
+  static const String lightTheme = 'Light';
+  static const String darkTheme = 'Dark';
+  static const String systemTheme = 'System';
+
+  static const String pushNotificationsHeader = 'Push notifications';
+  static const String pushNotificationsSub =
+      'Real-time updates about tasks, projects and team activity.';
+  static const String turnOnNotificationsLabel = 'Turn on notifications';
+  static const String getNotifiedSub =
+      'Get notified when important events happen.';
+  static const String showLabel = 'Show';
+  static const String hideLabel = 'Hide';
 
   // Real Time Screen Strings
   static const String realTimeTitle = 'Real Time';
