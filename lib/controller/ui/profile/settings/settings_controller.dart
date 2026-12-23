@@ -1,6 +1,5 @@
 // ignore_for_file: deprecated_member_use
 import 'package:get/get.dart';
-import 'package:worksentry/controller/ui/menu/home_controller.dart';
 import 'package:worksentry/routes/app_routes.dart';
 import 'package:worksentry/view/utils/app_string.dart';
 import 'package:worksentry/view/utils/app_toast.dart';
@@ -28,7 +27,7 @@ class SettingsController extends GetxController {
     }
 
     if (title == AppString.trackerSettings) {
-      Get.toNamed(AppRoutes.screenshotsSettings);
+      Get.toNamed(AppRoutes.trackerSettings);
       return;
     }
 
@@ -48,25 +47,17 @@ class SettingsController extends GetxController {
     }
 
     if (title == AppString.attendanceTitle) {
-      Get.back();
-      if (Get.isRegistered<HomeController>()) {
-        Get.find<HomeController>().changeNavIndex(1);
-      } else {
-        Get.toNamed(AppRoutes.leave);
-      }
+      Get.toNamed(AppRoutes.attendanceSettings);
       return;
     }
 
     if (title == AppString.timesheetsTitle) {
-      Get.toNamed(AppRoutes.trackedHours);
+      Get.toNamed(AppRoutes.timesheetsSettings);
       return;
     }
 
     if (title == AppString.tasks) {
-      Get.back();
-      if (Get.isRegistered<HomeController>()) {
-        Get.find<HomeController>().changeNavIndex(2);
-      }
+      Get.toNamed(AppRoutes.taskSettings);
       return;
     }
 

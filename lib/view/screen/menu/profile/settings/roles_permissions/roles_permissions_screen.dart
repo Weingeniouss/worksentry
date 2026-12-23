@@ -25,21 +25,24 @@ class RolesPermissionsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final RolesPermissionsController controller =
         Get.isRegistered<RolesPermissionsController>()
-            ? Get.find<RolesPermissionsController>()
-            : Get.put(RolesPermissionsController());
+        ? Get.find<RolesPermissionsController>()
+        : Get.put(RolesPermissionsController());
     final ThemeController themeController = Get.find<ThemeController>();
 
     return CommonScaffold(body: setRole(controller, themeController));
   }
 
-  Widget setRole(RolesPermissionsController controller, ThemeController themeController) {
+  Widget setRole(
+    RolesPermissionsController controller,
+    ThemeController themeController,
+  ) {
     return Column(
       children: [
         Expanded(
           child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+                       crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Top Header Bar
                 const RolesPermissionsHeader(),
@@ -90,10 +93,7 @@ class RolesPermissionsScreen extends StatelessWidget {
                       const SizedBox(height: 20),
 
                       // Permission Groups Section Header
-                      _buildPermissionGroupsHeader(
-                        themeController,
-                        controller,
-                      ),
+                      _buildPermissionGroupsHeader(themeController, controller),
 
                       const SizedBox(height: 14),
 

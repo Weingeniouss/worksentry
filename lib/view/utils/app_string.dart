@@ -311,6 +311,139 @@ class AppString {
   static const String billingSettings = 'Billing';
   static const String weingeniousTechnocrats = 'Weingenious Technocrats';
 
+  // Task Settings Screen Strings
+  static const String taskSettingsTitle = 'Task';
+  static const String taskSettingsSub =
+      'Manage your task workflow and status colors.';
+  static const String taskStatusesHeader = 'Task statuses';
+  static const String colorLabel = 'Color';
+  static const String meaningLabel = 'Meaning';
+  static const String whenToUseLabel = 'When to use';
+
+  // Tracker Settings Screen Strings
+  static const String trackerSettingsTitle = 'Tracker';
+  static const String trackerSettingsSub =
+      'How the desktop app tracks time and when it sends alerts.';
+  static const String trackerDesktopAppHeader = 'Desktop app';
+  static const String desktopAppSubText = 'How the desktop app tracks time.';
+  static const String maxInactiveTimeLabel = 'Max inactive time';
+  static const String maxInactiveTimeSub =
+      'At least 10 minutes, in steps of 5.';
+  static const String idleTrackingLabel = 'Idle tracking';
+  static const String activityDescriptionRequiredLabel =
+      'Activity description required';
+
+  static const String popupAlertsHeader = 'Pop-up alerts';
+  static const String popupAlertsSub =
+      'Notifications the desktop app shows to your team members.';
+  static const String usingNonProductiveAppsLabel =
+      'Using non-productive apps & websites';
+  static const String nonProductiveTimeBeforeAlertLabel =
+      'Non-productive time before the alert';
+  static const String lateFromScheduleTimeLabel =
+      'Late from the schedule time';
+  static const String turnedOffEarlierThanScheduleTimeLabel =
+      'Turned off earlier than the schedule time';
+  static const String trackerWasIdleLabel = 'Tracker was idle';
+  static const String trackerWasIdleSub =
+      'When the tracker is turned on again after idle mode, ask for the reason.';
+  static const String activityLowForMaxHoursLabel =
+      'Activity low for the max hours';
+  static const String requireAReasonCheckbox = 'Require a reason';
+
+  // Timesheets Settings Screen Strings
+  static const String timesheetsSettingsTitle = 'Timesheets';
+  static const String timesheetsSettingsSub =
+      'How weekly timesheets are approved, the approval day, rules and the Workload page limits.';
+  static const String timesheetsInfoBanner =
+      'Each week (Monday to Sunday), members send their tracked time for approval in My Timesheet. Their team manager approves it in Timesheet Approvals. Only approved time goes on client invoices.';
+
+  static const String weeklyApprovalHeader = 'Weekly approval';
+  static const String membersSubmitEveryWeekLabel =
+      'Members submit a timesheet every week';
+  static const String membersSubmitEveryWeekSub =
+      'When off, My Timesheet still shows tracked time, but nothing is submitted or approved.';
+  static const String aWeekIsDueLabel = 'A week is due';
+
+  static const String rulesHeader = 'Rules';
+  static const String allowSubmittingWithManualTimeWaitingLabel =
+      'Allow submitting with manual time still waiting';
+  static const String allowSubmittingWithManualTimeWaitingSub =
+      'When off, a member must wait until their manual time requests for that week are approved or rejected.';
+  static const String lockApprovedWeeksLabel = 'Lock approved weeks';
+  static const String lockApprovedWeeksSub =
+      'No new manual time on a day whose week is approved. To change it, reopen the week first.';
+
+  static const String remindersHeader = 'Reminders';
+  static const String remindersSub =
+      'Sent on the day a week is due, from 9:00 company time, in the app and by email.';
+  static const String remindMembersLabel = 'Remind members';
+  static const String remindMembersSub =
+      'Members who haven\'t submitted last week\'s timesheet yet.';
+  static const String remindApproversLabel = 'Remind approvers';
+  static const String remindApproversSub =
+      'Managers with timesheets waiting for their approval.';
+
+  static const String workloadLimitsHeader = 'Workload limits';
+  static const String workloadLimitsSub =
+      'How the Workload page colours each person\'s week (logged time ÷ capacity).';
+  static const String underUsedLabel = 'Under-used';
+  static const String overloadedLabel = 'Overloaded';
+
+  // Attendance Settings Screen Strings
+  static const String attendanceSettingsTitle = 'Attendance';
+  static const String attendanceSettingsSub =
+      'Working days and hours, and when someone counts as late or leaving early.';
+  static const String scheduleHeader = 'Schedule';
+  static const String scheduleSub =
+      'The working week and hours used for attendance.';
+  static const String workingDaysLabel = 'Working days';
+  static const String timingHeader = 'Timing';
+  static const String timingSub =
+      'Changing the times sets the working duration to the hours between them.';
+  static const String startTimeLabel = 'Start time';
+  static const String endTimeLabel = 'End time';
+  static const String workingDurationLabel = 'Working duration';
+  static const String allowDeviationLabel = 'Allow deviation';
+  static const String fromStartSub = 'From start';
+  static const String fromEndSub = 'From end';
+  static const String noTrackingOutsideHoursLabel =
+      'No tracking outside working hours';
+  static const String noTrackingOutsideHoursSub =
+      'Disable tracking duration in non-working hours.';
+
+  static const String overtimeHeader = 'Overtime';
+  static const String overtimeSub =
+      'Time worked on a working day beyond the working duration (8 h 30 min). Weekends and holidays are counted under work on days off below.';
+  static const String countOvertimeLabel = 'Count overtime';
+  static const String countOvertimeSub =
+      'Show overtime in Leave & OT → Overtime.';
+  static const String countsAfterLabel = 'Counts after';
+  static const String countsAfterSub =
+      'All time beyond 8 h 30 min counts as overtime.';
+  static const String needsApprovalOvertimeCheckbox =
+      'Needs approval (Leave & OT → Overtime)';
+
+  static const String sandwichRuleHeader =
+      'Weekends and holidays between absences';
+  static const String sandwichRuleSub = 'The sandwich rule. Off by default.';
+  static const String cutWeekendsLabel =
+      'Cut weekends / holidays between absent days';
+  static const String cutWeekendsSub =
+      'When on, a weekend or holiday that falls between absent days is not paid.';
+  static const String appliesToLabelDropdown = 'Applies to';
+  static const String countsAsAbsentLabel = 'Counts as absent';
+  static const String whenLabel = 'When';
+
+  static const String workOnDaysOffHeader = 'Work on weekends and holidays';
+  static const String workOnDaysOffSub =
+      'A day off counts as a full day worked after 50% of the working duration, and as a half day after 25%.';
+  static const String whatHappensLabel = 'What happens';
+  static const String fullDayAfterLabel = 'Full day after';
+  static const String halfDayAfterLabel = 'Half day after';
+  static const String needsApprovalDaysOffCheckbox =
+      'Needs approval (Leave & OT → Worked days off)';
+
   // Screenshots Settings Screen Strings
   static const String screenshotsSettingsTitle = 'Screenshots';
   static const String screenshotsSettingsSub =

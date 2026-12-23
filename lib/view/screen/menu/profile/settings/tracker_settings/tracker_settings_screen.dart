@@ -1,0 +1,52 @@
+// ignore_for_file: deprecated_member_use
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:worksentry/controller/ui/profile/tracker_settings/tracker_settings_controller.dart';
+import 'package:worksentry/view/utils/widgets/common_scaffold.dart';
+
+import 'widgets/desktop_app_card.dart';
+import 'widgets/popup_alerts_card.dart';
+import 'widgets/tracker_settings_header.dart';
+
+class TrackerSettingsScreen extends StatelessWidget {
+  const TrackerSettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    Get.isRegistered<TrackerSettingsController>()
+        ? Get.find<TrackerSettingsController>()
+        : Get.put(TrackerSettingsController());
+
+    return CommonScaffold(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Top Header Bar
+          const TrackerSettingsHeader(),
+
+          const SizedBox(height: 20),
+
+          // Scrollable Settings Cards
+          Expanded(
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              child: Column(
+                children: const [
+                  // Card 1: Desktop App Card
+                  DesktopAppCard(),
+
+                  SizedBox(height: 16),
+
+                  // Card 2: Pop-up Alerts Card
+                  PopupAlertsCard(),
+
+                  SizedBox(height: 20),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

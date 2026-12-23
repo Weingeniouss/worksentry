@@ -39,4 +39,8 @@ abstract class AppRoutes {
   static const notificationsSettings = '/notifications_settings';
   static const emailReports = '/email_reports';
   static const screenshotsSettings = '/screenshots_settings';
+  static const attendanceSettings = '/attendance_settings';
+  static const timesheetsSettings = '/timesheets_settings';
+  static const trackerSettings = '/tracker_settings';
+  static const taskSettings = '/task_settings';
 }

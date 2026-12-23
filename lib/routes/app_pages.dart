@@ -5,15 +5,19 @@ import 'package:worksentry/view/screen/menu/home/leave/leave_screen.dart';
 import 'package:worksentry/view/screen/menu/home/manual_time/add_manual_time/add_manual_time_screen.dart';
 import 'package:worksentry/view/screen/menu/home/manual_time/manual_time_screen.dart';
 import 'package:worksentry/view/screen/menu/home/team_overview/team_overview_screen.dart';
-import 'package:worksentry/view/screen/menu/profile/screenshots/screenshots_settings_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/settings/attendance_settings/attendance_settings_screen.dart';
 import 'package:worksentry/view/screen/menu/profile/settings/email_reports/email_reports_screen.dart';
 import 'package:worksentry/view/screen/menu/profile/settings/notifications/notifications_settings_screen.dart';
 import 'package:worksentry/view/screen/menu/profile/settings/role_change_log/role_change_log_screen.dart';
 import 'package:worksentry/view/screen/menu/profile/settings/roles_permissions/roles_permissions_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/settings/screenshots/screenshots_settings_screen.dart';
 import 'package:worksentry/view/screen/menu/profile/settings/settings_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/settings/support_tickets/create_ticket/create_ticket_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/settings/support_tickets/support_tickets_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/settings/task_settings/task_settings_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/settings/timesheets_settings/timesheets_settings_screen.dart';
+import 'package:worksentry/view/screen/menu/profile/settings/tracker_settings/tracker_settings_screen.dart';
 import 'package:worksentry/view/screen/menu/profile/settings/workspace/workspace_screen.dart';
-import 'package:worksentry/view/screen/menu/profile/support_tickets/create_ticket/create_ticket_screen.dart';
-import 'package:worksentry/view/screen/menu/profile/support_tickets/support_tickets_screen.dart';
 import 'package:worksentry/view/screen/menu/profile/workload/workload_screen.dart';
 import 'package:worksentry/view/screen/menu/reports/activity_level/activity_level_screen.dart';
 import 'package:worksentry/view/screen/menu/reports/apps_and_websites/apps_and_websites_screen.dart';
@@ -38,7 +42,6 @@ import 'package:worksentry/view/screen/menu/reports/tracked_hours/tracked_hours_
 import 'package:worksentry/view/screen/menu/tasks/new_task/new_task_screen.dart';
 import 'package:worksentry/view/screen/splash/splash_screen.dart';
 import 'package:worksentry/view/utils/bottom/main_menu_screen.dart';
-
 import 'app_routes.dart';
 
 class AppPages {
@@ -144,6 +147,22 @@ class AppPages {
     GetPage(
       name: AppRoutes.screenshotsSettings,
       page: () => const ScreenshotsSettingsScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.attendanceSettings,
+      page: () => const AttendanceSettingsScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.timesheetsSettings,
+      page: () => const TimesheetsSettingsScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.trackerSettings,
+      page: () => const TrackerSettingsScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.taskSettings,
+      page: () => const TaskSettingsScreen(),
     ),
   ];
 }
