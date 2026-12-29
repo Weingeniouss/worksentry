@@ -28,6 +28,9 @@ flutter_launcher_icons:
   image_path: "asset/icon/logo/logo.png"
   min_sdk_android: 21
   remove_alpha_ios: true
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "asset/icon/logo/logo.png"
+  adaptive_icon_inset: 16
 
 flutter:
   uses-material-design: true
