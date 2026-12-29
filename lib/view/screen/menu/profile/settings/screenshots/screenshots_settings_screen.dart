@@ -24,23 +24,23 @@ class ScreenshotsSettingsScreen extends StatelessWidget {
           // Top Header Bar
           const ScreenshotsSettingsHeader(),
 
-          const SizedBox(height: 20),
+          SizedBox(height: Get.height * 0.022),
 
           // Scrollable Settings Cards
           Expanded(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               child: Column(
-                children: const [
+                children: [
                   // Card 1: Capture Settings Card
-                  CaptureSettingsCard(),
+                  const CaptureSettingsCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Card 2: Permissions Card
-                  ScreenshotsPermissionsCard(),
+                  const ScreenshotsPermissionsCard(),
 
-                  SizedBox(height: 20),
+                  SizedBox(height: Get.height * 0.022),
                 ],
               ),
             ),

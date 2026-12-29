@@ -29,48 +29,48 @@ class EmailReportsScreen extends StatelessWidget {
           // Top Header Bar
           const EmailReportsHeader(),
 
-          const SizedBox(height: 20),
+          SizedBox(height: Get.height * 0.022),
 
           // Scrollable Cards Content
           Expanded(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               child: Column(
-                children: const [
+                children: [
                   // Card 1: Daily Report Card
-                  DailyReportCard(),
+                  const DailyReportCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Card 2: Weekly Report Card
-                  WeeklyReportCard(),
+                  const WeeklyReportCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Card 3: Monthly Report Card
-                  MonthlyReportCard(),
+                  const MonthlyReportCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Card 4: Task Summary Report Card
-                  TaskSummaryReportCard(),
+                  const TaskSummaryReportCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Card 5: Point Someone Out Threshold Card
-                  PointSomeoneOutCard(),
+                  const PointSomeoneOutCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Card 6: Who Receives Reports Cards
-                  WhoReceivesReportsCard(),
+                  const WhoReceivesReportsCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Card 7: Recent Reports Logs Card
-                  RecentReportsCard(),
+                  const RecentReportsCard(),
 
-                  SizedBox(height: 20),
+                  SizedBox(height: Get.height * 0.022),
                 ],
               ),
             ),

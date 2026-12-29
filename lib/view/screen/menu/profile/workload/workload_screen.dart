@@ -27,7 +27,7 @@ class WorkloadScreen extends StatelessWidget {
           // Top Header Bar
           const WorkloadHeader(),
 
-          const SizedBox(height: 20),
+          SizedBox(height: Get.height * 0.022),
 
           // Main Scrollable Content Section
           Expanded(
@@ -35,31 +35,31 @@ class WorkloadScreen extends StatelessWidget {
               physics: const BouncingScrollPhysics(),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   // Filter Controls Card
-                  WorkloadFilterCard(),
+                  const WorkloadFilterCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // 4 Metric Summary Cards Grid
-                  WorkloadMetricsCard(),
+                  const WorkloadMetricsCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Billable Utilization Card
-                  WorkloadBillableCard(),
+                  const WorkloadBillableCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Workload Legend Card
-                  WorkloadLegendCard(),
+                  const WorkloadLegendCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Weekly Workload Members Table Card
-                  WorkloadWeeklyTableCard(),
+                  const WorkloadWeeklyTableCard(),
 
-                  SizedBox(height: 20),
+                  SizedBox(height: Get.height * 0.022),
                 ],
               ),
             ),

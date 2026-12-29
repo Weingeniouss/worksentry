@@ -5,6 +5,7 @@ import 'package:worksentry/controller/ui/profile/email_reports/email_reports_con
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/utils/app_color.dart';
 import 'package:worksentry/view/utils/app_string.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 class DailyReportCard extends StatelessWidget {
   const DailyReportCard({super.key});
@@ -65,9 +66,8 @@ class DailyReportCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 6),
-                    Switch(
+                    CommonSwitch(
                       value: controller.dailyReportOn.value,
-                      activeColor: AppColor.primaryButton,
                       onChanged: (val) => controller.dailyReportOn.value = val,
                     ),
                   ],
@@ -266,9 +266,8 @@ class DailyReportCard extends StatelessWidget {
             ],
           ),
         ),
-        Switch(
+        CommonSwitch(
           value: value,
-          activeColor: AppColor.primaryButton,
           onChanged: onChanged,
         ),
       ],

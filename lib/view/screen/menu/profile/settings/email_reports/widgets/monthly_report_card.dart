@@ -5,6 +5,8 @@ import 'package:worksentry/controller/ui/profile/email_reports/email_reports_con
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/screen/menu/reports/projects/new_project/widgets/common_dropdown_field.dart';
 import 'package:worksentry/view/utils/app_color.dart';
+import 'package:worksentry/view/utils/app_string.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 class MonthlyReportCard extends StatelessWidget {
   const MonthlyReportCard({super.key});
@@ -45,7 +47,7 @@ class MonthlyReportCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Monthly report',
+                  AppString.monthlyReportTitle,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -55,7 +57,9 @@ class MonthlyReportCard extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      controller.monthlyReportOn.value ? 'On' : 'Off',
+                      controller.monthlyReportOn.value
+                          ? AppString.onState
+                          : AppString.offState,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -63,9 +67,8 @@ class MonthlyReportCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 6),
-                    Switch(
+                    CommonSwitch(
                       value: controller.monthlyReportOn.value,
-                      activeColor: AppColor.primaryButton,
                       onChanged: (val) => controller.monthlyReportOn.value = val,
                     ),
                   ],
@@ -74,7 +77,7 @@ class MonthlyReportCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'Once a month: hours, attendance for each person (ready for payroll) and an Excel download.',
+              AppString.monthlyReportSub,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w400,
@@ -92,7 +95,7 @@ class MonthlyReportCard extends StatelessWidget {
 
             // Dropdown: Send on
             Text(
-              'Send on',
+              AppString.sendOnLabel,
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
@@ -101,7 +104,7 @@ class MonthlyReportCard extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(
-              'First working day skips weekends and holidays so reports do not arrive on a Sunday.',
+              AppString.monthlySendOnSub,
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w400,
@@ -112,75 +115,21 @@ class MonthlyReportCard extends StatelessWidget {
             CommonDropdownField(
               label: '',
               valueText: controller.monthlySendOn.value,
-              hintText: 'Select day',
+              hintText: 'Select option',
               items: controller.monthlySendOnOptions,
               onItemSelected: (val) => controller.monthlySendOn.value = val,
             ),
 
             const SizedBox(height: 14),
-
-            // Send at Time Picker
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Send at',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: AppColor.getTitleTextColor(isDark),
-                      ),
-                    ),
-                    Text(
-                      'Your company time.',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                        color: AppColor.getSubtitleTextColor(isDark),
-                      ),
-                    ),
-                  ],
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: AppColor.getInputFillColor(isDark),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: AppColor.getInputBorderColor(isDark),
-                      width: 1.0,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Text(
-                        controller.monthlySendAt.value,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: AppColor.getTitleTextColor(isDark),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Icon(
-                        Icons.access_time_rounded,
-                        size: 16,
-                        color: AppColor.getSubtitleTextColor(isDark),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+            Divider(
+              color: AppColor.getInputBorderColor(isDark).withValues(alpha: 0.4),
+              height: 1,
             ),
-
             const SizedBox(height: 14),
 
-            // Dropdown: Attendance table
+            // Attendance table section
             Text(
-              'Attendance table',
+              AppString.attendanceTableLabel,
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
@@ -189,53 +138,11 @@ class MonthlyReportCard extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(
-              'The email shows up to 50 people; the Excel download has everyone.',
+              AppString.attendanceTableSub,
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w400,
                 color: AppColor.getSubtitleTextColor(isDark),
-              ),
-            ),
-            const SizedBox(height: 8),
-            CommonDropdownField(
-              label: '',
-              valueText: controller.monthlyAttendanceTable.value,
-              hintText: 'Select option',
-              items: controller.attendanceTableOptions,
-              onItemSelected: (val) => controller.monthlyAttendanceTable.value = val,
-            ),
-
-            const SizedBox(height: 16),
-
-            // Soft Purple Banner
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColor.getNavActiveBgColor(isDark),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
-                  Text(
-                    'Next monthly report:',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w500,
-                      color: AppColor.primaryButton,
-                    ),
-                  ),
-                  SizedBox(height: 2),
-                  Text(
-                    'Fri 1 Jan, covering December 2026',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w800,
-                      color: AppColor.primaryButton,
-                    ),
-                  ),
-                ],
               ),
             ),
           ],

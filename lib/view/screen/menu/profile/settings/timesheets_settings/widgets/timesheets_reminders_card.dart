@@ -5,6 +5,7 @@ import 'package:worksentry/controller/ui/profile/timesheets_settings/timesheets_
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/utils/app_color.dart';
 import 'package:worksentry/view/utils/app_string.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 class TimesheetsRemindersCard extends StatelessWidget {
   const TimesheetsRemindersCard({super.key});
@@ -125,9 +126,8 @@ class TimesheetsRemindersCard extends StatelessWidget {
             ],
           ),
         ),
-        Switch(
+        CommonSwitch(
           value: value,
-          activeColor: AppColor.primaryButton,
           onChanged: onChanged,
         ),
       ],

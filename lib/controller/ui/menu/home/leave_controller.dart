@@ -7,6 +7,7 @@ import 'package:worksentry/view/utils/app_toast.dart';
 class LeaveController extends GetxController {
   final TextEditingController searchController = TextEditingController();
   final RxInt selectedSegmentIndex = 0.obs; // 0 = Pending, 1 = Approved, 2 = Rejected
+  final RxList<PendingLeaveModel> pendingLeavesList = <PendingLeaveModel>[].obs;
   final RxList<WorkedDayOffModel> workedDaysOffList = <WorkedDayOffModel>[].obs;
   final RxList<ApprovedLeaveModel> approvedLeavesList = <ApprovedLeaveModel>[].obs;
   final RxList<RejectedLeaveModel> rejectedLeavesList = <RejectedLeaveModel>[].obs;
@@ -17,6 +18,7 @@ class LeaveController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    pendingLeavesList.assignAll(PendingLeaveModel.getMockPendingLeaves());
     workedDaysOffList.assignAll(WorkedDayOffModel.getMockWorkedDaysOff());
     approvedLeavesList.assignAll(ApprovedLeaveModel.getMockApprovedLeaves());
     rejectedLeavesList.assignAll(RejectedLeaveModel.getMockRejectedLeaves());
@@ -25,12 +27,24 @@ class LeaveController extends GetxController {
     });
   }
 
+  List<PendingLeaveModel> get filteredPendingLeaves {
+    if (searchQuery.value.isEmpty) {
+      return pendingLeavesList;
+    }
+    return pendingLeavesList.where((item) {
+      return item.memberName.toLowerCase().contains(searchQuery.value) ||
+          item.leaveType.toLowerCase().contains(searchQuery.value) ||
+          item.reasonToApply.toLowerCase().contains(searchQuery.value);
+    }).toList();
+  }
+
   List<WorkedDayOffModel> get filteredWorkedDaysOff {
     if (searchQuery.value.isEmpty) {
       return workedDaysOffList;
     }
     return workedDaysOffList.where((item) {
-      return item.memberName.toLowerCase().contains(searchQuery.value);
+      return item.memberName.toLowerCase().contains(searchQuery.value) ||
+          item.reasonToApply.toLowerCase().contains(searchQuery.value);
     }).toList();
   }
 
@@ -41,7 +55,8 @@ class LeaveController extends GetxController {
     return approvedLeavesList.where((item) {
       return item.memberName.toLowerCase().contains(searchQuery.value) ||
           item.leaveType.toLowerCase().contains(searchQuery.value) ||
-          item.note.toLowerCase().contains(searchQuery.value);
+          item.note.toLowerCase().contains(searchQuery.value) ||
+          item.reasonToApply.toLowerCase().contains(searchQuery.value);
     }).toList();
   }
 
@@ -52,7 +67,8 @@ class LeaveController extends GetxController {
     return rejectedLeavesList.where((item) {
       return item.memberName.toLowerCase().contains(searchQuery.value) ||
           item.leaveType.toLowerCase().contains(searchQuery.value) ||
-          item.note.toLowerCase().contains(searchQuery.value);
+          item.note.toLowerCase().contains(searchQuery.value) ||
+          item.reasonToApply.toLowerCase().contains(searchQuery.value);
     }).toList();
   }
 
@@ -64,6 +80,48 @@ class LeaveController extends GetxController {
     AppToast.showSuccess(
       title: 'Request Leave',
       description: 'Opening leave request application form...',
+    );
+  }
+
+  void onApprovePendingLeave(PendingLeaveModel item) {
+    pendingLeavesList.remove(item);
+    approvedLeavesList.insert(
+      0,
+      ApprovedLeaveModel(
+        id: item.id,
+        memberName: item.memberName,
+        leaveType: item.leaveType,
+        dates: item.dates,
+        days: item.days,
+        duration: item.duration,
+        note: item.reasonToApply,
+        reasonToApply: item.reasonToApply,
+      ),
+    );
+    AppToast.showSuccess(
+      title: 'Leave Approved',
+      description: 'Leave request approved for ${item.memberName}.',
+    );
+  }
+
+  void onRejectPendingLeave(PendingLeaveModel item) {
+    pendingLeavesList.remove(item);
+    rejectedLeavesList.insert(
+      0,
+      RejectedLeaveModel(
+        id: item.id,
+        memberName: item.memberName,
+        leaveType: item.leaveType,
+        dates: item.dates,
+        days: item.days,
+        duration: item.duration,
+        note: item.reasonToApply,
+        reasonToApply: item.reasonToApply,
+      ),
+    );
+    AppToast.showInfo(
+      title: 'Leave Rejected',
+      description: 'Leave request rejected for ${item.memberName}.',
     );
   }
 

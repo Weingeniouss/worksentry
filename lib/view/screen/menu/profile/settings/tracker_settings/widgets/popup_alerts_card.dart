@@ -6,6 +6,7 @@ import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/utils/app_color.dart';
 import 'package:worksentry/view/utils/app_icon.dart';
 import 'package:worksentry/view/utils/app_string.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 class PopupAlertsCard extends StatelessWidget {
   const PopupAlertsCard({super.key});
@@ -222,10 +223,8 @@ class PopupAlertsCard extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(width: 8),
-        Switch(
+        CommonSwitch(
           value: value,
-          activeColor: AppColor.primaryButton,
           onChanged: onChanged,
         ),
       ],
@@ -288,10 +287,8 @@ class PopupAlertsCard extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 12),
-            Switch(
+            CommonSwitch(
               value: value,
-              activeColor: AppColor.primaryButton,
               onChanged: onChanged,
             ),
           ],

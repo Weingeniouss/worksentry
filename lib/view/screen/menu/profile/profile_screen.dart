@@ -30,7 +30,7 @@ class ProfileScreen extends StatelessWidget {
             // Top App Bar Header
             const ProfileHeader(),
 
-            const SizedBox(height: 20),
+            SizedBox(height: Get.height * 0.022),
 
             _buildProfileContent(themeController, controller),
           ],
@@ -49,22 +49,22 @@ class ProfileScreen extends StatelessWidget {
         // Surbhi Soni User Profile Card
         const UserProfileCard(),
 
-        const SizedBox(height: 18),
+        SizedBox(height: Get.height * 0.02),
 
         // Card 1: Password Settings Card
         _buildPasswordCard(themeController, controller),
 
-        const SizedBox(height: 18),
+        SizedBox(height: Get.height * 0.02),
 
         // Card 2: Appearance Settings Card
         _buildAppearanceCard(themeController, controller),
 
-        const SizedBox(height: 18),
+        SizedBox(height: Get.height * 0.02),
 
         // Card 3: Push Notifications Settings Card
         _buildPushNotificationsCard(themeController, controller),
 
-        const SizedBox(height: 20),
+        SizedBox(height: Get.height * 0.022),
       ],
     );
   }
@@ -459,10 +459,13 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ),
                 Obx(
-                  () => Switch(
-                    value: controller.isPushNotificationsEnabled.value,
-                    activeColor: AppColor.primaryButton,
-                    onChanged: controller.togglePushNotifications,
+                  () => Transform.scale(
+                    scale: 0.75,
+                    child: Switch(
+                      value: controller.isPushNotificationsEnabled.value,
+                      activeColor: AppColor.primaryButton,
+                      onChanged: controller.togglePushNotifications,
+                    ),
                   ),
                 ),
               ],

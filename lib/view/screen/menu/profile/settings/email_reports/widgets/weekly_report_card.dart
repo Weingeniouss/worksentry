@@ -5,6 +5,8 @@ import 'package:worksentry/controller/ui/profile/email_reports/email_reports_con
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/screen/menu/reports/projects/new_project/widgets/common_dropdown_field.dart';
 import 'package:worksentry/view/utils/app_color.dart';
+import 'package:worksentry/view/utils/app_string.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 class WeeklyReportCard extends StatelessWidget {
   const WeeklyReportCard({super.key});
@@ -45,7 +47,7 @@ class WeeklyReportCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Weekly report',
+                  AppString.weeklyReportTitle,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -55,7 +57,9 @@ class WeeklyReportCard extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      controller.weeklyReportOn.value ? 'On' : 'Off',
+                      controller.weeklyReportOn.value
+                          ? AppString.onState
+                          : AppString.offState,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -63,9 +67,8 @@ class WeeklyReportCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 6),
-                    Switch(
+                    CommonSwitch(
                       value: controller.weeklyReportOn.value,
-                      activeColor: AppColor.primaryButton,
                       onChanged: (val) => controller.weeklyReportOn.value = val,
                     ),
                   ],
@@ -74,7 +77,7 @@ class WeeklyReportCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'Once a week: how the week went compared with the week before, and people who were late or absent several times.',
+              AppString.weeklyReportSub,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w400,
@@ -92,7 +95,7 @@ class WeeklyReportCard extends StatelessWidget {
 
             // Dropdown 1: Week runs
             Text(
-              'Week runs',
+              AppString.weekRunsLabel,
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
@@ -101,7 +104,7 @@ class WeeklyReportCard extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(
-              'Which 7 days count as one week. Most companies use Monday to Sunday.',
+              AppString.weekRunsSub,
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w400,
@@ -112,16 +115,21 @@ class WeeklyReportCard extends StatelessWidget {
             CommonDropdownField(
               label: '',
               valueText: controller.weeklyRuns.value,
-              hintText: 'Select week run',
+              hintText: 'Select option',
               items: controller.weekRunsOptions,
               onItemSelected: (val) => controller.weeklyRuns.value = val,
             ),
 
             const SizedBox(height: 14),
+            Divider(
+              color: AppColor.getInputBorderColor(isDark).withValues(alpha: 0.4),
+              height: 1,
+            ),
+            const SizedBox(height: 14),
 
             // Dropdown 2: Send on
             Text(
-              'Send on',
+              AppString.sendOnLabel,
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
@@ -130,7 +138,7 @@ class WeeklyReportCard extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(
-              'The report covers the last full week before this day.',
+              AppString.sendOnSub,
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w400,
@@ -141,102 +149,9 @@ class WeeklyReportCard extends StatelessWidget {
             CommonDropdownField(
               label: '',
               valueText: controller.weeklySendOn.value,
-              hintText: 'Select day',
+              hintText: 'Select option',
               items: controller.daysOptions,
               onItemSelected: (val) => controller.weeklySendOn.value = val,
-            ),
-
-            const SizedBox(height: 14),
-
-            // Send at Time Picker
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Send at',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: AppColor.getTitleTextColor(isDark),
-                      ),
-                    ),
-                    Text(
-                      'Your company time.',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                        color: AppColor.getSubtitleTextColor(isDark),
-                      ),
-                    ),
-                  ],
-                ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: AppColor.getInputFillColor(isDark),
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: AppColor.getInputBorderColor(isDark),
-                      width: 1.0,
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Text(
-                        controller.weeklySendAt.value,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: AppColor.getTitleTextColor(isDark),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Icon(
-                        Icons.access_time_rounded,
-                        size: 16,
-                        color: AppColor.getSubtitleTextColor(isDark),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-
-            const SizedBox(height: 16),
-
-            // Soft Purple Banner
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColor.getNavActiveBgColor(isDark),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
-                  Text(
-                    'Next weekly report:',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w500,
-                      color: AppColor.primaryButton,
-                    ),
-                  ),
-                  SizedBox(height: 2),
-                  Text(
-                    'Mon 28 Dec, covering 21–27 Dec',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w800,
-                      color: AppColor.primaryButton,
-                    ),
-                  ),
-                ],
-              ),
             ),
           ],
         ),

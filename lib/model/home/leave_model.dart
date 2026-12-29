@@ -1,5 +1,50 @@
 import 'package:worksentry/view/utils/app_string.dart';
 
+class PendingLeaveModel {
+  final String id;
+  final String memberName;
+  final String leaveType;
+  final String dates;
+  final String days;
+  final String duration;
+  final String reasonToApply;
+  final String status;
+
+  PendingLeaveModel({
+    required this.id,
+    required this.memberName,
+    required this.leaveType,
+    required this.dates,
+    required this.days,
+    required this.duration,
+    required this.reasonToApply,
+    this.status = AppString.pendingTab,
+  });
+
+  static List<PendingLeaveModel> getMockPendingLeaves() {
+    return [
+      PendingLeaveModel(
+        id: '1',
+        memberName: 'Arpit Radadiya',
+        leaveType: 'Casual Leave',
+        dates: 'Dec 28 – Dec 29, 2026',
+        days: '2',
+        duration: AppString.fullDayCredit,
+        reasonToApply: 'Family function & personal work at home.',
+      ),
+      PendingLeaveModel(
+        id: '2',
+        memberName: 'Surbhi Soni',
+        leaveType: 'Medical Leave',
+        dates: 'Dec 30, 2026',
+        days: '1',
+        duration: AppString.fullDayCredit,
+        reasonToApply: 'Doctor appointment & urgent health checkup.',
+      ),
+    ];
+  }
+}
+
 class WorkedDayOffModel {
   final String id;
   final String memberName;
@@ -8,6 +53,7 @@ class WorkedDayOffModel {
   final String workedTime;
   final String suggestedCredit;
   final String credit;
+  final String reasonToApply;
   final String status;
 
   WorkedDayOffModel({
@@ -18,6 +64,7 @@ class WorkedDayOffModel {
     required this.workedTime,
     required this.suggestedCredit,
     required this.credit,
+    required this.reasonToApply,
     this.status = AppString.pendingTab,
   });
 
@@ -31,15 +78,17 @@ class WorkedDayOffModel {
         workedTime: '0h 57m',
         suggestedCredit: '0 day',
         credit: AppString.fullDayCredit,
+        reasonToApply: 'Overtime work for sprint delivery.',
       ),
       WorkedDayOffModel(
         id: '2',
         memberName: 'Namrata Rathod',
-        date: '—',
-        day: '—',
+        date: 'Sun, 29 Nov 2026',
+        day: AppString.weekendDay,
         workedTime: '0h 02m',
         suggestedCredit: '0 day',
         credit: AppString.fullDayCredit,
+        reasonToApply: 'Client emergency bug fix support.',
       ),
       WorkedDayOffModel(
         id: '3',
@@ -49,6 +98,7 @@ class WorkedDayOffModel {
         workedTime: '1h 35m',
         suggestedCredit: '0 day',
         credit: AppString.fullDayCredit,
+        reasonToApply: 'Weekend client demo preparation.',
       ),
       WorkedDayOffModel(
         id: '4',
@@ -58,6 +108,7 @@ class WorkedDayOffModel {
         workedTime: '0h 04m',
         suggestedCredit: '0 day',
         credit: AppString.fullDayCredit,
+        reasonToApply: 'Production server deployment monitoring.',
       ),
       WorkedDayOffModel(
         id: '5',
@@ -67,6 +118,7 @@ class WorkedDayOffModel {
         workedTime: '3h 49m',
         suggestedCredit: '0.5 day',
         credit: AppString.halfDayCredit,
+        reasonToApply: 'Extra project feature implementation.',
       ),
       WorkedDayOffModel(
         id: '6',
@@ -76,6 +128,7 @@ class WorkedDayOffModel {
         workedTime: '2h 41m',
         suggestedCredit: '0.5 day',
         credit: AppString.halfDayCredit,
+        reasonToApply: 'Database migration and backup task.',
       ),
     ];
   }
@@ -90,7 +143,7 @@ class ApprovedLeaveModel {
   final String duration;
   final String note;
   final String approvedBy;
-  final String reason;
+  final String reasonToApply;
 
   ApprovedLeaveModel({
     required this.id,
@@ -101,7 +154,7 @@ class ApprovedLeaveModel {
     required this.duration,
     required this.note,
     this.approvedBy = 'by Ketan Mehta',
-    this.reason = '—',
+    this.reasonToApply = 'Personal & family reasons',
   });
 
   static List<ApprovedLeaveModel> getMockApprovedLeaves() {
@@ -113,7 +166,8 @@ class ApprovedLeaveModel {
         dates: 'Dec 24 – Dec 25, 2026',
         days: '2',
         duration: AppString.fullDayCredit,
-        note: 'going out of station with family',
+        note: 'Going out of station with family.',
+        reasonToApply: 'Family vacation and Christmas trip.',
       ),
       ApprovedLeaveModel(
         id: '2',
@@ -122,7 +176,8 @@ class ApprovedLeaveModel {
         dates: 'Dec 15, 2026',
         days: '1',
         duration: AppString.fullDayCredit,
-        note: 'friend marriage',
+        note: 'Friend marriage ceremony.',
+        reasonToApply: 'Attending best friend\'s wedding.',
       ),
       ApprovedLeaveModel(
         id: '3',
@@ -131,7 +186,8 @@ class ApprovedLeaveModel {
         dates: 'Oct 30, 2026',
         days: '1',
         duration: '2nd half',
-        note: 'University exam',
+        note: 'University examination.',
+        reasonToApply: 'Appearing for final semester exam.',
       ),
     ];
   }
@@ -146,7 +202,7 @@ class RejectedLeaveModel {
   final String duration;
   final String note;
   final String rejectedBy;
-  final String reason;
+  final String reasonToApply;
 
   RejectedLeaveModel({
     required this.id,
@@ -157,7 +213,7 @@ class RejectedLeaveModel {
     required this.duration,
     required this.note,
     this.rejectedBy = 'by Ketan Mehta',
-    this.reason = '—',
+    this.reasonToApply = 'Short notice submission during release',
   });
 
   static List<RejectedLeaveModel> getMockRejectedLeaves() {
@@ -169,7 +225,8 @@ class RejectedLeaveModel {
         dates: 'Nov 12, 2026 – Nov 13, 2026',
         days: '2',
         duration: AppString.fullDayCredit,
-        note: 'Go to home town for diwali vacation.',
+        note: 'Go to hometown for Diwali vacation.',
+        reasonToApply: 'Hometown visit for festival celebration.',
       ),
     ];
   }

@@ -43,4 +43,5 @@ abstract class AppRoutes {
   static const timesheetsSettings = '/timesheets_settings';
   static const trackerSettings = '/tracker_settings';
   static const taskSettings = '/task_settings';
+  static const notifications = '/notifications';
 }

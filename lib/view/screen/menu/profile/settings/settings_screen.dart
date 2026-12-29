@@ -25,7 +25,7 @@ class SettingsScreen extends StatelessWidget {
           // Header Bar
           _buildHeader(themeController),
 
-          const SizedBox(height: 20),
+          SizedBox(height: Get.height * 0.022),
 
           // Scrollable Settings Cards Content
           Expanded(
@@ -37,7 +37,7 @@ class SettingsScreen extends StatelessWidget {
                   // Surbhi Soni User Info Card
                   _buildUserCard(themeController),
 
-                  const SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Section 1: Account & workspace Card
                   _buildSettingsSectionCard(
@@ -52,7 +52,7 @@ class SettingsScreen extends StatelessWidget {
                     themeController: themeController,
                   ),
 
-                  const SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Section 2: Work management Card
                   _buildSettingsSectionCard(
@@ -69,7 +69,7 @@ class SettingsScreen extends StatelessWidget {
                     themeController: themeController,
                   ),
 
-                  const SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Section 3: Preferences Card
                   _buildSettingsSectionCard(
@@ -83,7 +83,7 @@ class SettingsScreen extends StatelessWidget {
                     themeController: themeController,
                   ),
 
-                  const SizedBox(height: 20),
+                  SizedBox(height: Get.height * 0.025),
                 ],
               ),
             ),
@@ -115,7 +115,7 @@ class SettingsScreen extends StatelessWidget {
               Text(
                 AppString.settingsTitle,
                 style: TextStyle(
-                  fontSize: 22,
+                  fontSize: Get.width * 0.055,
                   fontWeight: FontWeight.w800,
                   color: AppColor.getTitleTextColor(isDark),
                   letterSpacing: -0.3,
@@ -126,7 +126,7 @@ class SettingsScreen extends StatelessWidget {
           Text(
             AppString.appName,
             style: TextStyle(
-              fontSize: 16,
+              fontSize: Get.width * 0.04,
               fontWeight: FontWeight.w800,
               color: AppColor.primaryButton,
             ),
@@ -170,10 +170,10 @@ class SettingsScreen extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
               alignment: Alignment.center,
-              child: const Text(
+              child: Text(
                 'SS',
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: Get.width * 0.045,
                   fontWeight: FontWeight.w800,
                   color: AppColor.primaryButton,
                 ),
@@ -186,7 +186,7 @@ class SettingsScreen extends StatelessWidget {
                 Text(
                   AppString.profileName,
                   style: TextStyle(
-                    fontSize: 17,
+                    fontSize: Get.width * 0.042,
                     fontWeight: FontWeight.w800,
                     color: AppColor.getTitleTextColor(isDark),
                   ),
@@ -195,7 +195,7 @@ class SettingsScreen extends StatelessWidget {
                 Text(
                   AppString.weingeniousTechnocrats,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: Get.width * 0.033,
                     fontWeight: FontWeight.w400,
                     color: AppColor.getSubtitleTextColor(isDark),
                   ),
@@ -243,7 +243,7 @@ class SettingsScreen extends StatelessWidget {
             Text(
               title,
               style: TextStyle(
-                fontSize: 16,
+                fontSize: Get.width * 0.04,
                 fontWeight: FontWeight.w800,
                 color: AppColor.getTitleTextColor(isDark),
               ),
@@ -276,7 +276,7 @@ class SettingsScreen extends StatelessWidget {
                             Text(
                               itemText,
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: Get.width * 0.035,
                                 fontWeight: FontWeight.w500,
                                 color: AppColor.getTitleTextColor(isDark),
                               ),

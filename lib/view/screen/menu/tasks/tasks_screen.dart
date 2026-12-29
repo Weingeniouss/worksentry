@@ -34,7 +34,7 @@ class TasksScreen extends StatelessWidget {
             // Top App Bar Header
             const TasksHeader(),
 
-            const SizedBox(height: 20),
+            SizedBox(height: Get.height * 0.022),
 
             taskScreenData(themeController, controller),
           ],
@@ -74,7 +74,7 @@ Widget taskScreenData(
                   Text(
                     AppString.tasksSummarySub,
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: Get.width * 0.033,
                       fontWeight: FontWeight.w400,
                       color: AppColor.getSubtitleTextColor(isDark),
                     ),
@@ -87,22 +87,22 @@ Widget taskScreenData(
         );
       }),
 
-      const SizedBox(height: 20),
+      SizedBox(height: Get.height * 0.022),
 
       // Tasks vs Issues Category Toggle
       const TasksCategoryToggle(),
 
-      const SizedBox(height: 14),
+      SizedBox(height: Get.height * 0.016),
 
       // Time Filter Bar (All, Today, Overdue, Tomorrow, This week, Unscheduled, Blocked)
       const TasksTimeFilterBar(),
 
-      const SizedBox(height: 20),
+      SizedBox(height: Get.height * 0.022),
 
       // Add Task Button, Add Task List link, Download icon & Search Field
       const AddTaskBarSection(),
 
-      const SizedBox(height: 24),
+      SizedBox(height: Get.height * 0.025),
 
       // Task Group Sections List
       Obx(() {
@@ -117,7 +117,7 @@ Widget taskScreenData(
         );
       }),
 
-      const SizedBox(height: 16),
+      SizedBox(height: Get.height * 0.018),
     ],
   );
 }

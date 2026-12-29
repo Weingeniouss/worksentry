@@ -8,6 +8,7 @@ import 'package:worksentry/view/utils/app_color.dart';
 import 'package:worksentry/view/utils/app_icon.dart';
 import 'package:worksentry/view/utils/app_string.dart';
 import 'package:worksentry/view/utils/widgets/common_scaffold.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 import 'widgets/bottom_save_bar.dart';
 import 'widgets/change_history_tab_card.dart';
@@ -25,8 +26,8 @@ class RolesPermissionsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final RolesPermissionsController controller =
         Get.isRegistered<RolesPermissionsController>()
-        ? Get.find<RolesPermissionsController>()
-        : Get.put(RolesPermissionsController());
+            ? Get.find<RolesPermissionsController>()
+            : Get.put(RolesPermissionsController());
     final ThemeController themeController = Get.find<ThemeController>();
 
     return CommonScaffold(body: setRole(controller, themeController));
@@ -42,7 +43,7 @@ class RolesPermissionsScreen extends StatelessWidget {
           child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
             child: Column(
-                       crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Top Header Bar
                 const RolesPermissionsHeader(),
@@ -93,7 +94,10 @@ class RolesPermissionsScreen extends StatelessWidget {
                       const SizedBox(height: 20),
 
                       // Permission Groups Section Header
-                      _buildPermissionGroupsHeader(themeController, controller),
+                      _buildPermissionGroupsHeader(
+                        themeController,
+                        controller,
+                      ),
 
                       const SizedBox(height: 14),
 
@@ -162,9 +166,8 @@ class RolesPermissionsScreen extends StatelessWidget {
           ),
           const SizedBox(width: 6),
           Obx(
-            () => Switch(
+            () => CommonSwitch(
               value: controller.onlyChanges.value,
-              activeColor: AppColor.primaryButton,
               onChanged: controller.toggleOnlyChanges,
             ),
           ),

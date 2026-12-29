@@ -7,6 +7,7 @@ import 'package:worksentry/view/utils/app_color.dart';
 import 'package:worksentry/view/utils/app_icon.dart';
 import 'package:worksentry/view/utils/app_string.dart';
 import 'package:worksentry/view/utils/widgets/common_button.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 class GlobalSettingsCard extends StatelessWidget {
   const GlobalSettingsCard({super.key});
@@ -51,7 +52,7 @@ class GlobalSettingsCard extends StatelessWidget {
                 color: AppColor.getTitleTextColor(isDark),
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 14),
 
             Divider(
               color: AppColor.getInputBorderColor(isDark).withValues(alpha: 0.4),
@@ -59,50 +60,34 @@ class GlobalSettingsCard extends StatelessWidget {
             ),
             const SizedBox(height: 14),
 
-            // Row 1: Enable in-app notifications
-            _buildGlobalRow(
-              icon: Icons.notifications_none_rounded,
+            // In-app notifications switch
+            _buildGlobalSwitchRow(
               title: AppString.enableInAppNotifications,
               value: controller.enableInAppNotifications.value,
-              onChanged: (val) => controller.enableInAppNotifications.value = val,
+              onChanged: (val) =>
+                  controller.enableInAppNotifications.value = val,
               isDark: isDark,
             ),
 
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Divider(
-                color: AppColor.getInputBorderColor(isDark).withValues(alpha: 0.4),
-                height: 1,
-              ),
-            ),
+            const SizedBox(height: 12),
 
-            // Row 2: Enable email notifications
-            _buildGlobalRow(
-              icon: Icons.mail_outline_rounded,
+            // Email notifications switch
+            _buildGlobalSwitchRow(
               title: AppString.enableEmailNotifications,
               value: controller.enableEmailNotifications.value,
-              onChanged: (val) => controller.enableEmailNotifications.value = val,
+              onChanged: (val) =>
+                  controller.enableEmailNotifications.value = val,
               isDark: isDark,
             ),
 
-            const SizedBox(height: 16),
+            const SizedBox(height: 18),
 
-            Divider(
-              color: AppColor.getInputBorderColor(isDark).withValues(alpha: 0.4),
-              height: 1,
-            ),
-            const SizedBox(height: 16),
-
-            // Align Save Button to Right
-            Align(
-              alignment: Alignment.centerRight,
-              child: CommonButton(
-                text: AppString.saveBtnText,
-                onPressed: controller.onSaveGlobalSettings,
-                width: 140,
-                height: 42,
-                borderRadius: 12,
-              ),
+            // Save Primary Button
+            CommonButton(
+              text: AppString.saveBtnText,
+              onPressed: controller.onSaveGlobalSettings,
+              height: 42,
+              borderRadius: 10,
             ),
           ],
         ),
@@ -110,30 +95,15 @@ class GlobalSettingsCard extends StatelessWidget {
     });
   }
 
-  Widget _buildGlobalRow({
-    required IconData icon,
+  Widget _buildGlobalSwitchRow({
     required String title,
     required bool value,
     required ValueChanged<bool> onChanged,
     required bool isDark,
   }) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Container(
-          width: 38,
-          height: 38,
-          decoration: BoxDecoration(
-            color: AppColor.getNavActiveBgColor(isDark),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          alignment: Alignment.center,
-          child: Icon(
-            icon,
-            size: 20,
-            color: AppColor.primaryButton,
-          ),
-        ),
-        const SizedBox(width: 12),
         Expanded(
           child: Row(
             children: [
@@ -156,9 +126,8 @@ class GlobalSettingsCard extends StatelessWidget {
             ],
           ),
         ),
-        Switch(
+        CommonSwitch(
           value: value,
-          activeColor: AppColor.primaryButton,
           onChanged: onChanged,
         ),
       ],

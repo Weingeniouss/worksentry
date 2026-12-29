@@ -30,7 +30,7 @@ class ManualTimeScreen extends StatelessWidget {
           // Top App Bar Header
           const ManualTimeHeader(),
 
-          const SizedBox(height: 20),
+          SizedBox(height: Get.height * 0.022),
 
           // Main Scrollable Body
           Expanded(child: _buildManualTimeContent(themeController, controller)),
@@ -104,7 +104,7 @@ class ManualTimeScreen extends StatelessWidget {
             );
           }),
 
-          const SizedBox(height: 16),
+          SizedBox(height: Get.height * 0.018),
 
           // + Add Manual Time Primary Button
           CommonButton(
@@ -112,17 +112,17 @@ class ManualTimeScreen extends StatelessWidget {
             onPressed: controller.onAddManualTime,
           ),
 
-          const SizedBox(height: 16),
+          SizedBox(height: Get.height * 0.018),
 
           // Status Segment Toggle (Pending, Approved, Rejected)
           const ManualTimeSegmentToggle(),
 
-          const SizedBox(height: 20),
+          SizedBox(height: Get.height * 0.022),
 
           // Empty State Card
           const EmptyManualTimeCard(),
 
-          const SizedBox(height: 16),
+          SizedBox(height: Get.height * 0.018),
         ],
       ),
     );

@@ -6,6 +6,7 @@ import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/screen/menu/reports/projects/new_project/widgets/common_dropdown_field.dart';
 import 'package:worksentry/view/utils/app_color.dart';
 import 'package:worksentry/view/utils/app_string.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 class AbsencesSandwichCard extends StatelessWidget {
   const AbsencesSandwichCard({super.key});
@@ -95,9 +96,8 @@ class AbsencesSandwichCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                Switch(
+                CommonSwitch(
                   value: controller.cutWeekendsBetweenAbsentDays.value,
-                  activeColor: AppColor.primaryButton,
                   onChanged: (val) =>
                       controller.cutWeekendsBetweenAbsentDays.value = val,
                 ),

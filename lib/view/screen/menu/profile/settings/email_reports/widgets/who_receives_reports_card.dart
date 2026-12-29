@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:worksentry/controller/ui/profile/email_reports/email_reports_controller.dart';
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
-import 'package:worksentry/view/screen/menu/reports/projects/new_project/widgets/common_dropdown_field.dart';
 import 'package:worksentry/view/utils/app_color.dart';
+import 'package:worksentry/view/utils/app_string.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 class WhoReceivesReportsCard extends StatelessWidget {
   const WhoReceivesReportsCard({super.key});
@@ -19,7 +20,7 @@ class WhoReceivesReportsCard extends StatelessWidget {
 
       return Column(
         children: [
-          // Card 1: Who is in the reports
+          // Who is in the reports Card
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(20),
@@ -30,12 +31,21 @@ class WhoReceivesReportsCard extends StatelessWidget {
                 color: AppColor.getInputBorderColor(isDark),
                 width: 1.0,
               ),
+              boxShadow: [
+                BoxShadow(
+                  color: isDark
+                      ? Colors.black.withValues(alpha: 0.2)
+                      : Colors.black.withValues(alpha: 0.02),
+                  blurRadius: 6,
+                  offset: const Offset(0, 2),
+                ),
+              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Who is in the reports',
+                  AppString.whoIsInReportsTitle,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -44,7 +54,7 @@ class WhoReceivesReportsCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'The same for the daily, weekly and monthly report.',
+                  AppString.whoIsInReportsSub,
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w400,
@@ -53,8 +63,15 @@ class WhoReceivesReportsCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
 
+                Divider(
+                  color: AppColor.getInputBorderColor(isDark)
+                      .withValues(alpha: 0.4),
+                  height: 1,
+                ),
+                const SizedBox(height: 14),
+
                 Text(
-                  'Teams',
+                  AppString.teamsHeaderLabel,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -63,7 +80,7 @@ class WhoReceivesReportsCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'No team chosen: everyone in the company. No teams yet.',
+                  AppString.noTeamsChosenSub,
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
@@ -72,9 +89,15 @@ class WhoReceivesReportsCard extends StatelessWidget {
                 ),
 
                 const SizedBox(height: 14),
+                Divider(
+                  color: AppColor.getInputBorderColor(isDark)
+                      .withValues(alpha: 0.4),
+                  height: 1,
+                ),
+                const SizedBox(height: 14),
 
                 Text(
-                  'People not in the reports',
+                  AppString.peopleNotInReportsHeader,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -83,20 +106,13 @@ class WhoReceivesReportsCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Leave out people who do not need to be reported on, such as owners or managers who do not track time. Admins among them still receive reports.',
+                  AppString.peopleNotInReportsSub,
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
                     color: AppColor.getSubtitleTextColor(isDark),
+                    height: 1.35,
                   ),
-                ),
-                const SizedBox(height: 8),
-                CommonDropdownField(
-                  label: '',
-                  valueText: controller.peopleNotInReports.value,
-                  hintText: 'Select option',
-                  items: controller.peopleNotInReportsOptions,
-                  onItemSelected: (val) => controller.peopleNotInReports.value = val,
                 ),
               ],
             ),
@@ -104,7 +120,7 @@ class WhoReceivesReportsCard extends StatelessWidget {
 
           const SizedBox(height: 16),
 
-          // Card 2: Who gets the reports
+          // Who gets the reports Card
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(20),
@@ -115,17 +131,33 @@ class WhoReceivesReportsCard extends StatelessWidget {
                 color: AppColor.getInputBorderColor(isDark),
                 width: 1.0,
               ),
+              boxShadow: [
+                BoxShadow(
+                  color: isDark
+                      ? Colors.black.withValues(alpha: 0.2)
+                      : Colors.black.withValues(alpha: 0.02),
+                  blurRadius: 6,
+                  offset: const Offset(0, 2),
+                ),
+              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Who gets the reports',
+                  AppString.whoGetsReportsTitle,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
                     color: AppColor.getTitleTextColor(isDark),
                   ),
+                ),
+                const SizedBox(height: 14),
+
+                Divider(
+                  color: AppColor.getInputBorderColor(isDark)
+                      .withValues(alpha: 0.4),
+                  height: 1,
                 ),
                 const SizedBox(height: 14),
 
@@ -137,7 +169,7 @@ class WhoReceivesReportsCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Send to all Admins',
+                            AppString.sendToAllAdminsLabel,
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
@@ -146,7 +178,7 @@ class WhoReceivesReportsCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'Each Admin can switch reports off under My email or from the email.',
+                            AppString.sendToAllAdminsSub,
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w400,
@@ -156,9 +188,8 @@ class WhoReceivesReportsCard extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Switch(
+                    CommonSwitch(
                       value: controller.sendToAllAdmins.value,
-                      activeColor: AppColor.primaryButton,
                       onChanged: (val) => controller.sendToAllAdmins.value = val,
                     ),
                   ],
@@ -169,7 +200,7 @@ class WhoReceivesReportsCard extends StatelessWidget {
 
           const SizedBox(height: 16),
 
-          // Card 3: My email
+          // My Email Card
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(20),
@@ -180,40 +211,76 @@ class WhoReceivesReportsCard extends StatelessWidget {
                 color: AppColor.getInputBorderColor(isDark),
                 width: 1.0,
               ),
+              boxShadow: [
+                BoxShadow(
+                  color: isDark
+                      ? Colors.black.withValues(alpha: 0.2)
+                      : Colors.black.withValues(alpha: 0.02),
+                  blurRadius: 6,
+                  offset: const Offset(0, 2),
+                ),
+              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'My email',
+                  AppString.myEmailHeader,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
                     color: AppColor.getTitleTextColor(isDark),
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 2),
                 Text(
-                  'Only for you. Applies when Admins get the reports.',
+                  AppString.myEmailSub,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 12,
                     fontWeight: FontWeight.w400,
                     color: AppColor.getSubtitleTextColor(isDark),
                   ),
                 ),
                 const SizedBox(height: 14),
 
-                _buildSwitchRow('I receive the daily report', controller.receiveDailyReport.value, (val) => controller.receiveDailyReport.value = val, isDark),
-                _buildSwitchRow('I receive the weekly report', controller.receiveWeeklyReport.value, (val) => controller.receiveWeeklyReport.value = val, isDark),
-                _buildSwitchRow('I receive the monthly report', controller.receiveMonthlyReport.value, (val) => controller.receiveMonthlyReport.value = val, isDark),
-                _buildSwitchRow('I receive the task summary', controller.receiveTaskSummary.value, (val) => controller.receiveTaskSummary.value = val, isDark),
+                Divider(
+                  color: AppColor.getInputBorderColor(isDark)
+                      .withValues(alpha: 0.4),
+                  height: 1,
+                ),
+                const SizedBox(height: 12),
+
+                _buildMyEmailSwitchRow(
+                  title: AppString.iReceiveDailyReport,
+                  value: controller.receiveDailyReport.value,
+                  onChanged: (val) => controller.receiveDailyReport.value = val,
+                  isDark: isDark,
+                ),
+                _buildMyEmailSwitchRow(
+                  title: AppString.iReceiveWeeklyReport,
+                  value: controller.receiveWeeklyReport.value,
+                  onChanged: (val) => controller.receiveWeeklyReport.value = val,
+                  isDark: isDark,
+                ),
+                _buildMyEmailSwitchRow(
+                  title: AppString.iReceiveMonthlyReport,
+                  value: controller.receiveMonthlyReport.value,
+                  onChanged: (val) => controller.receiveMonthlyReport.value = val,
+                  isDark: isDark,
+                ),
+                _buildMyEmailSwitchRow(
+                  title: AppString.iReceiveTaskSummary,
+                  value: controller.receiveTaskSummary.value,
+                  onChanged: (val) => controller.receiveTaskSummary.value = val,
+                  isDark: isDark,
+                ),
               ],
             ),
           ),
 
           const SizedBox(height: 16),
 
-          // Card 4: Other people
+          // Other People Card
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(20),
@@ -224,12 +291,21 @@ class WhoReceivesReportsCard extends StatelessWidget {
                 color: AppColor.getInputBorderColor(isDark),
                 width: 1.0,
               ),
+              boxShadow: [
+                BoxShadow(
+                  color: isDark
+                      ? Colors.black.withValues(alpha: 0.2)
+                      : Colors.black.withValues(alpha: 0.02),
+                  blurRadius: 6,
+                  offset: const Offset(0, 2),
+                ),
+              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Other people',
+                  AppString.otherPeopleHeader,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -238,7 +314,7 @@ class WhoReceivesReportsCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Anyone else, such as HR or an accountant. Up to 10 people. They must confirm by email before reports are sent.',
+                  AppString.otherPeopleSub,
                   style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w400,
@@ -248,62 +324,11 @@ class WhoReceivesReportsCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
 
-                Row(
-                  children: [
-                    Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14),
-                        decoration: BoxDecoration(
-                          color: AppColor.getInputFillColor(isDark),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color: AppColor.getInputBorderColor(isDark),
-                            width: 1.0,
-                          ),
-                        ),
-                        child: TextField(
-                          controller: controller.otherEmailController,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: AppColor.getTitleTextColor(isDark),
-                          ),
-                          decoration: InputDecoration(
-                            hintText: 'name@company.com',
-                            hintStyle: TextStyle(
-                              fontSize: 13,
-                              color: AppColor.getInputHintColor(isDark),
-                            ),
-                            border: InputBorder.none,
-                            contentPadding: const EdgeInsets.symmetric(vertical: 10),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    ElevatedButton(
-                      onPressed: controller.onAddOtherPerson,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: isDark
-                            ? const Color(0xFF334155)
-                            : const Color(0xFFE2E8F0),
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                      ),
-                      child: Text(
-                        'Add',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: AppColor.getTitleTextColor(isDark),
-                        ),
-                      ),
-                    ),
-                  ],
+                Divider(
+                  color: AppColor.getInputBorderColor(isDark)
+                      .withValues(alpha: 0.4),
+                  height: 1,
                 ),
-
                 const SizedBox(height: 12),
 
                 Row(
@@ -317,13 +342,14 @@ class WhoReceivesReportsCard extends StatelessWidget {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4),
                         ),
-                        onChanged: (val) => controller.samePeopleForAllReports.value = val ?? false,
+                        onChanged: (val) => controller
+                            .samePeopleForAllReports.value = val ?? false,
                       ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Same people for all reports',
+                        AppString.samePeopleForAllReportsCheckbox,
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -334,38 +360,14 @@ class WhoReceivesReportsCard extends StatelessWidget {
                   ],
                 ),
 
-                const SizedBox(height: 20),
-
-                // Empty State: No other people yet
+                const SizedBox(height: 16),
                 Center(
-                  child: Column(
-                    children: [
-                      Container(
-                        width: 44,
-                        height: 44,
-                        decoration: BoxDecoration(
-                          color: isDark
-                              ? const Color(0xFF1E293B)
-                              : const Color(0xFFF1F5F9),
-                          shape: BoxShape.circle,
-                        ),
-                        alignment: Alignment.center,
-                        child: Icon(
-                          Icons.mail_outline_rounded,
-                          size: 22,
-                          color: AppColor.getSubtitleTextColor(isDark),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'No other people yet',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: AppColor.getTitleTextColor(isDark),
-                        ),
-                      ),
-                    ],
+                  child: Text(
+                    AppString.noOtherPeopleYetText,
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColor.getInputHintColor(isDark),
+                    ),
                   ),
                 ),
               ],
@@ -376,12 +378,12 @@ class WhoReceivesReportsCard extends StatelessWidget {
     });
   }
 
-  Widget _buildSwitchRow(
-    String title,
-    bool value,
-    ValueChanged<bool> onChanged,
-    bool isDark,
-  ) {
+  Widget _buildMyEmailSwitchRow({
+    required String title,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+    required bool isDark,
+  }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8.0),
       child: Row(
@@ -395,9 +397,8 @@ class WhoReceivesReportsCard extends StatelessWidget {
               color: AppColor.getTitleTextColor(isDark),
             ),
           ),
-          Switch(
+          CommonSwitch(
             value: value,
-            activeColor: AppColor.primaryButton,
             onChanged: onChanged,
           ),
         ],

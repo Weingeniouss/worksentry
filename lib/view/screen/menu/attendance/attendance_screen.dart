@@ -31,7 +31,7 @@ class AttendanceScreen extends StatelessWidget {
             // Top App Bar Header
             const AttendanceHeader(),
 
-            const SizedBox(height: 20),
+            SizedBox(height: Get.height * 0.022),
 
             attendanceScreenData(controller),
           ],
@@ -47,17 +47,17 @@ Widget attendanceScreenData(AttendanceController controller) {
       // Daily / Custom Segment Toggle
       const AttendanceSegmentToggle(),
 
-      const SizedBox(height: 18),
+      SizedBox(height: Get.height * 0.02),
 
       // Metrics Summary Grid (Present, Absent, Late, Left early)
       const AttendanceMetricsGrid(),
 
-      const SizedBox(height: 20),
+      SizedBox(height: Get.height * 0.022),
 
       // On Time Status & Search Filter Bar
       const SearchAndFilterBar(),
 
-      const SizedBox(height: 18),
+      SizedBox(height: Get.height * 0.02),
 
       // Attendance Member Cards List
       Obx(() {
@@ -77,12 +77,12 @@ Widget attendanceScreenData(AttendanceController controller) {
         );
       }),
 
-      const SizedBox(height: 10),
+      SizedBox(height: Get.height * 0.012),
 
       // Pagination Text, Primary Summary Button, and Option Links
       const AttendanceNavigationLinks(),
 
-      const SizedBox(height: 16),
+      SizedBox(height: Get.height * 0.018),
     ],
   );
 }

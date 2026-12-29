@@ -57,13 +57,20 @@ class AppColor {
   static const Color slatePreview = Color(0xFFE2E8F0);
   static const Color darkSlatePreview = Color(0xFF334155);
 
-  // --- Approved & Reject Badge Colors ---
+  // --- Approved, Pending & Reject Badge Colors ---
   static const Color greenText = Color(0xFF059669);
+  static const Color emeraldText = Color(0xFF047857);
+  static const Color emeraldGreen = Color(0xFF10B981);
   static const Color greenBadgeBg = Color(0xFFE6F4EA);
+  static const Color approvedBadgeBg = Color(0xFFDCFCE7);
   static const Color darkGreenBadgeBg = Color(0xFF064E3B);
+  static const Color darkApproveText = Color(0xFF34D399);
   static const Color redBadgeBg = Color(0xFFFCE8E6);
+  static const Color rejectedBadgeBg = Color(0xFFFEE2E2);
   static const Color darkRedBadgeBg = Color(0xFF7F1D1D);
+  static const Color darkRejectText = Color(0xFFFCA5A5);
   static const Color amberText = Color(0xFFD97706);
+  static const Color pendingBadgeBg = Color(0xFFFEF3C7);
 
   // --- Progress bar ---
   static const Color progressTrack = Color(0xFFE2E8F0);

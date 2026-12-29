@@ -8,6 +8,9 @@ class NotificationsSettingsController extends GetxController {
   final RxBool enableEmailNotifications = true.obs;
 
   // Category Defaults (In-App & Email pairs)
+  final RxBool attendanceInApp = true.obs;
+  final RxBool attendanceEmail = true.obs;
+
   final RxBool tasksInApp = true.obs;
   final RxBool tasksEmail = true.obs;
 
@@ -25,6 +28,9 @@ class NotificationsSettingsController extends GetxController {
 
   final RxBool projectsInApp = true.obs;
   final RxBool projectsEmail = true.obs;
+
+  final RxBool screenshotsInApp = true.obs;
+  final RxBool screenshotsEmail = true.obs;
 
   void onSaveGlobalSettings() {
     AppToast.showSuccess(

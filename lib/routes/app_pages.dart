@@ -5,6 +5,7 @@ import 'package:worksentry/view/screen/menu/home/leave/leave_screen.dart';
 import 'package:worksentry/view/screen/menu/home/manual_time/add_manual_time/add_manual_time_screen.dart';
 import 'package:worksentry/view/screen/menu/home/manual_time/manual_time_screen.dart';
 import 'package:worksentry/view/screen/menu/home/team_overview/team_overview_screen.dart';
+import 'package:worksentry/view/screen/menu/notifications/notifications_screen.dart';
 import 'package:worksentry/view/screen/menu/profile/settings/attendance_settings/attendance_settings_screen.dart';
 import 'package:worksentry/view/screen/menu/profile/settings/email_reports/email_reports_screen.dart';
 import 'package:worksentry/view/screen/menu/profile/settings/notifications/notifications_settings_screen.dart';
@@ -163,6 +164,10 @@ class AppPages {
     GetPage(
       name: AppRoutes.taskSettings,
       page: () => const TaskSettingsScreen(),
+    ),
+    GetPage(
+      name: AppRoutes.notifications,
+      page: () => const NotificationsScreen(),
     ),
   ];
 }

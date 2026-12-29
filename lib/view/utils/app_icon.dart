@@ -38,6 +38,7 @@ class AppIcon {
   static const IconData darkMode = Icons.dark_mode_rounded;
   static const IconData notifications = Icons.notifications_none_rounded;
   static const IconData arrowDropDown = Icons.arrow_drop_down;
+  static const IconData arrowDropDownRounded = Icons.arrow_drop_down_rounded;
   static const IconData radioButtonChecked = Icons.radio_button_checked_rounded;
   static const IconData radioButtonOff = Icons.radio_button_off_rounded;
   static const IconData circleOutline = Icons.circle_outlined;
@@ -59,4 +60,11 @@ class AppIcon {
   static const IconData attachMoney = Icons.attach_money_rounded;
   static const IconData warningAmber = Icons.warning_amber_rounded;
   static const IconData sensors = Icons.sensors_rounded;
+  static const IconData checkBox = Icons.check_box_rounded;
+  static const IconData checkBoxOutline = Icons.check_box_outline_blank_rounded;
+  static const IconData add = Icons.add_rounded;
+  static const IconData remove = Icons.remove_rounded;
+  static const IconData notes = Icons.notes_rounded;
+  static const IconData keyboardArrowUp = Icons.keyboard_arrow_up_rounded;
+  static const IconData keyboardArrowDown = Icons.keyboard_arrow_down_rounded;
 }

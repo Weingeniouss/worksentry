@@ -24,23 +24,23 @@ class NotificationsSettingsScreen extends StatelessWidget {
           // Top Header Bar
           const NotificationsHeader(),
 
-          const SizedBox(height: 20),
+          SizedBox(height: Get.height * 0.022),
 
           // Scrollable Settings Cards
           Expanded(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               child: Column(
-                children: const [
+                children: [
                   // Default Global Settings Card
-                  GlobalSettingsCard(),
+                  const GlobalSettingsCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Category Defaults Card
-                  CategoryDefaultsCard(),
+                  const CategoryDefaultsCard(),
 
-                  SizedBox(height: 20),
+                  SizedBox(height: Get.height * 0.022),
                 ],
               ),
             ),

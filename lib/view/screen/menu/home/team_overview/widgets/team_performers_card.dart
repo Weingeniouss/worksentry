@@ -75,7 +75,7 @@ class TeamPerformersCard extends StatelessWidget {
             Column(
               children: items.map<Widget>((p) {
                 final Color barColor =
-                    p.isLeast ? AppColor.errorRed : const Color(0xFF10B981);
+                    p.isLeast ? AppColor.errorRed : AppColor.successGreen;
 
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 14.0),
@@ -113,9 +113,7 @@ class TeamPerformersCard extends StatelessWidget {
                         child: LinearProgressIndicator(
                           value: p.progress,
                           minHeight: 5,
-                          backgroundColor: isDark
-                              ? const Color(0xFF334155)
-                              : const Color(0xFFE2E8F0),
+                          backgroundColor: AppColor.getSlatePreviewColor(isDark),
                           valueColor: AlwaysStoppedAnimation<Color>(barColor),
                         ),
                       ),

@@ -30,7 +30,7 @@ class HomeScreen extends StatelessWidget {
             // Top App Bar Header & Greeting
             const HomeHeader(),
 
-            const SizedBox(height: 20),
+            SizedBox(height: Get.height * 0.022),
 
             homeScreenData(),
           ],
@@ -46,27 +46,27 @@ Widget homeScreenData() {
       // Team Time Today Blue Card (22h 13m)
       const TeamTimeCard(),
 
-      const SizedBox(height: 16),
+      SizedBox(height: Get.height * 0.018),
 
       // Active Members & Productive Today Row
       const StatsCardsRow(),
 
-      const SizedBox(height: 24),
+      SizedBox(height: Get.height * 0.025),
 
       // Quick Actions Section
       const QuickActionsSection(),
 
-      const SizedBox(height: 24),
+      SizedBox(height: Get.height * 0.025),
 
       // Today's Activity Section
       const TodaysActivityList(),
 
-      const SizedBox(height: 20),
+      SizedBox(height: Get.height * 0.022),
 
       // Free Trial Expiry Banner Card
       const TrialBannerCard(),
 
-      const SizedBox(height: 16),
+      SizedBox(height: Get.height * 0.018),
     ],
   );
 }

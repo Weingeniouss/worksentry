@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:worksentry/controller/ui/profile/workspace/workspace_controller.dart';
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/utils/app_color.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 class WorkspacePermissionsCard extends StatelessWidget {
   const WorkspacePermissionsCard({super.key});
@@ -42,60 +43,56 @@ class WorkspacePermissionsCard extends StatelessWidget {
             Text(
               'Permissions',
               style: TextStyle(
-                fontSize: 18,
+                fontSize: 16,
                 fontWeight: FontWeight.w800,
                 color: AppColor.getTitleTextColor(isDark),
               ),
             ),
-            const SizedBox(height: 6),
-            Text(
-              'What members can do across the workspace.',
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w400,
-                color: AppColor.getSubtitleTextColor(isDark),
-              ),
-            ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 14),
 
-            // Switch Row 1: Employees can edit tasks
-            _buildSwitchRow(
+            Divider(
+              color: AppColor.getInputBorderColor(isDark).withValues(alpha: 0.4),
+              height: 1,
+            ),
+            const SizedBox(height: 14),
+
+            _buildPermissionSwitchRow(
               title: 'Employees can edit tasks',
               value: controller.employeesCanEditTasks.value,
               onChanged: controller.toggleEmployeesCanEditTasks,
               isDark: isDark,
             ),
+
             _buildDivider(isDark),
 
-            // Switch Row 2: Auto-approve manual time requests
-            _buildSwitchRow(
+            _buildPermissionSwitchRow(
               title: 'Auto-approve manual time requests',
               value: controller.autoApproveManualTime.value,
               onChanged: controller.toggleAutoApproveManualTime,
               isDark: isDark,
             ),
+
             _buildDivider(isDark),
 
-            // Switch Row 3: Project managers can edit manual time
-            _buildSwitchRow(
+            _buildPermissionSwitchRow(
               title: 'Project managers can edit manual time',
               value: controller.projectManagersCanEditManualTime.value,
               onChanged: controller.toggleProjectManagersCanEditManualTime,
               isDark: isDark,
             ),
+
             _buildDivider(isDark),
 
-            // Switch Row 4: Add break time to billable hours
-            _buildSwitchRow(
+            _buildPermissionSwitchRow(
               title: 'Add break time to billable hours',
               value: controller.addBreakTimeToBillableHours.value,
               onChanged: controller.toggleAddBreakTimeToBillableHours,
               isDark: isDark,
             ),
+
             _buildDivider(isDark),
 
-            // Switch Row 5: Estimated time required on every task
-            _buildSwitchRow(
+            _buildPermissionSwitchRow(
               title: 'Estimated time required on every task',
               value: controller.estimatedTimeRequiredOnEveryTask.value,
               onChanged: controller.toggleEstimatedTimeRequiredOnEveryTask,
@@ -107,34 +104,30 @@ class WorkspacePermissionsCard extends StatelessWidget {
     });
   }
 
-  Widget _buildSwitchRow({
+  Widget _buildPermissionSwitchRow({
     required String title,
     required bool value,
     required ValueChanged<bool> onChanged,
     required bool isDark,
   }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Expanded(
-            child: Text(
-              title,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-                color: AppColor.getTitleTextColor(isDark),
-              ),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(
+          child: Text(
+            title,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              color: AppColor.getTitleTextColor(isDark),
             ),
           ),
-          Switch(
-            value: value,
-            activeColor: AppColor.primaryButton,
-            onChanged: onChanged,
-          ),
-        ],
-      ),
+        ),
+        CommonSwitch(
+          value: value,
+          onChanged: onChanged,
+        ),
+      ],
     );
   }
 

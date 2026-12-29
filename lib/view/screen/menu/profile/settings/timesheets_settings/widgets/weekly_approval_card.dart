@@ -6,6 +6,7 @@ import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/screen/menu/reports/projects/new_project/widgets/common_dropdown_field.dart';
 import 'package:worksentry/view/utils/app_color.dart';
 import 'package:worksentry/view/utils/app_string.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 class WeeklyApprovalCard extends StatelessWidget {
   const WeeklyApprovalCard({super.key});
@@ -86,9 +87,8 @@ class WeeklyApprovalCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                Switch(
+                CommonSwitch(
                   value: controller.membersSubmitEveryWeek.value,
-                  activeColor: AppColor.primaryButton,
                   onChanged: controller.toggleMembersSubmitEveryWeek,
                 ),
               ],

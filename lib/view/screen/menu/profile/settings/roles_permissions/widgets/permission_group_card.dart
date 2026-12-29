@@ -5,6 +5,7 @@ import 'package:worksentry/controller/ui/profile/roles_permissions/roles_permiss
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/model/profile/roles_permissions_model.dart';
 import 'package:worksentry/view/utils/app_color.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 class PermissionGroupCard extends StatelessWidget {
   final PermissionGroupModel group;
@@ -157,9 +158,8 @@ class PermissionGroupCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            Switch(
+            CommonSwitch(
               value: item.isEnabled,
-              activeColor: AppColor.primaryButton,
               onChanged: (val) {
                 controller.toggleItemPermission(groupIndex, itemIndex, val);
               },

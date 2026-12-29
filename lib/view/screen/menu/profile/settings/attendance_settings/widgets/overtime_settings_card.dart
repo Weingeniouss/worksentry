@@ -6,6 +6,7 @@ import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/screen/menu/reports/projects/new_project/widgets/common_dropdown_field.dart';
 import 'package:worksentry/view/utils/app_color.dart';
 import 'package:worksentry/view/utils/app_string.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 class OvertimeSettingsCard extends StatelessWidget {
   const OvertimeSettingsCard({super.key});
@@ -96,9 +97,8 @@ class OvertimeSettingsCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                Switch(
+                CommonSwitch(
                   value: controller.countOvertime.value,
-                  activeColor: AppColor.primaryButton,
                   onChanged: (val) => controller.countOvertime.value = val,
                 ),
               ],

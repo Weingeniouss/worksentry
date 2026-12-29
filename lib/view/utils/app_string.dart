@@ -1169,6 +1169,56 @@ class AppString {
   static const String downloadLink = 'Download';
   static const String productivityTrendNote = '1% more productive than yesterday';
   static const String productiveLabelLower = 'productive';
+  static const String welcomeUserSub = 'Welcome, Surbhi Soni';
+  static const String adminDateSub = 'Admin · Thursday, December 17, 2026';
+  static const String trialEndsLabel = 'Trial ends';
+  static const String trialEndsVal = 'Dec 30, 2027';
+  static const String upgradePlanLabel = 'Upgrade plan';
+  static const String allTeamsDropdown = 'All teams';
+  static const String dec17DateDropdown = 'Dec 17, 2026';
+  static const String membersLabelHeader = 'Members';
+  static const String seeBillingLink = 'See billing';
+  static const String noPaymentShownText = 'No payment shown';
+  static const String todayLogSub = '16 members · 13 projects';
+  static const String yesterdayLogSub = '18 members · 18 projects';
+  static const String thisWeekLogSub = '20 members · 27 projects';
+  static const String lastWeekLogSub = '19 members · 29 projects';
+  static const String todaysActivityHeader = 'Today\'s activity';
+  static const String activeMembersCountSub = '16 active members';
+  static const String totalLoggedLabel = 'Total logged';
+  static const String amountLabelText = 'Amount';
+  static const String teamOverviewNonProductiveAppsHeader = 'Non-productive apps';
+  static const String otherAppsLabel = 'Other apps';
+  static const String workingDayAndTimeHeader = 'Working day & time';
+  static const String workingDaysWeekList = 'Mon  Tue  Wed  Thu  Fri';
+  static const String workingHoursHeader = 'Working hours';
+  static const String workingHoursValue = '10:00 – 18:30';
+  static const String lessTrackingLabel = 'Less tracking';
+  static const String projectsTasksTodaySub = 'Projects  /  Tasks   ·   Today';
+  static const String totalActiveLabel = 'Total / Active';
+  static const String totalActiveVal = '57 / 57';
+  static const String openOnHoldLabel = 'Open / On hold';
+  static const String openOnHoldVal = '0 / 0';
+  static const String fivePendingSub = '5 pending';
+  static const String tasksInTotalVal = '778 tasks in total';
+  static const String today1120AmSub = 'Today · 11:20 AM';
+  static const String screenshotPreviewText = 'Screenshot preview';
+  static const String available247Sub = 'Available 24/7';
+  static const String openATicketLabel = 'Open a ticket';
+  static const String adminEmployeeCountRatio = '4 / 20';
+  static const String latestVersionSub = 'Latest version 3.0.4';
+  static const String downloadForWindows = 'Download for Windows';
+  static const String downloadForMacIntel = 'macOS (Intel)';
+  static const String downloadForMacSilicon = 'macOS (Apple silicon)';
+  static const String notificationsScreenSub =
+      'Stay updated with tasks, leaves and team activities.';
+  static const String allTab = 'All';
+  static const String unreadTab = 'Unread';
+  static const String markAllRead = 'Mark all as read';
+  static const String clearAll = 'Clear all';
+  static const String noNotificationsTitle = 'No notifications yet';
+  static const String noNotificationsSub =
+      'When important events happen, they will show up here.';
 
   // Bottom Navigation Labels
   static const String navHome = 'Home';

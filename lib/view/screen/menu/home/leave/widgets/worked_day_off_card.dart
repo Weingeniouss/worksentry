@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/model/home/leave_model.dart';
 import 'package:worksentry/view/utils/app_color.dart';
+import 'package:worksentry/view/utils/app_icon.dart';
 import 'package:worksentry/view/utils/app_string.dart';
 
 class WorkedDayOffCard extends StatelessWidget {
@@ -70,6 +71,42 @@ class WorkedDayOffCard extends StatelessWidget {
             const SizedBox(height: 8),
             _buildInfoRow('Credit', item.credit, isDark),
 
+            const SizedBox(height: 12),
+
+            // Reason for working box
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppColor.getInputFillColor(isDark),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: AppColor.getInputBorderColor(isDark).withValues(alpha: 0.5),
+                  width: 1.0,
+                ),
+              ),
+              child: Row(
+                children: [
+                  const Icon(
+                    AppIcon.notes,
+                    size: 15,
+                    color: AppColor.primaryButton,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'Reason: ${item.reasonToApply}',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w500,
+                        color: AppColor.getTitleTextColor(isDark),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
             const SizedBox(height: 14),
 
             // Yellow Dot Pending Badge
@@ -79,7 +116,7 @@ class WorkedDayOffCard extends StatelessWidget {
                   width: 8,
                   height: 8,
                   decoration: const BoxDecoration(
-                    color: Color(0xFFD97706),
+                    color: AppColor.amberText,
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -89,7 +126,7 @@ class WorkedDayOffCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFFD97706),
+                    color: AppColor.amberText,
                   ),
                 ),
               ],
@@ -108,8 +145,8 @@ class WorkedDayOffCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       decoration: BoxDecoration(
                         color: isDark
-                            ? const Color(0xFF064E3B)
-                            : const Color(0xFFE6F4EA),
+                            ? AppColor.darkGreenBadgeBg
+                            : AppColor.greenBadgeBg,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       alignment: Alignment.center,
@@ -119,8 +156,8 @@ class WorkedDayOffCard extends StatelessWidget {
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: isDark
-                              ? const Color(0xFF34D399)
-                              : const Color(0xFF1E8E3E),
+                              ? AppColor.darkApproveText
+                              : AppColor.greenText,
                         ),
                       ),
                     ),
@@ -137,8 +174,8 @@ class WorkedDayOffCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       decoration: BoxDecoration(
                         color: isDark
-                            ? const Color(0xFF7F1D1D)
-                            : const Color(0xFFFCE8E6),
+                            ? AppColor.darkRedBadgeBg
+                            : AppColor.redBadgeBg,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       alignment: Alignment.center,
@@ -148,8 +185,8 @@ class WorkedDayOffCard extends StatelessWidget {
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: isDark
-                              ? const Color(0xFFFCA5A5)
-                              : const Color(0xFFD93025),
+                              ? AppColor.darkRejectText
+                              : AppColor.errorRed,
                         ),
                       ),
                     ),

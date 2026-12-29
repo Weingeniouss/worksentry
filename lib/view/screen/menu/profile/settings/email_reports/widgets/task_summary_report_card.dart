@@ -5,6 +5,8 @@ import 'package:worksentry/controller/ui/profile/email_reports/email_reports_con
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/screen/menu/reports/projects/new_project/widgets/common_dropdown_field.dart';
 import 'package:worksentry/view/utils/app_color.dart';
+import 'package:worksentry/view/utils/app_string.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 class TaskSummaryReportCard extends StatelessWidget {
   const TaskSummaryReportCard({super.key});
@@ -45,7 +47,7 @@ class TaskSummaryReportCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Task summary',
+                  AppString.taskSummaryTitle,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -55,7 +57,9 @@ class TaskSummaryReportCard extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      controller.taskSummaryOn.value ? 'On' : 'Off',
+                      controller.taskSummaryOn.value
+                          ? AppString.onState
+                          : AppString.offState,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -63,9 +67,8 @@ class TaskSummaryReportCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 6),
-                    Switch(
+                    CommonSwitch(
                       value: controller.taskSummaryOn.value,
-                      activeColor: AppColor.primaryButton,
                       onChanged: (val) => controller.taskSummaryOn.value = val,
                     ),
                   ],
@@ -74,7 +77,7 @@ class TaskSummaryReportCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'Every working morning: completed tasks, time spent on each task, new tasks and overdue tasks.',
+              AppString.taskSummarySub,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w400,
@@ -90,7 +93,7 @@ class TaskSummaryReportCard extends StatelessWidget {
             ),
             const SizedBox(height: 14),
 
-            // Send at Time Picker
+            // Send at Time Picker Box
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -98,7 +101,7 @@ class TaskSummaryReportCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Send at',
+                      AppString.sendAtLabel,
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
@@ -106,7 +109,7 @@ class TaskSummaryReportCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Your company time.',
+                      AppString.yourCompanyTimeLabel,
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
@@ -154,7 +157,7 @@ class TaskSummaryReportCard extends StatelessWidget {
             ),
             const SizedBox(height: 12),
 
-            // Switch: Also send on days off
+            // Switch Row: Also send on days off
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -163,7 +166,7 @@ class TaskSummaryReportCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Also send on days off',
+                        AppString.alsoSendOnDaysOffLabel,
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
@@ -172,7 +175,7 @@ class TaskSummaryReportCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Send a summary for weekends and holidays too.',
+                        AppString.taskSummarySendOnDaysOffSub,
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w400,
@@ -182,19 +185,23 @@ class TaskSummaryReportCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                Switch(
+                CommonSwitch(
                   value: controller.taskSummarySendOnDaysOff.value,
-                  activeColor: AppColor.primaryButton,
                   onChanged: (val) => controller.taskSummarySendOnDaysOff.value = val,
                 ),
               ],
             ),
 
             const SizedBox(height: 14),
+            Divider(
+              color: AppColor.getInputBorderColor(isDark).withValues(alpha: 0.4),
+              height: 1,
+            ),
+            const SizedBox(height: 14),
 
             // Dropdown: Group tasks by
             Text(
-              'Group tasks by',
+              AppString.groupTasksByLabel,
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
@@ -203,7 +210,7 @@ class TaskSummaryReportCard extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(
-              'Person: what each person did. Project: what happened in each project.',
+              AppString.groupTasksBySub,
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w400,
@@ -214,7 +221,7 @@ class TaskSummaryReportCard extends StatelessWidget {
             CommonDropdownField(
               label: '',
               valueText: controller.taskSummaryGroupBy.value,
-              hintText: 'Group tasks by',
+              hintText: 'Select option',
               items: controller.taskGroupOptions,
               onItemSelected: (val) => controller.taskSummaryGroupBy.value = val,
             ),
@@ -226,89 +233,46 @@ class TaskSummaryReportCard extends StatelessWidget {
             ),
             const SizedBox(height: 14),
 
-            // Checkboxes: What is in the email
+            // Included tasks checklist
             Text(
-              'What is in the email',
+              AppString.taskSummaryIncludedIntro,
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
                 color: AppColor.getTitleTextColor(isDark),
               ),
             ),
-            const SizedBox(height: 2),
-            Text(
-              'A short summary is always at the top. Include:',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w400,
-                color: AppColor.getSubtitleTextColor(isDark),
-              ),
-            ),
             const SizedBox(height: 10),
 
             _buildCheckboxRow(
-              title: 'Completed tasks',
+              title: AppString.completedTasksLabel,
               value: controller.taskCompletedChecked.value,
               onChanged: (val) => controller.taskCompletedChecked.value = val ?? false,
               isDark: isDark,
             ),
             _buildCheckboxRow(
-              title: 'Time spent on tasks',
+              title: AppString.timeSpentOnTasksLabel,
               value: controller.taskTimeSpentChecked.value,
               onChanged: (val) => controller.taskTimeSpentChecked.value = val ?? false,
               isDark: isDark,
             ),
             _buildCheckboxRow(
-              title: 'New tasks',
+              title: AppString.newTasksLabel,
               value: controller.taskNewTasksChecked.value,
               onChanged: (val) => controller.taskNewTasksChecked.value = val ?? false,
               isDark: isDark,
             ),
             _buildCheckboxRow(
-              title: 'Overdue tasks',
+              title: AppString.overdueTasksLabel,
               value: controller.taskOverdueChecked.value,
               onChanged: (val) => controller.taskOverdueChecked.value = val ?? false,
               isDark: isDark,
             ),
             _buildCheckboxRow(
-              title: 'Time tracked with no task',
+              title: AppString.timeTrackedNoTaskLabel,
               value: controller.taskTimeTrackedNoTaskChecked.value,
               onChanged: (val) => controller.taskTimeTrackedNoTaskChecked.value = val ?? false,
               isDark: isDark,
-            ),
-
-            const SizedBox(height: 16),
-
-            // Soft Purple Banner
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColor.getNavActiveBgColor(isDark),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
-                  Text(
-                    'Next task summary:',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w500,
-                      color: AppColor.primaryButton,
-                    ),
-                  ),
-                  SizedBox(height: 2),
-                  Text(
-                    'Tue 22 Dec, covering Mon 21 Dec',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w800,
-                      color: AppColor.primaryButton,
-                    ),
-                  ),
-                ],
-              ),
             ),
           ],
         ),

@@ -30,6 +30,20 @@ class TeamOverviewController extends GetxController {
     }).toList();
   }
 
+  void onApproveLeave(String memberName) {
+    AppToast.showSuccess(
+      title: 'Leave Approved',
+      description: 'Leave request approved for $memberName.',
+    );
+  }
+
+  void onRejectLeave(String memberName) {
+    AppToast.showInfo(
+      title: 'Leave Rejected',
+      description: 'Leave request rejected for $memberName.',
+    );
+  }
+
   void onOpenTicket() {
     Get.toNamed(AppRoutes.createTicket);
   }

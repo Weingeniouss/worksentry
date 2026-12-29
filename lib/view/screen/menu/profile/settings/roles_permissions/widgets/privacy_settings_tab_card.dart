@@ -6,6 +6,7 @@ import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/utils/app_color.dart';
 import 'package:worksentry/view/utils/app_icon.dart';
 import 'package:worksentry/view/utils/app_string.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 class PrivacySettingsTabCard extends StatelessWidget {
   const PrivacySettingsTabCard({super.key});
@@ -223,9 +224,8 @@ class PrivacySettingsTabCard extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
-        Switch(
+        CommonSwitch(
           value: value,
-          activeColor: AppColor.primaryButton,
           onChanged: onChanged,
         ),
       ],

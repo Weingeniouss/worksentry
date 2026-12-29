@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/model/home/leave_model.dart';
 import 'package:worksentry/view/utils/app_color.dart';
+import 'package:worksentry/view/utils/app_icon.dart';
 
 class RejectedLeaveCard extends StatelessWidget {
   final RejectedLeaveModel item;
@@ -42,14 +43,36 @@ class RejectedLeaveCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Member Name Header
-            Text(
-              item.memberName,
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
-                color: AppColor.getTitleTextColor(isDark),
-              ),
+            // Member Name Header & Rejected Badge
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    item.memberName,
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      color: AppColor.getTitleTextColor(isDark),
+                    ),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: AppColor.rejectedBadgeBg,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Text(
+                    'Rejected',
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700,
+                      color: AppColor.errorRed,
+                    ),
+                  ),
+                ),
+              ],
             ),
 
             const SizedBox(height: 14),
@@ -87,9 +110,46 @@ class RejectedLeaveCard extends StatelessWidget {
             const SizedBox(height: 12),
 
             // Note Column
-            _buildFieldColumn('Note', item.note, isDark),
+            _buildFieldColumn('Note / Reason applied', item.note, isDark),
 
             const SizedBox(height: 12),
+
+            // Reason for Leave (Why Applied)
+            if (item.reasonToApply.isNotEmpty) ...[
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppColor.getInputFillColor(isDark),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: AppColor.getInputBorderColor(isDark).withValues(alpha: 0.5),
+                    width: 1.0,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(
+                      AppIcon.infoOutline,
+                      size: 15,
+                      color: AppColor.errorRed,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Reason to apply: ${item.reasonToApply}',
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.getTitleTextColor(isDark),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
 
             // Rejected by Section
             Text(
@@ -102,27 +162,13 @@ class RejectedLeaveCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'Rejected',
+              item.rejectedBy,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: AppColor.getTitleTextColor(isDark),
               ),
             ),
-            const SizedBox(height: 2),
-            Text(
-              item.rejectedBy,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w400,
-                color: AppColor.getSubtitleTextColor(isDark),
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            // Reason Column
-            _buildFieldColumn('Reason', item.reason, isDark),
           ],
         ),
       );

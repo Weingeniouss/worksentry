@@ -5,8 +5,9 @@ import 'package:worksentry/controller/ui/home/team_overview_controller.dart';
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/model/home/team_overview_model.dart';
 import 'package:worksentry/view/utils/app_color.dart';
+import 'package:worksentry/view/utils/app_icon.dart';
+import 'package:worksentry/view/utils/app_string.dart';
 import 'package:worksentry/view/utils/widgets/common_scaffold.dart';
-
 import 'widgets/productivity_donut_chart_card.dart';
 import 'widgets/team_overview_header.dart';
 import 'widgets/team_performers_card.dart';
@@ -19,8 +20,8 @@ class TeamOverviewScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final TeamOverviewController controller =
         Get.isRegistered<TeamOverviewController>()
-            ? Get.find<TeamOverviewController>()
-            : Get.put(TeamOverviewController());
+        ? Get.find<TeamOverviewController>()
+        : Get.put(TeamOverviewController());
     final ThemeController themeController = Get.find<ThemeController>();
 
     return CommonScaffold(
@@ -54,24 +55,35 @@ class TeamOverviewScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildBoldText('Welcome, Surbhi Soni', themeController, fontSize: 18),
+                _buildBoldText(
+                  AppString.welcomeUserSub,
+                  themeController,
+                  fontSize: 18,
+                ),
                 const SizedBox(height: 4),
-                _buildMutedText('Admin · Thursday, December 17, 2026', themeController),
+                _buildMutedText(AppString.adminDateSub, themeController),
                 const SizedBox(height: 14),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _buildMutedText('Trial ends', themeController),
-                    _buildBoldText('Dec 30, 2027', themeController, fontSize: 14),
+                    _buildMutedText(AppString.trialEndsLabel, themeController),
+                    _buildBoldText(
+                      AppString.trialEndsVal,
+                      themeController,
+                      fontSize: 14,
+                    ),
                   ],
                 ),
                 const SizedBox(height: 10),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _buildMutedText('Upgrade plan', themeController),
+                    _buildMutedText(
+                      AppString.upgradePlanLabel,
+                      themeController,
+                    ),
                     const Text(
-                      'Upgrade now',
+                      AppString.upgradeNow,
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
@@ -86,7 +98,7 @@ class TeamOverviewScreen extends StatelessWidget {
 
           const SizedBox(height: 14),
 
-          // Filter Dropdown Bar (All teams ▾ | Dec 17, 2026 ▾)
+          // Filter Dropdown Bar
           _buildCard(
             themeController,
             child: Row(
@@ -94,16 +106,23 @@ class TeamOverviewScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    _buildBoldText('All teams', themeController, fontSize: 15),
+                    _buildBoldText(
+                      AppString.allTeamsDropdown,
+                      themeController,
+                      fontSize: 15,
+                    ),
                     const SizedBox(width: 4),
-                    const Icon(Icons.arrow_drop_down, size: 20),
+                    const Icon(AppIcon.arrowDropDown, size: 20),
                   ],
                 ),
                 Row(
                   children: [
-                    _buildMutedText('Dec 17, 2026', themeController),
+                    _buildMutedText(
+                      AppString.dec17DateDropdown,
+                      themeController,
+                    ),
                     const SizedBox(width: 4),
-                    const Icon(Icons.arrow_drop_down, size: 20),
+                    const Icon(AppIcon.arrowDropDown, size: 20),
                   ],
                 ),
               ],
@@ -116,11 +135,21 @@ class TeamOverviewScreen extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _buildGridMetricCard('Members', '24', 'Dec 2026', themeController),
+                child: _buildGridMetricCard(
+                  AppString.membersLabelHeader,
+                  '24',
+                  AppString.dec2026Month,
+                  themeController,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: _buildGridMetricCard('This month billing', '—', 'Dec 2026', themeController),
+                child: _buildGridMetricCard(
+                  AppString.thisMonthBilling,
+                  '—',
+                  AppString.dec2026Month,
+                  themeController,
+                ),
               ),
             ],
           ),
@@ -128,11 +157,21 @@ class TeamOverviewScreen extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _buildGridMetricCard('Next billing date', 'Dec 30', 'See billing', themeController),
+                child: _buildGridMetricCard(
+                  AppString.nextBillingDateLabel,
+                  AppString.nextBillingDateValue,
+                  AppString.seeBillingLink,
+                  themeController,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: _buildGridMetricCard('Last invoice paid', '—', 'No payment shown', themeController),
+                child: _buildGridMetricCard(
+                  AppString.lastInvoicePaid,
+                  '—',
+                  AppString.noPaymentShownText,
+                  themeController,
+                ),
               ),
             ],
           ),
@@ -140,11 +179,21 @@ class TeamOverviewScreen extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _buildGridMetricCard('Today', '19h 32m', '16 members · 13 projects', themeController),
+                child: _buildGridMetricCard(
+                  AppString.todayHeader,
+                  '19h 32m',
+                  AppString.todayLogSub,
+                  themeController,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: _buildGridMetricCard('Yesterday', '118h 01m', '18 members · 18 projects', themeController),
+                child: _buildGridMetricCard(
+                  AppString.yesterdayHeader,
+                  '118h 01m',
+                  AppString.yesterdayLogSub,
+                  themeController,
+                ),
               ),
             ],
           ),
@@ -152,11 +201,21 @@ class TeamOverviewScreen extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _buildGridMetricCard('This week', '404h 26m', '20 members · 27 projects', themeController),
+                child: _buildGridMetricCard(
+                  AppString.thisWeekHeader,
+                  '404h 26m',
+                  AppString.thisWeekLogSub,
+                  themeController,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: _buildGridMetricCard('Last week', '640h 36m', '19 members · 29 projects', themeController),
+                child: _buildGridMetricCard(
+                  AppString.lastWeekHeader,
+                  '640h 36m',
+                  AppString.lastWeekLogSub,
+                  themeController,
+                ),
               ),
             ],
           ),
@@ -169,9 +228,12 @@ class TeamOverviewScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildBoldText('Today\'s activity', themeController),
+                _buildBoldText(AppString.todaysActivityHeader, themeController),
                 const SizedBox(height: 4),
-                _buildMutedText('16 active members', themeController),
+                _buildMutedText(
+                  AppString.activeMembersCountSub,
+                  themeController,
+                ),
                 const SizedBox(height: 16),
                 Obx(() {
                   final items = controller.filteredActivities;
@@ -184,11 +246,23 @@ class TeamOverviewScreen extends StatelessWidget {
                 const SizedBox(height: 8),
                 const Divider(),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Total logged', '19h 32m', themeController),
+                _buildSummaryRow(
+                  AppString.totalLoggedLabel,
+                  '19h 32m',
+                  themeController,
+                ),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Billable', '16h 07m', themeController),
+                _buildSummaryRow(
+                  AppString.billableHoursLabel,
+                  '16h 07m',
+                  themeController,
+                ),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Amount', '₹1,415.93', themeController),
+                _buildSummaryRow(
+                  AppString.amountLabelText,
+                  '₹1,415.93',
+                  themeController,
+                ),
               ],
             ),
           ),
@@ -206,19 +280,30 @@ class TeamOverviewScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildBoldText('Non-productive apps', themeController),
+                _buildBoldText(
+                  AppString.teamOverviewNonProductiveAppsHeader,
+                  themeController,
+                ),
                 const SizedBox(height: 4),
-                _buildMutedText('Today', themeController),
+                _buildMutedText(AppString.todayHeader, themeController),
                 const SizedBox(height: 14),
-                _buildSummaryRow('Other apps', '0h 01m', themeController),
+                _buildSummaryRow(
+                  AppString.otherAppsLabel,
+                  '0h 01m',
+                  themeController,
+                ),
                 const SizedBox(height: 8),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(4),
-                  child: const LinearProgressIndicator(
+                  child: LinearProgressIndicator(
                     value: 1.0,
                     minHeight: 4,
-                    backgroundColor: Color(0xFFE2E8F0),
-                    valueColor: AlwaysStoppedAnimation<Color>(AppColor.errorRed),
+                    backgroundColor: AppColor.getSlatePreviewColor(
+                      themeController.isDarkMode.value,
+                    ),
+                    valueColor: const AlwaysStoppedAnimation<Color>(
+                      AppColor.errorRed,
+                    ),
                   ),
                 ),
               ],
@@ -233,19 +318,34 @@ class TeamOverviewScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildBoldText('Working day & time', themeController),
+                _buildBoldText(
+                  AppString.workingDayAndTimeHeader,
+                  themeController,
+                ),
                 const SizedBox(height: 4),
-                _buildMutedText('Mon  Tue  Wed  Thu  Fri', themeController),
+                _buildMutedText(AppString.workingDaysWeekList, themeController),
                 const SizedBox(height: 14),
-                _buildSummaryRow('Working hours', '10:00 – 18:30', themeController),
+                _buildSummaryRow(
+                  AppString.workingHoursHeader,
+                  AppString.workingHoursValue,
+                  themeController,
+                ),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Late', '2', themeController),
+                _buildSummaryRow(AppString.lateLabel, '2', themeController),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Left early', '0', themeController),
+                _buildSummaryRow(
+                  AppString.leftEarlyLabel,
+                  '0',
+                  themeController,
+                ),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Absent', '8', themeController),
+                _buildSummaryRow(AppString.absentLabel, '8', themeController),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Less tracking', '16', themeController),
+                _buildSummaryRow(
+                  AppString.lessTrackingLabel,
+                  '16',
+                  themeController,
+                ),
               ],
             ),
           ),
@@ -254,14 +354,34 @@ class TeamOverviewScreen extends StatelessWidget {
 
           // Top Performers Card
           TeamPerformersCard(
-            title: 'Top performers',
-            dateSubtitle: 'Today',
+            title: AppString.topPerformersHeader,
+            dateSubtitle: AppString.todayHeader,
             items: [
-              PerformerModel(name: 'Harsh Patel', percentage: '85.34%', progress: 0.8534),
-              PerformerModel(name: 'Mahesh Vadecha', percentage: '81.62%', progress: 0.8162),
-              PerformerModel(name: 'Tushar Kachariya', percentage: '69.69%', progress: 0.6969),
-              PerformerModel(name: 'Smit Khalasi', percentage: '68.15%', progress: 0.6815),
-              PerformerModel(name: 'Pratham Desai', percentage: '66.06%', progress: 0.6606),
+              PerformerModel(
+                name: 'Harsh Patel',
+                percentage: '85.34%',
+                progress: 0.8534,
+              ),
+              PerformerModel(
+                name: 'Mahesh Vadecha',
+                percentage: '81.62%',
+                progress: 0.8162,
+              ),
+              PerformerModel(
+                name: 'Tushar Kachariya',
+                percentage: '69.69%',
+                progress: 0.6969,
+              ),
+              PerformerModel(
+                name: 'Smit Khalasi',
+                percentage: '68.15%',
+                progress: 0.6815,
+              ),
+              PerformerModel(
+                name: 'Pratham Desai',
+                percentage: '66.06%',
+                progress: 0.6606,
+              ),
             ],
           ),
 
@@ -269,13 +389,33 @@ class TeamOverviewScreen extends StatelessWidget {
 
           // Least Performers Card
           TeamPerformersCard(
-            title: 'Least performers',
-            dateSubtitle: 'Today',
+            title: AppString.leastPerformersHeader,
+            dateSubtitle: AppString.todayHeader,
             items: [
-              PerformerModel(name: 'Namrata Rathod', percentage: '0.00%', progress: 0.0, isLeast: true),
-              PerformerModel(name: 'VedPrakash Pandey', percentage: '0.00%', progress: 0.0, isLeast: true),
-              PerformerModel(name: 'Shubham Hingne', percentage: '0.00%', progress: 0.0, isLeast: true),
-              PerformerModel(name: 'Pooja Jariwala', percentage: '14.18%', progress: 0.1418, isLeast: true),
+              PerformerModel(
+                name: 'Namrata Rathod',
+                percentage: '0.00%',
+                progress: 0.0,
+                isLeast: true,
+              ),
+              PerformerModel(
+                name: 'VedPrakash Pandey',
+                percentage: '0.00%',
+                progress: 0.0,
+                isLeast: true,
+              ),
+              PerformerModel(
+                name: 'Shubham Hingne',
+                percentage: '0.00%',
+                progress: 0.0,
+                isLeast: true,
+              ),
+              PerformerModel(
+                name: 'Pooja Jariwala',
+                percentage: '14.18%',
+                progress: 0.1418,
+                isLeast: true,
+              ),
             ],
           ),
 
@@ -287,52 +427,155 @@ class TeamOverviewScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildBoldText('Ongoing projects & tasks', themeController),
+                _buildBoldText(
+                  AppString.ongoingProjectsTasksHeader,
+                  themeController,
+                ),
                 const SizedBox(height: 4),
-                _buildMutedText('Projects  /  Tasks   ·   Today', themeController),
+                _buildMutedText(
+                  AppString.projectsTasksTodaySub,
+                  themeController,
+                ),
                 const SizedBox(height: 10),
-                _buildSummaryRow('Total / Active', '57 / 57', themeController),
+                _buildSummaryRow(
+                  AppString.totalActiveLabel,
+                  AppString.totalActiveVal,
+                  themeController,
+                ),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Open / On hold', '0 / 0', themeController),
+                _buildSummaryRow(
+                  AppString.openOnHoldLabel,
+                  AppString.openOnHoldVal,
+                  themeController,
+                ),
                 const SizedBox(height: 14),
-                _buildProjectProgressBar('TrueYou', '1h 23m', 0.80, themeController),
+                _buildProjectProgressBar(
+                  'TrueYou',
+                  '1h 23m',
+                  0.80,
+                  themeController,
+                ),
                 const SizedBox(height: 10),
-                _buildProjectProgressBar('Kwinashi', '1h 21m', 0.78, themeController),
+                _buildProjectProgressBar(
+                  'Kwinashi',
+                  '1h 21m',
+                  0.78,
+                  themeController,
+                ),
                 const SizedBox(height: 10),
-                _buildProjectProgressBar('USST', '1h 21m', 0.78, themeController),
+                _buildProjectProgressBar(
+                  'USST',
+                  '1h 21m',
+                  0.78,
+                  themeController,
+                ),
                 const SizedBox(height: 10),
-                _buildProjectProgressBar('Sales & Marketing', '1h 15m', 0.72, themeController),
+                _buildProjectProgressBar(
+                  'Sales & Marketing',
+                  '1h 15m',
+                  0.72,
+                  themeController,
+                ),
                 const SizedBox(height: 10),
-                _buildProjectProgressBar('HRMS', '1h 14m', 0.71, themeController),
+                _buildProjectProgressBar(
+                  'HRMS',
+                  '1h 14m',
+                  0.71,
+                  themeController,
+                ),
                 const SizedBox(height: 10),
-                _buildProjectProgressBar('Kavera', '1h 13m', 0.70, themeController),
+                _buildProjectProgressBar(
+                  'Kavera',
+                  '1h 13m',
+                  0.70,
+                  themeController,
+                ),
                 const SizedBox(height: 10),
-                _buildProjectProgressBar('Onebeat', '1h 13m', 0.70, themeController),
+                _buildProjectProgressBar(
+                  'Onebeat',
+                  '1h 13m',
+                  0.70,
+                  themeController,
+                ),
               ],
             ),
           ),
 
           const SizedBox(height: 14),
 
-          // Leave Requests Card
+          // Leave Requests Card (ONLY LEAVE SECTION ENHANCED TO SHOW WHY APPLIED)
           _buildCard(
             themeController,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildBoldText('Leave requests', themeController),
+                _buildBoldText(AppString.leaveRequestsHeader, themeController),
                 const SizedBox(height: 4),
-                _buildMutedText('5 pending', themeController),
+                _buildMutedText(AppString.fivePendingSub, themeController),
                 const SizedBox(height: 14),
-                _buildLeaveRequestItem('Bhomil Rathod', 'Dec 16', themeController),
-                const SizedBox(height: 12),
-                _buildLeaveRequestItem('Bhomil Rathod', 'Dec 15', themeController),
-                const SizedBox(height: 12),
-                _buildLeaveRequestItem('Fiyusha Jain', 'Dec 31 – Jan 5', themeController),
-                const SizedBox(height: 12),
-                _buildLeaveRequestItem('Mahesh Vadecha', 'Dec 18', themeController),
-                const SizedBox(height: 12),
-                _buildLeaveRequestItem('Pooja Jariwala', 'Dec 16', themeController),
+
+                _buildLeaveRequestItem(
+                  name: 'Bhomil Rathod',
+                  date: 'Dec 16, 2026',
+                  leaveType: 'Casual Leave',
+                  duration: 'Full day',
+                  reasonToApply: 'Family function & personal work at home.',
+                  onApprove: () => controller.onApproveLeave('Bhomil Rathod'),
+                  onReject: () => controller.onRejectLeave('Bhomil Rathod'),
+                  themeController: themeController,
+                ),
+
+                _buildItemDivider(themeController),
+
+                _buildLeaveRequestItem(
+                  name: 'Namrata Rathod',
+                  date: 'Dec 15, 2026',
+                  leaveType: 'Sick Leave',
+                  duration: 'Full day',
+                  reasonToApply: 'High fever and doctor recommendation.',
+                  onApprove: () => controller.onApproveLeave('Namrata Rathod'),
+                  onReject: () => controller.onRejectLeave('Namrata Rathod'),
+                  themeController: themeController,
+                ),
+
+                _buildItemDivider(themeController),
+
+                _buildLeaveRequestItem(
+                  name: 'Fiyusha Jain',
+                  date: 'Dec 31 – Jan 5, 2027',
+                  leaveType: 'Annual Leave',
+                  duration: '6 days',
+                  reasonToApply: 'New Year family trip out of station.',
+                  onApprove: () => controller.onApproveLeave('Fiyusha Jain'),
+                  onReject: () => controller.onRejectLeave('Fiyusha Jain'),
+                  themeController: themeController,
+                ),
+
+                _buildItemDivider(themeController),
+
+                _buildLeaveRequestItem(
+                  name: 'Mahesh Vadecha',
+                  date: 'Dec 18, 2026',
+                  leaveType: 'Casual Leave',
+                  duration: '2nd half',
+                  reasonToApply: 'Personal vehicle service & insurance work.',
+                  onApprove: () => controller.onApproveLeave('Mahesh Vadecha'),
+                  onReject: () => controller.onRejectLeave('Mahesh Vadecha'),
+                  themeController: themeController,
+                ),
+
+                _buildItemDivider(themeController),
+
+                _buildLeaveRequestItem(
+                  name: 'Pooja Jariwala',
+                  date: 'Dec 16, 2026',
+                  leaveType: 'Other',
+                  duration: 'Full day',
+                  reasonToApply: 'Attending sibling graduation ceremony.',
+                  onApprove: () => controller.onApproveLeave('Pooja Jariwala'),
+                  onReject: () => controller.onRejectLeave('Pooja Jariwala'),
+                  themeController: themeController,
+                ),
               ],
             ),
           ),
@@ -345,17 +588,33 @@ class TeamOverviewScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildBoldText('Comparison', themeController),
+                _buildBoldText(AppString.comparisonHeader, themeController),
                 const SizedBox(height: 4),
-                _buildMutedText('Today vs yesterday', themeController),
+                _buildMutedText(AppString.todayVsYesterdaySub, themeController),
                 const SizedBox(height: 14),
-                _buildSummaryRow('Active members', '16 / 18', themeController),
+                _buildSummaryRow(
+                  AppString.activeMembersLabel,
+                  '16 / 18',
+                  themeController,
+                ),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Active projects', '13 / 17', themeController),
+                _buildSummaryRow(
+                  AppString.activeProjectsLabel,
+                  '13 / 17',
+                  themeController,
+                ),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Billable hours', '16h 07m / 100h 23m', themeController),
+                _buildSummaryRow(
+                  AppString.billableHoursLabel,
+                  '16h 07m / 100h 23m',
+                  themeController,
+                ),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Amount', '₹1,415.93 / ₹7,527.52', themeController),
+                _buildSummaryRow(
+                  AppString.amountLabelText,
+                  '₹1,415.93 / ₹7,527.52',
+                  themeController,
+                ),
               ],
             ),
           ),
@@ -368,13 +627,21 @@ class TeamOverviewScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildBoldText('Time spent', themeController),
+                _buildBoldText(AppString.timeSpentHeader, themeController),
                 const SizedBox(height: 4),
-                _buildMutedText('Tasks / Apps', themeController),
+                _buildMutedText(AppString.tasksAppsSub, themeController),
                 const SizedBox(height: 14),
-                _buildSummaryRow('Review Google ads', '1h 14m', themeController),
+                _buildSummaryRow(
+                  'Review Google ads',
+                  '1h 14m',
+                  themeController,
+                ),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Jewellery validation', '1h 13m', themeController),
+                _buildSummaryRow(
+                  'Jewellery validation',
+                  '1h 13m',
+                  themeController,
+                ),
                 const SizedBox(height: 8),
                 _buildSummaryRow('Onebeat flow', '1h 12m', themeController),
               ],
@@ -389,15 +656,27 @@ class TeamOverviewScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildBoldText('Deadlines', themeController),
+                _buildBoldText(AppString.deadlinesHeader, themeController),
                 const SizedBox(height: 4),
-                _buildMutedText('Missed 733 · Approaching 27', themeController),
+                _buildMutedText(AppString.deadlinesSubText, themeController),
                 const SizedBox(height: 14),
-                _buildSummaryRow('Sales and Marketing', 'Jan 31, 2027', themeController),
+                _buildSummaryRow(
+                  'Sales and Marketing',
+                  'Jan 31, 2027',
+                  themeController,
+                ),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Veer Diamond', 'Oct 2, 2026', themeController),
+                _buildSummaryRow(
+                  'Veer Diamond',
+                  'Oct 2, 2026',
+                  themeController,
+                ),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Resolving VAPT issue', 'Oct 2, 2026', themeController),
+                _buildSummaryRow(
+                  'Resolving VAPT issue',
+                  'Oct 2, 2026',
+                  themeController,
+                ),
               ],
             ),
           ),
@@ -410,27 +689,39 @@ class TeamOverviewScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildBoldText('Tasks', themeController),
+                _buildBoldText(AppString.tasksTitle, themeController),
                 const SizedBox(height: 4),
-                _buildMutedText('All dates', themeController),
+                _buildMutedText(AppString.allTeamsDropdown, themeController),
                 const SizedBox(height: 10),
-                _buildBoldText('778 tasks in total', themeController, fontSize: 18),
+                _buildBoldText(
+                  AppString.tasksInTotalVal,
+                  themeController,
+                  fontSize: 18,
+                ),
                 const SizedBox(height: 8),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(4),
-                  child: const LinearProgressIndicator(
+                  child: LinearProgressIndicator(
                     value: 0.85,
                     minHeight: 5,
-                    backgroundColor: Color(0xFFE2E8F0),
-                    valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF10B981)),
+                    backgroundColor: AppColor.getSlatePreviewColor(
+                      themeController.isDarkMode.value,
+                    ),
+                    valueColor: const AlwaysStoppedAnimation<Color>(
+                      AppColor.successGreen,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 14),
-                _buildSummaryRow('Completed', '662', themeController),
+                _buildSummaryRow(
+                  AppString.completedStatus,
+                  '662',
+                  themeController,
+                ),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Active', '0', themeController),
+                _buildSummaryRow(AppString.active, '0', themeController),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Open', '30', themeController),
+                _buildSummaryRow(AppString.openStatus, '30', themeController),
               ],
             ),
           ),
@@ -443,9 +734,12 @@ class TeamOverviewScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildBoldText('Recent screenshots', themeController),
+                _buildBoldText(
+                  AppString.recentScreenshotsHeader,
+                  themeController,
+                ),
                 const SizedBox(height: 4),
-                _buildMutedText('Today · 11:20 AM', themeController),
+                _buildMutedText(AppString.today1120AmSub, themeController),
                 const SizedBox(height: 14),
                 SizedBox(
                   height: 380,
@@ -453,13 +747,29 @@ class TeamOverviewScreen extends StatelessWidget {
                     physics: const BouncingScrollPhysics(),
                     child: Column(
                       children: [
-                        _buildScreenshotPreviewItem('Namrata Rathod', 'HRMS', themeController),
+                        _buildScreenshotPreviewItem(
+                          'Namrata Rathod',
+                          'HRMS',
+                          themeController,
+                        ),
                         const SizedBox(height: 16),
-                        _buildScreenshotPreviewItem('Het Lodariya', 'TrueYou', themeController),
+                        _buildScreenshotPreviewItem(
+                          'Het Lodariya',
+                          'TrueYou',
+                          themeController,
+                        ),
                         const SizedBox(height: 16),
-                        _buildScreenshotPreviewItem('Tushar Kachariya', 'Kavera', themeController),
+                        _buildScreenshotPreviewItem(
+                          'Tushar Kachariya',
+                          'Kavera',
+                          themeController,
+                        ),
                         const SizedBox(height: 16),
-                        _buildScreenshotPreviewItem('Nilesh Paradva', 'Kwinashi', themeController),
+                        _buildScreenshotPreviewItem(
+                          'Nilesh Paradva',
+                          'Kwinashi',
+                          themeController,
+                        ),
                       ],
                     ),
                   ),
@@ -476,13 +786,21 @@ class TeamOverviewScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildBoldText('Support', themeController),
+                _buildBoldText(AppString.supportHeader, themeController),
                 const SizedBox(height: 4),
-                _buildMutedText('Available 24/7', themeController),
+                _buildMutedText(AppString.available247Sub, themeController),
                 const SizedBox(height: 12),
-                _buildSummaryRow('Open a ticket', 'Contact', themeController),
+                _buildSummaryRow(
+                  AppString.openATicketLabel,
+                  AppString.contactLabel,
+                  themeController,
+                ),
                 const SizedBox(height: 8),
-                _buildSummaryRow('Admin / Employee', '4 / 20', themeController),
+                _buildSummaryRow(
+                  AppString.adminEmployeeStats,
+                  AppString.adminEmployeeCountRatio,
+                  themeController,
+                ),
               ],
             ),
           ),
@@ -495,15 +813,27 @@ class TeamOverviewScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildBoldText('Desktop app', themeController),
+                _buildBoldText(AppString.desktopAppHeader, themeController),
                 const SizedBox(height: 4),
-                _buildMutedText('Latest version 3.0.4', themeController),
+                _buildMutedText(AppString.latestVersionSub, themeController),
                 const SizedBox(height: 12),
-                _buildDownloadRow('Windows', controller, themeController),
+                _buildDownloadRow(
+                  AppString.downloadForWindows,
+                  controller,
+                  themeController,
+                ),
                 const SizedBox(height: 8),
-                _buildDownloadRow('macOS (Intel)', controller, themeController),
+                _buildDownloadRow(
+                  AppString.downloadForMacIntel,
+                  controller,
+                  themeController,
+                ),
                 const SizedBox(height: 8),
-                _buildDownloadRow('macOS (Apple silicon)', controller, themeController),
+                _buildDownloadRow(
+                  AppString.downloadForMacSilicon,
+                  controller,
+                  themeController,
+                ),
               ],
             ),
           ),
@@ -542,7 +872,12 @@ class TeamOverviewScreen extends StatelessWidget {
     });
   }
 
-  Widget _buildGridMetricCard(String label, String value, String subtext, ThemeController themeController) {
+  Widget _buildGridMetricCard(
+    String label,
+    String value,
+    String subtext,
+    ThemeController themeController,
+  ) {
     return _buildCard(
       themeController,
       child: Column(
@@ -558,7 +893,12 @@ class TeamOverviewScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildProjectProgressBar(String name, String timeText, double value, ThemeController themeController) {
+  Widget _buildProjectProgressBar(
+    String name,
+    String timeText,
+    double value,
+    ThemeController themeController,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -575,56 +915,171 @@ class TeamOverviewScreen extends StatelessWidget {
           child: LinearProgressIndicator(
             value: value,
             minHeight: 5,
-            backgroundColor: const Color(0xFFE2E8F0),
-            valueColor: const AlwaysStoppedAnimation<Color>(AppColor.primaryButton),
+            backgroundColor: AppColor.getSlatePreviewColor(
+              themeController.isDarkMode.value,
+            ),
+            valueColor: const AlwaysStoppedAnimation<Color>(
+              AppColor.primaryButton,
+            ),
           ),
         ),
       ],
     );
   }
 
-  Widget _buildLeaveRequestItem(String name, String date, ThemeController themeController) {
+  Widget _buildLeaveRequestItem({
+    required String name,
+    required String date,
+    required String leaveType,
+    required String duration,
+    required String reasonToApply,
+    required VoidCallback onApprove,
+    required VoidCallback onReject,
+    required ThemeController themeController,
+  }) {
+    final bool isDark = themeController.isDarkMode.value;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Member Name & Date
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _buildBoldText(name, themeController, fontSize: 14),
+            Expanded(
+              child: _buildBoldText(name, themeController, fontSize: 14),
+            ),
+            const SizedBox(width: 8),
             _buildMutedText(date, themeController),
           ],
         ),
-        const SizedBox(height: 8),
+
+        const SizedBox(height: 4),
+
+        // Leave Type & Duration Badges Row
+        Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(
+                color: AppColor.getNavActiveBgColor(isDark),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                leaveType,
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: AppColor.primaryButton,
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                '· $duration',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.getSubtitleTextColor(isDark),
+                ),
+              ),
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 10),
+
+        // Reason Box (Why applied for leave)
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: AppColor.getInputFillColor(isDark),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: AppColor.getInputBorderColor(isDark).withValues(alpha: 0.5),
+              width: 1.0,
+            ),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Padding(
+                padding: EdgeInsets.only(top: 1.0),
+                child: Icon(
+                  AppIcon.infoOutline,
+                  size: 14,
+                  color: AppColor.primaryButton,
+                ),
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  'Reason: $reasonToApply',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.getTitleTextColor(isDark),
+                    height: 1.3,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        const SizedBox(height: 12),
+
+        // Approve & Reject Buttons Row
         Row(
           children: [
             Expanded(
               child: OutlinedButton(
-                onPressed: () {},
+                onPressed: onApprove,
                 style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  side: const BorderSide(color: Color(0xFFE2E8F0)),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                  backgroundColor: const Color(0xFFF1F5F9),
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  side: const BorderSide(color: Color(0xFF10B981)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  backgroundColor: isDark
+                      ? const Color(0xFF064E3B).withValues(alpha: 0.4)
+                      : const Color(0xFFECFDF5),
                 ),
                 child: const Text(
-                  'Approve',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF047857)),
+                  AppString.approveBtn,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF059669),
+                  ),
                 ),
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 10),
             Expanded(
               child: OutlinedButton(
-                onPressed: () {},
+                onPressed: onReject,
                 style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  side: const BorderSide(color: Color(0xFFE2E8F0)),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                  backgroundColor: const Color(0xFFF1F5F9),
-                ),
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  side: const BorderSide(color: Color(0xFFEF4444)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  backgroundColor: isDark
+                      ? const Color(0xFF7F1D1D).withValues(alpha: 0.4)
+                      : const Color(0xFFFEF2F2),
+                  ),
                 child: const Text(
-                  'Reject',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColor.errorRed),
+                  AppString.rejectBtn,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFFDC2626),
+                  ),
                 ),
               ),
             ),
@@ -634,7 +1089,22 @@ class TeamOverviewScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildScreenshotPreviewItem(String member, String project, ThemeController themeController) {
+  Widget _buildItemDivider(ThemeController themeController) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      child: Divider(
+        color: AppColor.getInputBorderColor(themeController.isDarkMode.value)
+            .withValues(alpha: 0.4),
+        height: 1,
+      ),
+    );
+  }
+
+  Widget _buildScreenshotPreviewItem(
+    String member,
+    String project,
+    ThemeController themeController,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -643,18 +1113,20 @@ class TeamOverviewScreen extends StatelessWidget {
           child: Container(
             width: double.infinity,
             decoration: BoxDecoration(
-              color: themeController.isDarkMode.value
-                  ? const Color(0xFF334155)
-                  : const Color(0xFFE2E8F0),
+              color: AppColor.getSlatePreviewColor(
+                themeController.isDarkMode.value,
+              ),
               borderRadius: BorderRadius.circular(14),
             ),
             alignment: Alignment.center,
             child: Text(
-              'Screenshot preview',
+              AppString.screenshotPreviewText,
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
-                color: AppColor.getSubtitleTextColor(themeController.isDarkMode.value),
+                color: AppColor.getSubtitleTextColor(
+                  themeController.isDarkMode.value,
+                ),
               ),
             ),
           ),
@@ -671,7 +1143,11 @@ class TeamOverviewScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildBoldText(String text, ThemeController themeController, {double fontSize = 17}) {
+  Widget _buildBoldText(
+    String text,
+    ThemeController themeController, {
+    double fontSize = 17,
+  }) {
     return Obx(
       () => Text(
         text,
@@ -691,13 +1167,19 @@ class TeamOverviewScreen extends StatelessWidget {
         style: TextStyle(
           fontSize: 13,
           fontWeight: FontWeight.w400,
-          color: AppColor.getSubtitleTextColor(themeController.isDarkMode.value),
+          color: AppColor.getSubtitleTextColor(
+            themeController.isDarkMode.value,
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildSummaryRow(String label, String value, ThemeController themeController) {
+  Widget _buildSummaryRow(
+    String label,
+    String value,
+    ThemeController themeController,
+  ) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -707,7 +1189,11 @@ class TeamOverviewScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDownloadRow(String label, TeamOverviewController controller, ThemeController themeController) {
+  Widget _buildDownloadRow(
+    String label,
+    TeamOverviewController controller,
+    ThemeController themeController,
+  ) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -715,7 +1201,7 @@ class TeamOverviewScreen extends StatelessWidget {
         GestureDetector(
           onTap: controller.onDownloadApp,
           child: const Text(
-            'Download',
+            AppString.downloadLink,
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,

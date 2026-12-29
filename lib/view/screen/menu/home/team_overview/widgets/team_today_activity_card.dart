@@ -56,11 +56,9 @@ class TeamTodayActivityCard extends StatelessWidget {
               child: LinearProgressIndicator(
                 value: item.progress,
                 minHeight: 5,
-                backgroundColor: isDark
-                    ? const Color(0xFF334155)
-                    : const Color(0xFFE2E8F0),
+                backgroundColor: AppColor.getSlatePreviewColor(isDark),
                 valueColor: const AlwaysStoppedAnimation<Color>(
-                  Color(0xFF10B981),
+                  AppColor.successGreen,
                 ),
               ),
             ),

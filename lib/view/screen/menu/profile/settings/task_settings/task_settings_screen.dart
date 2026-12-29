@@ -23,16 +23,16 @@ class TaskSettingsScreen extends StatelessWidget {
           // Top Header Bar
           const TaskSettingsHeader(),
 
-          const SizedBox(height: 20),
+          SizedBox(height: Get.height * 0.022),
 
           // Scrollable Task Statuses Card
           Expanded(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               child: Column(
-                children: const [
-                  TaskStatusesCard(),
-                  SizedBox(height: 20),
+                children: [
+                  const TaskStatusesCard(),
+                  SizedBox(height: Get.height * 0.022),
                 ],
               ),
             ),

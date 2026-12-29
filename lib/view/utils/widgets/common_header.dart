@@ -1,7 +1,9 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:worksentry/controller/ui/menu/home_controller.dart';
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
+import 'package:worksentry/routes/app_routes.dart';
 import 'package:worksentry/view/utils/app_color.dart';
 import 'package:worksentry/view/utils/app_icon.dart';
 
@@ -21,7 +23,7 @@ class CommonHeader extends StatelessWidget {
     this.onNotificationTap,
     this.onProfileTap,
     this.onBackTap,
-    this.notificationBadgeCount = '99+',
+    this.notificationBadgeCount = '5',
     this.profileInitials = 'SS',
     this.showThemeToggle = false,
     this.showBackButton = false,
@@ -76,7 +78,7 @@ class CommonHeader extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Theme Toggle Button (Only displayed when showThemeToggle = true)
+              // Theme Toggle Button
               if (showThemeToggle)
                 IconButton(
                   onPressed: themeController.toggleTheme,
@@ -92,7 +94,8 @@ class CommonHeader extends StatelessWidget {
                 clipBehavior: Clip.none,
                 children: [
                   IconButton(
-                    onPressed: onNotificationTap ?? () {},
+                    onPressed: onNotificationTap ??
+                        () => Get.toNamed(AppRoutes.notifications),
                     icon: Icon(
                       AppIcon.notifications,
                       color: AppColor.getTitleTextColor(isDark),
@@ -127,9 +130,16 @@ class CommonHeader extends StatelessWidget {
 
               const SizedBox(width: 4),
 
-              // Circle Profile Avatar
+              // Circle Profile Avatar (Redirects to Profile Tab menu)
               GestureDetector(
-                onTap: onProfileTap,
+                onTap: onProfileTap ??
+                    () {
+                      if (Get.isRegistered<HomeController>()) {
+                        Get.find<HomeController>().changeNavIndex(4);
+                      } else {
+                        Get.put(HomeController()).changeNavIndex(4);
+                      }
+                    },
                 child: Container(
                   width: 38,
                   height: 38,

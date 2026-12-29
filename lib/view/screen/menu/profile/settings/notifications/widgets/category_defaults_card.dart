@@ -6,6 +6,7 @@ import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/utils/app_color.dart';
 import 'package:worksentry/view/utils/app_icon.dart';
 import 'package:worksentry/view/utils/app_string.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 class CategoryDefaultsCard extends StatelessWidget {
   const CategoryDefaultsCard({super.key});
@@ -19,90 +20,55 @@ class CategoryDefaultsCard extends StatelessWidget {
     return Obx(() {
       final bool isDark = themeController.isDarkMode.value;
 
-      final List<Map<String, dynamic>> categories = [
+      final List<Map<String, dynamic>> categoryItems = [
         {
-          'icon': Icons.assignment_turned_in_outlined,
-          'title': AppString.tasksTitle,
-          'inAppVal': controller.tasksInApp.value,
-          'emailVal': controller.tasksEmail.value,
-          'onInAppChanged': (bool val) {
-            controller.tasksInApp.value = val;
-            controller.onCategoryToggle('Tasks', 'In-App', val);
-          },
-          'onEmailChanged': (bool val) {
-            controller.tasksEmail.value = val;
-            controller.onCategoryToggle('Tasks', 'Email', val);
-          },
+          'title': AppString.attendanceTitle,
+          'inApp': controller.attendanceInApp.value,
+          'email': controller.attendanceEmail.value,
+          'onInAppChanged': (bool v) => controller.attendanceInApp.value = v,
+          'onEmailChanged': (bool v) => controller.attendanceEmail.value = v,
         },
         {
-          'icon': Icons.calendar_month_outlined,
           'title': AppString.leaveRequestsLabel,
-          'inAppVal': controller.leaveRequestsInApp.value,
-          'emailVal': controller.leaveRequestsEmail.value,
-          'onInAppChanged': (bool val) {
-            controller.leaveRequestsInApp.value = val;
-            controller.onCategoryToggle('Leave requests', 'In-App', val);
-          },
-          'onEmailChanged': (bool val) {
-            controller.leaveRequestsEmail.value = val;
-            controller.onCategoryToggle('Leave requests', 'Email', val);
-          },
+          'inApp': controller.leaveRequestsInApp.value,
+          'email': controller.leaveRequestsEmail.value,
+          'onInAppChanged': (bool v) => controller.leaveRequestsInApp.value = v,
+          'onEmailChanged': (bool v) => controller.leaveRequestsEmail.value = v,
         },
         {
-          'icon': Icons.access_time_rounded,
           'title': AppString.manualTimeLabel,
-          'inAppVal': controller.manualTimeInApp.value,
-          'emailVal': controller.manualTimeEmail.value,
-          'onInAppChanged': (bool val) {
-            controller.manualTimeInApp.value = val;
-            controller.onCategoryToggle('Manual time', 'In-App', val);
-          },
-          'onEmailChanged': (bool val) {
-            controller.manualTimeEmail.value = val;
-            controller.onCategoryToggle('Manual time', 'Email', val);
-          },
+          'inApp': controller.manualTimeInApp.value,
+          'email': controller.manualTimeEmail.value,
+          'onInAppChanged': (bool v) => controller.manualTimeInApp.value = v,
+          'onEmailChanged': (bool v) => controller.manualTimeEmail.value = v,
         },
         {
-          'icon': Icons.timer_outlined,
           'title': AppString.idleTimeLabel,
-          'inAppVal': controller.idleTimeInApp.value,
-          'emailVal': controller.idleTimeEmail.value,
-          'onInAppChanged': (bool val) {
-            controller.idleTimeInApp.value = val;
-            controller.onCategoryToggle('Idle time', 'In-App', val);
-          },
-          'onEmailChanged': (bool val) {
-            controller.idleTimeEmail.value = val;
-            controller.onCategoryToggle('Idle time', 'Email', val);
-          },
+          'inApp': controller.idleTimeInApp.value,
+          'email': controller.idleTimeEmail.value,
+          'onInAppChanged': (bool v) => controller.idleTimeInApp.value = v,
+          'onEmailChanged': (bool v) => controller.idleTimeEmail.value = v,
         },
         {
-          'icon': Icons.event_note_outlined,
-          'title': AppString.timesheetsTitle,
-          'inAppVal': controller.timesheetsInApp.value,
-          'emailVal': controller.timesheetsEmail.value,
-          'onInAppChanged': (bool val) {
-            controller.timesheetsInApp.value = val;
-            controller.onCategoryToggle('Timesheets', 'In-App', val);
-          },
-          'onEmailChanged': (bool val) {
-            controller.timesheetsEmail.value = val;
-            controller.onCategoryToggle('Timesheets', 'Email', val);
-          },
+          'title': AppString.tasksTitle,
+          'inApp': controller.tasksInApp.value,
+          'email': controller.tasksEmail.value,
+          'onInAppChanged': (bool v) => controller.tasksInApp.value = v,
+          'onEmailChanged': (bool v) => controller.tasksEmail.value = v,
         },
         {
-          'icon': Icons.folder_open_outlined,
           'title': AppString.projectsTitle,
-          'inAppVal': controller.projectsInApp.value,
-          'emailVal': controller.projectsEmail.value,
-          'onInAppChanged': (bool val) {
-            controller.projectsInApp.value = val;
-            controller.onCategoryToggle('Projects', 'In-App', val);
-          },
-          'onEmailChanged': (bool val) {
-            controller.projectsEmail.value = val;
-            controller.onCategoryToggle('Projects', 'Email', val);
-          },
+          'inApp': controller.projectsInApp.value,
+          'email': controller.projectsEmail.value,
+          'onInAppChanged': (bool v) => controller.projectsInApp.value = v,
+          'onEmailChanged': (bool v) => controller.projectsEmail.value = v,
+        },
+        {
+          'title': AppString.screenshotsTitle,
+          'inApp': controller.screenshotsInApp.value,
+          'email': controller.screenshotsEmail.value,
+          'onInAppChanged': (bool v) => controller.screenshotsInApp.value = v,
+          'onEmailChanged': (bool v) => controller.screenshotsEmail.value = v,
         },
       ];
 
@@ -141,13 +107,13 @@ class CategoryDefaultsCard extends StatelessWidget {
             Text(
               AppString.categoryDefaultsSub,
               style: TextStyle(
-                fontSize: 13,
+                fontSize: 12.5,
                 fontWeight: FontWeight.w400,
                 color: AppColor.getSubtitleTextColor(isDark),
                 height: 1.35,
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 14),
 
             Divider(
               color: AppColor.getInputBorderColor(isDark).withValues(alpha: 0.4),
@@ -155,7 +121,7 @@ class CategoryDefaultsCard extends StatelessWidget {
             ),
             const SizedBox(height: 12),
 
-            // Column Header Row: Notification type | In-app | Email
+            // Table Header Row: Notification type | In-app | Email
             Row(
               children: [
                 Expanded(
@@ -197,12 +163,17 @@ class CategoryDefaultsCard extends StatelessWidget {
                 ),
               ],
             ),
+            const SizedBox(height: 8),
 
-            const SizedBox(height: 12),
+            Divider(
+              color: AppColor.getInputBorderColor(isDark).withValues(alpha: 0.4),
+              height: 1,
+            ),
+            const SizedBox(height: 10),
 
-            // Category Items List
+            // Category Rows
             Column(
-              children: categories.asMap().entries.map((entry) {
+              children: categoryItems.asMap().entries.map((entry) {
                 final int idx = entry.key;
                 final item = entry.value;
 
@@ -210,7 +181,7 @@ class CategoryDefaultsCard extends StatelessWidget {
                   children: [
                     if (idx > 0)
                       Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        padding: const EdgeInsets.symmetric(vertical: 8),
                         child: Divider(
                           color: AppColor.getInputBorderColor(isDark)
                               .withValues(alpha: 0.3),
@@ -218,10 +189,9 @@ class CategoryDefaultsCard extends StatelessWidget {
                         ),
                       ),
                     _buildCategoryRow(
-                      icon: item['icon'],
                       title: item['title'],
-                      inAppVal: item['inAppVal'],
-                      emailVal: item['emailVal'],
+                      inAppVal: item['inApp'],
+                      emailVal: item['email'],
                       onInAppChanged: item['onInAppChanged'],
                       onEmailChanged: item['onEmailChanged'],
                       isDark: isDark,
@@ -237,7 +207,6 @@ class CategoryDefaultsCard extends StatelessWidget {
   }
 
   Widget _buildCategoryRow({
-    required IconData icon,
     required String title,
     required bool inAppVal,
     required bool emailVal,
@@ -247,21 +216,6 @@ class CategoryDefaultsCard extends StatelessWidget {
   }) {
     return Row(
       children: [
-        Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(
-            color: AppColor.getNavActiveBgColor(isDark),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          alignment: Alignment.center,
-          child: Icon(
-            icon,
-            size: 18,
-            color: AppColor.primaryButton,
-          ),
-        ),
-        const SizedBox(width: 10),
         Expanded(
           child: Row(
             children: [
@@ -287,9 +241,8 @@ class CategoryDefaultsCard extends StatelessWidget {
         SizedBox(
           width: 55,
           child: Center(
-            child: Switch(
+            child: CommonSwitch(
               value: inAppVal,
-              activeColor: AppColor.primaryButton,
               onChanged: onInAppChanged,
             ),
           ),
@@ -298,9 +251,8 @@ class CategoryDefaultsCard extends StatelessWidget {
         SizedBox(
           width: 55,
           child: Center(
-            child: Switch(
+            child: CommonSwitch(
               value: emailVal,
-              activeColor: AppColor.primaryButton,
               onChanged: onEmailChanged,
             ),
           ),

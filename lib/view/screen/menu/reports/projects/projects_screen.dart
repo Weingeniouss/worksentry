@@ -31,7 +31,7 @@ class ProjectsScreen extends StatelessWidget {
           // Top Header Bar
           const ProjectsHeader(),
 
-          const SizedBox(height: 20),
+          SizedBox(height: Get.height * 0.022),
 
           // Main Scrollable Content Section
           Expanded(child: _buildProjectsContent(themeController, controller)),
@@ -52,22 +52,22 @@ class ProjectsScreen extends StatelessWidget {
           // Active / Archived Segment Toggle Bar
           _buildActiveArchivedToggle(themeController, controller),
 
-          const SizedBox(height: 16),
+          SizedBox(height: Get.height * 0.018),
 
           // Search Field & Create Project Action Bar
           _buildSearchAndActionsBar(themeController, controller),
 
-          const SizedBox(height: 14),
+          SizedBox(height: Get.height * 0.016),
 
           // Filters & View Controls Bar (Status, Table/Board, Columns, Export)
           _buildFiltersAndControlsBar(themeController, controller),
 
-          const SizedBox(height: 18),
+          SizedBox(height: Get.height * 0.02),
 
           // 5 Metric Summary Cards Bar
           const ProjectsMetricSummaryCard(),
 
-          const SizedBox(height: 24),
+          SizedBox(height: Get.height * 0.025),
 
           // Section Title: Ongoing projects · Today
           Obx(() {
@@ -75,14 +75,14 @@ class ProjectsScreen extends StatelessWidget {
             return Text(
               AppString.ongoingProjectsToday,
               style: TextStyle(
-                fontSize: 18,
+                fontSize: Get.width * 0.045,
                 fontWeight: FontWeight.w700,
                 color: AppColor.getTitleTextColor(isDark),
               ),
             );
           }),
 
-          const SizedBox(height: 14),
+          SizedBox(height: Get.height * 0.016),
 
           // Filtered Project Cards List
           Obx(() {
@@ -100,7 +100,7 @@ class ProjectsScreen extends StatelessWidget {
             );
           }),
 
-          const SizedBox(height: 16),
+          SizedBox(height: Get.height * 0.018),
         ],
       ),
     );
@@ -119,70 +119,86 @@ class ProjectsScreen extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColor.getSegmentTrackColor(isDark),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: AppColor.getInputBorderColor(isDark),
-            width: 1.0,
-          ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            GestureDetector(
+            _buildTabSegment(
+              title: AppString.activeTabLabel,
+              countStr: '56',
+              isSelected: selectedTab == 0,
               onTap: () => controller.selectTab(0),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: selectedTab == 0
-                      ? AppColor.primaryButton
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(9),
-                ),
-                child: Text(
-                  AppString.activeTabLabel,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: selectedTab == 0
-                        ? AppColor.white
-                        : AppColor.getSubtitleTextColor(isDark),
-                  ),
-                ),
-              ),
+              isDark: isDark,
             ),
-            GestureDetector(
+            _buildTabSegment(
+              title: AppString.archivedTabLabel,
+              countStr: '0',
+              isSelected: selectedTab == 1,
               onTap: () => controller.selectTab(1),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: selectedTab == 1
-                      ? AppColor.primaryButton
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(9),
-                ),
-                child: Text(
-                  AppString.archivedTabLabel,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: selectedTab == 1
-                        ? AppColor.white
-                        : AppColor.getSubtitleTextColor(isDark),
-                  ),
-                ),
-              ),
+              isDark: isDark,
             ),
           ],
         ),
       );
     });
+  }
+
+  Widget _buildTabSegment({
+    required String title,
+    required String countStr,
+    required bool isSelected,
+    required VoidCallback onTap,
+    required bool isDark,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? (isDark ? AppColor.primaryButton : AppColor.getNavActiveBgColor(isDark))
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(9),
+        ),
+        child: Row(
+          children: [
+            Text(
+              title,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                color: isSelected
+                    ? (isDark ? AppColor.white : AppColor.primaryButton)
+                    : AppColor.getSubtitleTextColor(isDark),
+              ),
+            ),
+            const SizedBox(width: 6),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              decoration: BoxDecoration(
+                color: isSelected
+                    ? (isDark
+                        ? Colors.white.withValues(alpha: 0.2)
+                        : AppColor.primaryButton.withValues(alpha: 0.15))
+                    : AppColor.getInputBorderColor(isDark).withValues(alpha: 0.4),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                countStr,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: isSelected
+                      ? (isDark ? AppColor.white : AppColor.primaryButton)
+                      : AppColor.getSubtitleTextColor(isDark),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _buildSearchAndActionsBar(
@@ -198,54 +214,43 @@ class ProjectsScreen extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 color: AppColor.getInputFillColor(isDark),
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(12),
                 border: Border.all(
                   color: AppColor.getInputBorderColor(isDark),
                   width: 1.0,
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: isDark
-                        ? Colors.black.withValues(alpha: 0.2)
-                        : Colors.black.withValues(alpha: 0.02),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
               ),
               child: TextField(
                 controller: controller.searchController,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 13,
                   color: AppColor.getTitleTextColor(isDark),
                 ),
                 decoration: InputDecoration(
                   hintText: AppString.searchNameOrProjectIdHint,
                   hintStyle: TextStyle(
-                    fontSize: 13,
+                    fontSize: 12,
                     color: AppColor.getInputHintColor(isDark),
                   ),
                   prefixIcon: Icon(
                     AppIcon.search,
                     color: AppColor.getInputHintColor(isDark),
-                    size: 20,
+                    size: 18,
                   ),
                   border: InputBorder.none,
                   contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 12,
+                    horizontal: 10,
+                    vertical: 10,
                   ),
                 ),
               ),
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 10),
           CommonButton(
             text: AppString.createProjectBtnText,
             onPressed: controller.onNewProject,
-            width: 130,
             height: 42,
-            fontSize: 12,
             borderRadius: 10,
           ),
         ],
@@ -259,16 +264,14 @@ class ProjectsScreen extends StatelessWidget {
   ) {
     return Obx(() {
       final bool isDark = themeController.isDarkMode.value;
-      final int selectedViewMode = controller.selectedViewMode.value;
 
       return SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
         child: Row(
           children: [
-            // Status Dropdown
             SizedBox(
-              width: 140,
+              width: 135,
               child: CommonDropdownField(
                 label: '',
                 valueText: controller.selectedStatus.value,
@@ -277,105 +280,28 @@ class ProjectsScreen extends StatelessWidget {
                 onItemSelected: controller.selectStatus,
               ),
             ),
-
             const SizedBox(width: 8),
 
-            // Table / Board View Mode Toggle
+            // Table / Board Toggle
             Container(
-              padding: const EdgeInsets.all(3),
+              padding: const EdgeInsets.all(2),
               decoration: BoxDecoration(
                 color: AppColor.getSegmentTrackColor(isDark),
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  color: AppColor.getInputBorderColor(isDark),
-                  width: 1.0,
-                ),
               ),
               child: Row(
                 children: [
-                  GestureDetector(
+                  _buildIconToggle(
+                    icon: AppIcon.tableRows,
+                    isSelected: controller.selectedViewMode.value == 0,
                     onTap: () => controller.selectViewMode(0),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: selectedViewMode == 0
-                            ? AppColor.getCardColor(isDark)
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(7),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            AppIcon.tableRows,
-                            size: 14,
-                            color: selectedViewMode == 0
-                                ? AppColor.primaryButton
-                                : AppColor.getSubtitleTextColor(isDark),
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            AppString.tableMode,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: selectedViewMode == 0
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                              color: selectedViewMode == 0
-                                  ? (isDark
-                                        ? AppColor.white
-                                        : AppColor.primaryButton)
-                                  : AppColor.getSubtitleTextColor(isDark),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    isDark: isDark,
                   ),
-                  GestureDetector(
+                  _buildIconToggle(
+                    icon: AppIcon.viewColumn,
+                    isSelected: controller.selectedViewMode.value == 1,
                     onTap: () => controller.selectViewMode(1),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: selectedViewMode == 1
-                            ? AppColor.getCardColor(isDark)
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(7),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            AppIcon.viewWeek,
-                            size: 14,
-                            color: selectedViewMode == 1
-                                ? AppColor.primaryButton
-                                : AppColor.getSubtitleTextColor(isDark),
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            AppString.boardMode,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: selectedViewMode == 1
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                              color: selectedViewMode == 1
-                                  ? (isDark
-                                        ? AppColor.white
-                                        : AppColor.primaryButton)
-                                  : AppColor.getSubtitleTextColor(isDark),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    isDark: isDark,
                   ),
                 ],
               ),
@@ -387,54 +313,52 @@ class ProjectsScreen extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: controller.onColumnsTap,
               icon: Icon(
-                AppIcon.viewColumn,
-                size: 16,
+                AppIcon.layers,
+                size: 15,
                 color: AppColor.getTitleTextColor(isDark),
               ),
               label: Text(
                 AppString.columnsBtnText,
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: AppColor.getTitleTextColor(isDark),
                 ),
               ),
               style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 12,
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                side: BorderSide(
+                  color: AppColor.getInputBorderColor(isDark),
                 ),
-                side: BorderSide(color: AppColor.getInputBorderColor(isDark)),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
             ),
 
-            const SizedBox(width: 6),
+            const SizedBox(width: 8),
 
             // Export Button
             OutlinedButton.icon(
               onPressed: controller.onExport,
               icon: Icon(
                 AppIcon.fileDownload,
-                size: 16,
+                size: 15,
                 color: AppColor.getTitleTextColor(isDark),
               ),
               label: Text(
                 AppString.exportBtnText,
                 style: TextStyle(
-                  fontSize: 13,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: AppColor.getTitleTextColor(isDark),
                 ),
               ),
               style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 12,
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                side: BorderSide(
+                  color: AppColor.getInputBorderColor(isDark),
                 ),
-                side: BorderSide(color: AppColor.getInputBorderColor(isDark)),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -444,5 +368,32 @@ class ProjectsScreen extends StatelessWidget {
         ),
       );
     });
+  }
+
+  Widget _buildIconToggle({
+    required IconData icon,
+    required bool isSelected,
+    required VoidCallback onTap,
+    required bool isDark,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(7),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? (isDark ? AppColor.primaryButton : AppColor.getNavActiveBgColor(isDark))
+              : Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Icon(
+          icon,
+          size: 16,
+          color: isSelected
+              ? (isDark ? AppColor.white : AppColor.primaryButton)
+              : AppColor.getSubtitleTextColor(isDark),
+        ),
+      ),
+    );
   }
 }

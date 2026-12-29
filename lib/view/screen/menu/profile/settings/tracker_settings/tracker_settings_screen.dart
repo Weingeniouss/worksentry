@@ -24,23 +24,23 @@ class TrackerSettingsScreen extends StatelessWidget {
           // Top Header Bar
           const TrackerSettingsHeader(),
 
-          const SizedBox(height: 20),
+          SizedBox(height: Get.height * 0.022),
 
           // Scrollable Settings Cards
           Expanded(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               child: Column(
-                children: const [
+                children: [
                   // Card 1: Desktop App Card
-                  DesktopAppCard(),
+                  const DesktopAppCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Card 2: Pop-up Alerts Card
-                  PopupAlertsCard(),
+                  const PopupAlertsCard(),
 
-                  SizedBox(height: 20),
+                  SizedBox(height: Get.height * 0.022),
                 ],
               ),
             ),

@@ -26,33 +26,33 @@ class TimesheetsSettingsScreen extends StatelessWidget {
           // Top Header Bar
           const TimesheetsSettingsHeader(),
 
-          const SizedBox(height: 20),
+          SizedBox(height: Get.height * 0.022),
 
           // Scrollable Settings Cards
           Expanded(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               child: Column(
-                children: const [
+                children: [
                   // Card 1: Weekly Approval Card
-                  WeeklyApprovalCard(),
+                  const WeeklyApprovalCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Card 2: Timesheets Rules Card
-                  TimesheetsRulesCard(),
+                  const TimesheetsRulesCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Card 3: Timesheets Reminders Card
-                  TimesheetsRemindersCard(),
+                  const TimesheetsRemindersCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Card 4: Workload Limits Card
-                  WorkloadLimitsCard(),
+                  const WorkloadLimitsCard(),
 
-                  SizedBox(height: 20),
+                  SizedBox(height: Get.height * 0.022),
                 ],
               ),
             ),

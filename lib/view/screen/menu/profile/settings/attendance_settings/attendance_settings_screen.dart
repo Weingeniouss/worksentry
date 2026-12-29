@@ -26,33 +26,33 @@ class AttendanceSettingsScreen extends StatelessWidget {
           // Top Header Bar
           const AttendanceSettingsHeader(),
 
-          const SizedBox(height: 20),
+          SizedBox(height: Get.height * 0.022),
 
           // Scrollable Settings Cards Content
           Expanded(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               child: Column(
-                children: const [
+                children: [
                   // Card 1: Schedule Settings Card
-                  ScheduleSettingsCard(),
+                  const ScheduleSettingsCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Card 2: Overtime Settings Card
-                  OvertimeSettingsCard(),
+                  const OvertimeSettingsCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Card 3: Sandwich Rule (Absences) Card
-                  AbsencesSandwichCard(),
+                  const AbsencesSandwichCard(),
 
-                  SizedBox(height: 16),
+                  SizedBox(height: Get.height * 0.018),
 
                   // Card 4: Work on Days Off Card
-                  WorkOnDaysOffCard(),
+                  const WorkOnDaysOffCard(),
 
-                  SizedBox(height: 20),
+                  SizedBox(height: Get.height * 0.022),
                 ],
               ),
             ),

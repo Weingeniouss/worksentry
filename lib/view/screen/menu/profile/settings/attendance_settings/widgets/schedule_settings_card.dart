@@ -5,6 +5,7 @@ import 'package:worksentry/controller/ui/profile/attendance_settings/attendance_
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/view/utils/app_color.dart';
 import 'package:worksentry/view/utils/app_string.dart';
+import 'package:worksentry/view/utils/widgets/common_switch.dart';
 
 class ScheduleSettingsCard extends StatelessWidget {
   const ScheduleSettingsCard({super.key});
@@ -410,9 +411,8 @@ class ScheduleSettingsCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                Switch(
+                CommonSwitch(
                   value: controller.noTrackingOutsideWorkingHours.value,
-                  activeColor: AppColor.primaryButton,
                   onChanged: (val) =>
                       controller.noTrackingOutsideWorkingHours.value = val,
                 ),
@@ -445,7 +445,7 @@ class ScheduleSettingsCard extends StatelessWidget {
         children: [
           GestureDetector(
             onTap: onDecrement,
-            child: Icon(
+            child: const Icon(
               Icons.remove_rounded,
               size: 16,
               color: AppColor.primaryButton,
@@ -461,7 +461,7 @@ class ScheduleSettingsCard extends StatelessWidget {
           ),
           GestureDetector(
             onTap: onIncrement,
-            child: Icon(
+            child: const Icon(
               Icons.add_rounded,
               size: 16,
               color: AppColor.primaryButton,
