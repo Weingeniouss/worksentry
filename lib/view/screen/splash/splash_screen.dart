@@ -40,25 +40,25 @@ Widget mainCenterScreen(SplashController controller) {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Spacer(flex: 3),
+          const Spacer(),
 
           // Responsive WorkSentry Logo
-          WorkSentryLogo(size: Get.width * 0.28),
+          WorkSentryLogo(size: Get.width * 0.30),
 
-          SizedBox(height: Get.height * 0.03),
+          SizedBox(height: Get.height * 0.025),
 
           // App Name Title (Responsive font size)
           Text(
             AppString.appName,
             style: TextStyle(
               fontSize: Get.width * 0.08,
-              fontWeight: FontWeight.w700,
+              fontWeight: FontWeight.w800,
               color: AppColor.titleText,
               letterSpacing: -0.5,
             ),
           ),
 
-          SizedBox(height: Get.height * 0.01),
+          SizedBox(height: Get.height * 0.008),
 
           // App Subtitle / Tagline (Responsive font size)
           Text(
@@ -71,7 +71,7 @@ Widget mainCenterScreen(SplashController controller) {
             ),
           ),
 
-          SizedBox(height: Get.height * 0.06),
+          SizedBox(height: Get.height * 0.04),
 
           // Animated Progress Bar (Responsive width & height)
           Obx(
@@ -82,7 +82,7 @@ Widget mainCenterScreen(SplashController controller) {
             ),
           ),
 
-          const Spacer(flex: 4),
+          const Spacer(),
         ],
       ),
     ),

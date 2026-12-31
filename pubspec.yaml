@@ -30,7 +30,6 @@ flutter_launcher_icons:
   remove_alpha_ios: true
   adaptive_icon_background: "#FFFFFF"
   adaptive_icon_foreground: "asset/icon/logo/logo.png"
-  adaptive_icon_inset: 16
 
 flutter:
   uses-material-design: true

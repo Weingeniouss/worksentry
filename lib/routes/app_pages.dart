@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:worksentry/view/screen/credential/login_screen.dart';
 import 'package:worksentry/view/screen/credential/signup_screen.dart';
 import 'package:worksentry/view/screen/menu/home/leave/leave_screen.dart';
+import 'package:worksentry/view/screen/menu/home/leave/request_leave/request_leave_screen.dart';
 import 'package:worksentry/view/screen/menu/home/manual_time/add_manual_time/add_manual_time_screen.dart';
 import 'package:worksentry/view/screen/menu/home/manual_time/manual_time_screen.dart';
 import 'package:worksentry/view/screen/menu/home/team_overview/team_overview_screen.dart';
@@ -69,6 +70,10 @@ class AppPages {
       page: () => const AddManualTimeScreen(),
     ),
     GetPage(name: AppRoutes.leave, page: () => const LeaveScreen()),
+    GetPage(
+      name: AppRoutes.requestLeave,
+      page: () => const RequestLeaveScreen(),
+    ),
     GetPage(
       name: AppRoutes.productivityReport,
       page: () => const ProductivityReportScreen(),

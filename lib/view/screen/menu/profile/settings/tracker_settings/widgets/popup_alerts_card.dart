@@ -92,9 +92,11 @@ class PopupAlertsCard extends StatelessWidget {
                     ),
                   ),
                 ),
+                const SizedBox(width: 8),
                 Container(
                   width: 90,
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  height: 36,
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
                   decoration: BoxDecoration(
                     color: AppColor.getInputFillColor(isDark),
                     borderRadius: BorderRadius.circular(10),

@@ -250,8 +250,10 @@ class ProjectsScreen extends StatelessWidget {
           CommonButton(
             text: AppString.createProjectBtnText,
             onPressed: controller.onNewProject,
+            width: 145,
             height: 42,
             borderRadius: 10,
+            fontSize: 12.5,
           ),
         ],
       );

@@ -4,19 +4,32 @@ import 'package:get/get.dart';
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/model/home/leave_model.dart';
 import 'package:worksentry/view/utils/app_color.dart';
-import 'package:worksentry/view/utils/app_icon.dart';
 
 class PendingLeaveCard extends StatelessWidget {
   final PendingLeaveModel item;
+  final bool isSelected;
+  final ValueChanged<bool?>? onSelectChanged;
   final VoidCallback onApprove;
   final VoidCallback onReject;
+  final VoidCallback? onOptionsTap;
 
   const PendingLeaveCard({
     super.key,
     required this.item,
+    this.isSelected = false,
+    this.onSelectChanged,
     required this.onApprove,
     required this.onReject,
+    this.onOptionsTap,
   });
+
+  String _getInitials(String name) {
+    final parts = name.split(' ');
+    if (parts.length >= 2) {
+      return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
+    }
+    return name.isNotEmpty ? name[0].toUpperCase() : 'U';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,12 +37,14 @@ class PendingLeaveCard extends StatelessWidget {
 
     return Obx(() {
       final bool isDark = themeController.isDarkMode.value;
+      final String initials = _getInitials(item.memberName);
+      final bool isGreenAvatar = initials == 'PD';
 
       return Container(
-        padding: const EdgeInsets.all(18),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: AppColor.getCardColor(isDark),
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(18),
           border: Border.all(
             color: AppColor.getInputBorderColor(isDark),
             width: 1.0,
@@ -47,42 +62,108 @@ class PendingLeaveCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Top Member Name & Pending Status Pill
+            // Top Row: Checkbox + Avatar + Name & Pending Badge
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Expanded(
+                SizedBox(
+                  width: 22,
+                  height: 22,
+                  child: Checkbox(
+                    value: isSelected,
+                    activeColor: AppColor.primaryButton,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    side: BorderSide(
+                      color: AppColor.getInputBorderColor(isDark),
+                    ),
+                    onChanged: onSelectChanged,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: isGreenAvatar
+                        ? const Color(0xFFDCFCE7)
+                        : const Color(0xFFF1F5F9),
+                    shape: BoxShape.circle,
+                  ),
+                  alignment: Alignment.center,
                   child: Text(
-                    item.memberName,
+                    initials,
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 13,
                       fontWeight: FontWeight.w800,
-                      color: AppColor.getTitleTextColor(isDark),
+                      color: isGreenAvatar
+                          ? const Color(0xFF047857)
+                          : const Color(0xFF475569),
                     ),
                   ),
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColor.pendingBadgeBg,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: const Text(
-                    'Pending',
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w700,
-                      color: AppColor.amberText,
-                    ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        item.memberName,
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800,
+                          color: AppColor.getTitleTextColor(isDark),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFEF3C7),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Container(
+                                  width: 5,
+                                  height: 5,
+                                  decoration: const BoxDecoration(
+                                    color: Color(0xFFD97706),
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                                const SizedBox(width: 5),
+                                const Text(
+                                  'Pending',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                    color: Color(0xFFD97706),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
               ],
             ),
 
-            const SizedBox(height: 14),
+            const SizedBox(height: 12),
+            Divider(
+              color: AppColor.getInputBorderColor(isDark).withValues(alpha: 0.4),
+              height: 1,
+            ),
+            const SizedBox(height: 12),
 
             // Row 1: Leave type & Dates
             Row(
@@ -98,7 +179,7 @@ class PendingLeaveCard extends StatelessWidget {
               ],
             ),
 
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
 
             // Row 2: Days & Duration
             Row(
@@ -114,100 +195,111 @@ class PendingLeaveCard extends StatelessWidget {
               ],
             ),
 
-            const SizedBox(height: 14),
+            const SizedBox(height: 10),
 
-            // Why applied section (Reason for Leave Box)
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColor.getInputFillColor(isDark),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: AppColor.getInputBorderColor(isDark).withValues(alpha: 0.6),
-                  width: 1.0,
-                ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      const Icon(
-                        AppIcon.infoOutline,
-                        size: 15,
-                        color: AppColor.primaryButton,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        'Reason for leave (Why applied)',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: AppColor.getTitleTextColor(isDark),
-                        ),
-                      ),
-                    ],
+            // Row 3: Note Column
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: 55,
+                  child: Text(
+                    'Note',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      color: AppColor.getSubtitleTextColor(isDark),
+                    ),
                   ),
-                  const SizedBox(height: 6),
-                  Text(
+                ),
+                Expanded(
+                  child: Text(
                     item.reasonToApply,
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
                       color: AppColor.getTitleTextColor(isDark),
-                      height: 1.35,
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
 
-            const SizedBox(height: 16),
+            const SizedBox(height: 14),
+            Divider(
+              color: AppColor.getInputBorderColor(isDark).withValues(alpha: 0.4),
+              height: 1,
+            ),
+            const SizedBox(height: 12),
 
-            // Approve & Reject Action Buttons
+            // Actions Row: [✓ Approve] [✕ Reject] [...]
             Row(
               children: [
                 Expanded(
-                  child: OutlinedButton(
-                    onPressed: onReject,
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      side: const BorderSide(color: AppColor.errorRed),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
+                  flex: 4,
+                  child: TextButton.icon(
+                    onPressed: onApprove,
+                    icon: const Icon(Icons.check_rounded, size: 16),
+                    label: const Text(
+                      'Approve',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                    child: const Text(
-                      'Reject',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: AppColor.errorRed,
+                    style: TextButton.styleFrom(
+                      backgroundColor: const Color(0xFFDCFCE7),
+                      foregroundColor: const Color(0xFF047857),
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 8),
                 Expanded(
-                  child: ElevatedButton(
-                    onPressed: onApprove,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColor.primaryButton,
+                  flex: 4,
+                  child: TextButton.icon(
+                    onPressed: onReject,
+                    icon: const Icon(Icons.close_rounded, size: 16),
+                    label: const Text(
+                      'Reject',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    style: TextButton.styleFrom(
+                      backgroundColor: const Color(0xFFFEE2E2),
+                      foregroundColor: const Color(0xFFDC2626),
                       padding: const EdgeInsets.symmetric(vertical: 10),
-                      elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    child: const Text(
-                      'Approve',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: AppColor.white,
-                      ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Container(
+                  width: 40,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    color: AppColor.getInputFillColor(isDark),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: AppColor.getInputBorderColor(isDark),
+                      width: 1.0,
                     ),
+                  ),
+                  child: IconButton(
+                    onPressed: onOptionsTap,
+                    icon: Icon(
+                      Icons.more_horiz_rounded,
+                      size: 18,
+                      color: AppColor.getSubtitleTextColor(isDark),
+                    ),
+                    padding: EdgeInsets.zero,
                   ),
                 ),
               ],
@@ -225,17 +317,17 @@ class PendingLeaveCard extends StatelessWidget {
         Text(
           label,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: 11.5,
             fontWeight: FontWeight.w400,
-            color: AppColor.getSubtitleTextColor(isDark),
+            color: AppColor.getInputHintColor(isDark),
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 2),
         Text(
           value,
           style: TextStyle(
-            fontSize: 13.5,
-            fontWeight: FontWeight.w700,
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
             color: AppColor.getTitleTextColor(isDark),
           ),
         ),

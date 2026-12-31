@@ -1220,6 +1220,36 @@ class AppString {
   static const String noNotificationsSub =
       'When important events happen, they will show up here.';
 
+  // Leave & OT Screen Strings
+  static const String leaveAndOtTitle = 'Leave & OT';
+  static const String overtimeTab = 'Overtime';
+  static const String workedDaysOffTab = 'Worked days off';
+  static const String searchMemberTeamLeavePlaceholder =
+      'Search member, team, leave';
+  static const String allMembersHint = 'All members';
+  static const String allTeamsHint = 'All teams';
+  static const String selectDateRangeHintText = 'Select date range';
+  static const String selectAllRequestsPrefix = 'Select all · ';
+  static const String requestsCountSub = ' requests';
+  static const String rowsPerPageLabel = 'Rows per page:';
+
+  // Request Leave Form Strings
+  static const String requestLeaveTitle = 'Request leave';
+  static const String memberReq = 'Member *';
+  static const String chooseMemberHint = 'Choose a member';
+  static const String leaveTypeReq = 'Leave type *';
+  static const String chooseLeaveTypeHint = 'Choose a leave type';
+  static const String fullDayOption = 'Full day';
+  static const String firstHalfOption = '1st half';
+  static const String secondHalfOption = '2nd half';
+  static const String fromReq = 'From *';
+  static const String toReq = 'To *';
+  static const String noteReq = 'Note *';
+  static const String notePlaceholderHint =
+      'Why, and anything your manager should know';
+  static const String requestBtn = 'Request';
+  static const String oneDaySub = '1 day';
+
   // Bottom Navigation Labels
   static const String navHome = 'Home';
   static const String navAttendance = 'Attendance';

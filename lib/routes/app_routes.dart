@@ -10,6 +10,7 @@ abstract class AppRoutes {
   static const manualTime = '/manual_time';
   static const addManualTime = '/add_manual_time';
   static const leave = '/leave';
+  static const requestLeave = '/request_leave';
   static const productivityReport = '/productivity_report';
   static const trackedHours = '/tracked_hours';
   static const activityLevelReport = '/activity_level_report';

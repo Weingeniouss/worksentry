@@ -3,19 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:worksentry/controller/ui/menu/home/leave_controller.dart';
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
-import 'package:worksentry/view/utils/app_color.dart';
-import 'package:worksentry/view/utils/app_string.dart';
-import 'package:worksentry/view/utils/widgets/common_button.dart';
 import 'package:worksentry/view/utils/widgets/common_scaffold.dart';
 
 import 'widgets/approved_leave_card.dart';
 import 'widgets/empty_leave_card.dart';
-import 'widgets/leave_header.dart';
-import 'widgets/leave_pagination_card.dart';
-import 'widgets/leave_segment_toggle.dart';
+import 'widgets/leave_and_ot_header.dart';
+import 'widgets/leave_bottom_pagination_bar.dart';
+import 'widgets/leave_search_filter_card.dart';
+import 'widgets/leave_section_header.dart';
+import 'widgets/leave_select_all_bar.dart';
+import 'widgets/leave_status_segment_bar.dart';
+import 'widgets/leave_top_tab_bar.dart';
 import 'widgets/pending_leave_card.dart';
 import 'widgets/rejected_leave_card.dart';
-import 'widgets/search_with_download_bar.dart';
 import 'widgets/worked_day_off_card.dart';
 
 class LeaveScreen extends StatelessWidget {
@@ -32,19 +32,19 @@ class LeaveScreen extends StatelessWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Top App Bar Header
-          const LeaveHeader(),
+          // Top Header Bar: < WorkSentry  Leave & OT
+          const LeaveAndOtHeader(),
 
           SizedBox(height: Get.height * 0.022),
 
-          // Main Scrollable Content Body
-          Expanded(child: _buildLeaveContent(themeController, controller)),
+          // Scrollable Body Content
+          Expanded(child: _buildMainBody(themeController, controller)),
         ],
       ),
     );
   }
 
-  Widget _buildLeaveContent(
+  Widget _buildMainBody(
     ThemeController themeController,
     LeaveController controller,
   ) {
@@ -53,208 +53,176 @@ class LeaveScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Status Segment Toggle (Pending, Approved, Rejected)
-          const LeaveSegmentToggle(),
+          // Top Main Tabs Bar: Leave | Overtime | Worked days off
+          const LeaveTopTabBar(),
 
-          SizedBox(height: Get.height * 0.018),
+          SizedBox(height: Get.height * 0.02),
 
-          // Dynamic Body based on Selected Segment
+          // Dynamic Body Based On Top Nav Tab
           Obx(() {
-            final int selectedSegment = controller.selectedSegmentIndex.value;
+            final int topTab = controller.topTabNavIndex.value;
 
-            if (selectedSegment == 1) {
-              // --- APPROVED LEAVES VIEW ---
-              return _buildApprovedView(themeController, controller);
-            } else if (selectedSegment == 2) {
-              // --- REJECTED LEAVES VIEW ---
-              return _buildRejectedView(themeController, controller);
+            if (topTab == 1) {
+              // --- OVERTIME TAB VIEW ---
+              return _buildOvertimeView(themeController, controller);
+            } else if (topTab == 2) {
+              // --- WORKED DAYS OFF TAB VIEW ---
+              return _buildWorkedDaysOffView(themeController, controller);
             } else {
-              // --- PENDING LEAVES VIEW (DEFAULT) ---
-              return _buildPendingView(themeController, controller);
+              // --- LEAVE TAB VIEW (DEFAULT) ---
+              return _buildLeaveView(themeController, controller);
             }
           }),
 
-          SizedBox(height: Get.height * 0.018),
+          SizedBox(height: Get.height * 0.022),
         ],
       ),
     );
   }
 
-  Widget _buildPendingView(
+  Widget _buildLeaveView(
     ThemeController themeController,
     LeaveController controller,
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Search Field Container
-        _buildSearchBox(
-          hintText: AppString.searchMemberTeamLeaveHint,
-          themeController: themeController,
-          controller: controller,
-        ),
-
-        SizedBox(height: Get.height * 0.018),
-
-        // + Request Leave Primary Button
-        CommonButton(
-          text: AppString.requestLeaveBtn,
-          onPressed: controller.onRequestLeave,
-        ),
+        // Search & Filter Controls Card
+        const LeaveSearchFilterCard(),
 
         SizedBox(height: Get.height * 0.022),
 
-        // Pending Leave Requests Cards or Empty State Card
-        Obx(() {
-          final pendingLeaves = controller.filteredPendingLeaves;
+        // Section Header: Leave requests  [+ Request leave]
+        const LeaveSectionHeader(),
 
-          if (pendingLeaves.isEmpty) {
-            return const EmptyLeaveCard();
+        SizedBox(height: Get.height * 0.016),
+
+        // Sub-Status Segment Bar: Pending | Approved | Rejected
+        const LeaveStatusSegmentBar(),
+
+        SizedBox(height: Get.height * 0.018),
+
+        // Select All Bar: [ ] Select all · 2 requests
+        Obx(() {
+          if (controller.selectedSegmentIndex.value == 0 &&
+              controller.filteredPendingLeaves.isNotEmpty) {
+            return const Column(
+              children: [
+                LeaveSelectAllBar(),
+                SizedBox(height: 14),
+              ],
+            );
           }
-
-          return Column(
-            children: pendingLeaves.map<Widget>((item) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 14.0),
-                child: PendingLeaveCard(
-                  item: item,
-                  onApprove: () => controller.onApprovePendingLeave(item),
-                  onReject: () => controller.onRejectPendingLeave(item),
-                ),
-              );
-            }).toList(),
-          );
+          return const SizedBox.shrink();
         }),
 
-        SizedBox(height: Get.height * 0.03),
+        // Dynamic Leave Cards List
+        Obx(() {
+          final int segment = controller.selectedSegmentIndex.value;
 
-        // Worked Days Off Section Header
-        _buildWorkedDaysOffSection(themeController, controller),
+          if (segment == 1) {
+            // --- APPROVED LEAVES ---
+            final approved = controller.filteredApprovedLeaves;
+            if (approved.isEmpty) return const EmptyLeaveCard();
+
+            return Column(
+              children: approved.map<Widget>((item) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 14.0),
+                  child: ApprovedLeaveCard(item: item),
+                );
+              }).toList(),
+            );
+          } else if (segment == 2) {
+            // --- REJECTED LEAVES ---
+            final rejected = controller.filteredRejectedLeaves;
+            if (rejected.isEmpty) return const EmptyLeaveCard();
+
+            return Column(
+              children: rejected.map<Widget>((item) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 14.0),
+                  child: RejectedLeaveCard(item: item),
+                );
+              }).toList(),
+            );
+          } else {
+            // --- PENDING LEAVES (DEFAULT) ---
+            final pending = controller.filteredPendingLeaves;
+            if (pending.isEmpty) return const EmptyLeaveCard();
+
+            return Column(
+              children: pending.map<Widget>((item) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 14.0),
+                  child: PendingLeaveCard(
+                    item: item,
+                    isSelected: controller.selectedLeaveIds.contains(item.id),
+                    onSelectChanged: (val) => controller.toggleLeaveSelection(item.id),
+                    onApprove: () => controller.onApprovePendingLeave(item),
+                    onReject: () => controller.onRejectPendingLeave(item),
+                  ),
+                );
+              }).toList(),
+            );
+          }
+        }),
+
+        SizedBox(height: Get.height * 0.012),
+
+        // Bottom Pagination Bar: 1–2 of 2 | Rows per page: 25 ▾ | < 1/1 >
+        const LeaveBottomPaginationBar(),
       ],
     );
   }
 
-  Widget _buildApprovedView(
+  Widget _buildOvertimeView(
     ThemeController themeController,
     LeaveController controller,
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SearchWithDownloadBar(
-          hintText: AppString.searchMemberTeamLeaveHint,
-          searchController: controller.searchController,
-          onFilterTap: controller.onFilterTap,
-          onDownloadTap: controller.onDownloadTap,
-        ),
+        const LeaveSearchFilterCard(),
 
-        SizedBox(height: Get.height * 0.02),
+        SizedBox(height: Get.height * 0.022),
 
-        Obx(() {
-          final approved = controller.filteredApprovedLeaves;
-          return Column(
-            children: approved.map<Widget>((item) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 12.0),
-                child: ApprovedLeaveCard(item: item),
-              );
-            }).toList(),
-          );
-        }),
+        const LeaveSectionHeader(),
 
-        SizedBox(height: Get.height * 0.008),
+        SizedBox(height: Get.height * 0.016),
 
-        const LeavePaginationCard(),
+        const LeaveStatusSegmentBar(),
 
         SizedBox(height: Get.height * 0.018),
 
-        _buildWorkedDaysOffSection(themeController, controller),
+        const EmptyLeaveCard(),
+
+        SizedBox(height: Get.height * 0.012),
+
+        const LeaveBottomPaginationBar(),
       ],
     );
   }
 
-  Widget _buildRejectedView(
+  Widget _buildWorkedDaysOffView(
     ThemeController themeController,
     LeaveController controller,
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SearchWithDownloadBar(
-          hintText: AppString.searchMemberTeamLeaveHint,
-          searchController: controller.searchController,
-          onFilterTap: controller.onFilterTap,
-          onDownloadTap: controller.onDownloadTap,
-        ),
+        const LeaveSearchFilterCard(),
 
-        SizedBox(height: Get.height * 0.02),
-
-        Obx(() {
-          final rejected = controller.filteredRejectedLeaves;
-          return Column(
-            children: rejected.map<Widget>((item) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 12.0),
-                child: RejectedLeaveCard(item: item),
-              );
-            }).toList(),
-          );
-        }),
-
-        SizedBox(height: Get.height * 0.008),
-
-        const LeavePaginationCard(),
-
-        SizedBox(height: Get.height * 0.018),
-
-        _buildWorkedDaysOffSection(themeController, controller),
-      ],
-    );
-  }
-
-  Widget _buildWorkedDaysOffSection(
-    ThemeController themeController,
-    LeaveController controller,
-  ) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Obx(() {
-          final bool isDark = themeController.isDarkMode.value;
-
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                AppString.workedDaysOffHeader,
-                style: TextStyle(
-                  fontSize: Get.width * 0.045,
-                  fontWeight: FontWeight.w800,
-                  color: AppColor.getTitleTextColor(isDark),
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                AppString.workedDaysOffSub,
-                style: TextStyle(
-                  fontSize: Get.width * 0.033,
-                  fontWeight: FontWeight.w400,
-                  color: AppColor.getSubtitleTextColor(isDark),
-                  height: 1.35,
-                ),
-              ),
-            ],
-          );
-        }),
-
-        SizedBox(height: Get.height * 0.018),
+        SizedBox(height: Get.height * 0.022),
 
         Obx(() {
           final workedDaysOff = controller.filteredWorkedDaysOff;
+          if (workedDaysOff.isEmpty) return const EmptyLeaveCard();
+
           return Column(
             children: workedDaysOff.map<Widget>((item) {
               return Padding(
-                padding: const EdgeInsets.only(bottom: 12.0),
+                padding: const EdgeInsets.only(bottom: 14.0),
                 child: WorkedDayOffCard(
                   item: item,
                   onApprove: () => controller.onApproveRequest(item),
@@ -264,56 +232,11 @@ class LeaveScreen extends StatelessWidget {
             }).toList(),
           );
         }),
+
+        SizedBox(height: Get.height * 0.012),
+
+        const LeaveBottomPaginationBar(),
       ],
     );
-  }
-
-  Widget _buildSearchBox({
-    required String hintText,
-    required ThemeController themeController,
-    required LeaveController controller,
-  }) {
-    return Obx(() {
-      final bool isDark = themeController.isDarkMode.value;
-
-      return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-        decoration: BoxDecoration(
-          color: AppColor.getInputFillColor(isDark),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: AppColor.getInputBorderColor(isDark),
-            width: 1.0,
-          ),
-        ),
-        child: Row(
-          children: [
-            Icon(
-              Icons.search_rounded,
-              color: AppColor.getInputHintColor(isDark),
-              size: 20,
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: TextField(
-                onChanged: (val) => controller.searchQuery.value = val,
-                style: TextStyle(
-                  fontSize: 14,
-                  color: AppColor.getTitleTextColor(isDark),
-                ),
-                decoration: InputDecoration(
-                  hintText: hintText,
-                  hintStyle: TextStyle(
-                    fontSize: 13,
-                    color: AppColor.getInputHintColor(isDark),
-                  ),
-                  border: InputBorder.none,
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    });
   }
 }
