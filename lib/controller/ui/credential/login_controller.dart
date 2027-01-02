@@ -1,17 +1,25 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:worksentry/controller/api/credential/login_api_controller.dart';
+import 'package:worksentry/model/credential/login_response_model.dart';
 import 'package:worksentry/routes/app_routes.dart';
+import 'package:worksentry/view/utils/app_string.dart';
 import 'package:worksentry/view/utils/app_toast.dart';
 
 class LoginController extends GetxController {
   final TextEditingController emailController = TextEditingController(
-    text: 'surbhi@weingenious.com',
+    text: AppString.emailHintLogin,
   );
   final TextEditingController passwordController = TextEditingController();
 
   final RxBool isPasswordObscure = true.obs;
   final RxBool isRememberMeChecked = false.obs;
+
+  final LoginApiController _apiController = LoginApiController.instance;
+
+  RxBool get isLoading => _apiController.isApiLoading;
+  Rx<LoginResponseModel?> get currentUser => _apiController.currentUser;
 
   void togglePasswordVisibility() {
     isPasswordObscure.value = !isPasswordObscure.value;
@@ -23,26 +31,58 @@ class LoginController extends GetxController {
     }
   }
 
-  void signIn() {
+  /// Handles Sign In UI action and calls [LoginApiController]
+  Future<void> signIn() async {
     if (emailController.text.trim().isEmpty) {
       AppToast.showError(
-        title: 'Email Required',
-        description: 'Please enter your email address.',
+        title: AppString.emailRequiredTitle,
+        description: AppString.emailRequiredDesc,
       );
       return;
     }
 
     if (passwordController.text.isEmpty) {
       AppToast.showError(
-        title: 'Password Required',
-        description: 'Please enter your password.',
+        title: AppString.passwordRequiredTitle,
+        description: AppString.passwordRequiredDesc,
+      );
+      return;
+    }
+
+    final LoginResponseModel? result = await _apiController.loginUser(
+      email: emailController.text.trim(),
+      password: passwordController.text,
+      rememberMe: isRememberMeChecked.value,
+    );
+
+    if (result == null) {
+      AppToast.showError(
+        title: AppString.signInFailedTitle,
+        description: AppString.signInFailedDesc,
+      );
+      return;
+    }
+
+    if (result.error != null && result.error!.isNotEmpty) {
+      AppToast.showError(
+        title: AppString.loginErrorTitle,
+        description: result.error!,
+      );
+      return;
+    }
+
+    if (result.token == null || result.token!.isEmpty) {
+      AppToast.showError(
+        title: AppString.loginErrorTitle,
+        description: AppString.invalidLoginCredentials,
       );
       return;
     }
 
     AppToast.showSuccess(
-      title: 'Sign In Successful',
-      description: 'Welcome back to WorkSentry!',
+      title: AppString.signInSuccessTitle,
+      description:
+          '${AppString.welcomeBackPrefix}${result.name ?? AppString.defaultUser}!',
     );
 
     Get.offAllNamed(AppRoutes.mainMenu);
@@ -55,15 +95,16 @@ class LoginController extends GetxController {
   void forgotPassword() {
     if (emailController.text.trim().isEmpty) {
       AppToast.showError(
-        title: 'Email Required',
-        description: 'Please enter your email address to reset password.',
+        title: AppString.emailRequiredTitle,
+        description: AppString.emailRequiredResetDesc,
       );
       return;
     }
 
     AppToast.showInfo(
-      title: 'Reset Link Sent',
-      description: 'Password reset link sent to ${emailController.text}',
+      title: AppString.resetLinkSentTitle,
+      description:
+          '${AppString.resetLinkSentDescPrefix}${emailController.text.trim()}',
     );
   }
 

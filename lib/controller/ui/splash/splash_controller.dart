@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:worksentry/controller/api/credential/login_api_controller.dart';
+import 'package:worksentry/routes/app_routes.dart';
 
 class SplashController extends GetxController
     with GetSingleTickerProviderStateMixin {
@@ -14,6 +16,7 @@ class SplashController extends GetxController
   void onInit() {
     super.onInit();
     _configureSystemUI();
+    _checkSavedUser();
     _initAnimation();
   }
 
@@ -24,6 +27,10 @@ class SplashController extends GetxController
         statusBarIconBrightness: Brightness.dark,
       ),
     );
+  }
+
+  Future<void> _checkSavedUser() async {
+    await LoginApiController.instance.loadSavedUser();
   }
 
   void _initAnimation() {
@@ -48,9 +55,16 @@ class SplashController extends GetxController
   }
 
   void startSplashAnimation() {
-    animationController.forward().then((_) {
-      if (onSplashComplete != null) {
-        onSplashComplete!();
+    animationController.forward().then((_) async {
+      final bool isLoggedIn = await LoginApiController.instance.loadSavedUser();
+      if (isLoggedIn) {
+        Get.offAllNamed(AppRoutes.mainMenu);
+      } else {
+        if (onSplashComplete != null) {
+          onSplashComplete!();
+        } else {
+          Get.offAllNamed(AppRoutes.login);
+        }
       }
     });
   }

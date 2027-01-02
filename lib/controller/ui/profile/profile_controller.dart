@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:worksentry/controller/api/credential/login_api_controller.dart';
 import 'package:worksentry/controller/ui/theme/theme_controller.dart';
 import 'package:worksentry/model/profile/profile_option_model.dart';
 import 'package:worksentry/routes/app_routes.dart';
@@ -131,6 +132,16 @@ class ProfileController extends GetxController {
     AppToast.showInfo(
       title: option.title,
       description: 'Opening ${option.title} settings...',
+    );
+  }
+
+  /// Clears stored local session and redirects to Login screen
+  Future<void> logout() async {
+    await LoginApiController.instance.logout();
+    Get.offAllNamed(AppRoutes.login);
+    AppToast.showInfo(
+      title: 'Logged Out',
+      description: 'You have been logged out successfully.',
     );
   }
 

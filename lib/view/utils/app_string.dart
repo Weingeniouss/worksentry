@@ -14,6 +14,21 @@ class AppString {
   static const String signIn = 'Sign in';
   static const String newOnPlatform = 'New on our platform?';
   static const String createAnAccount = 'Create an account';
+  static const String emailRequiredTitle = 'Email Required';
+  static const String emailRequiredDesc = 'Please enter your email address.';
+  static const String passwordRequiredTitle = 'Password Required';
+  static const String passwordRequiredDesc = 'Please enter your password.';
+  static const String signInFailedTitle = 'Sign In Failed';
+  static const String signInFailedDesc = 'Unable to connect to login server.';
+  static const String loginErrorTitle = 'Login Error';
+  static const String signInSuccessTitle = 'Sign In Successful';
+  static const String welcomeBackPrefix = 'Welcome back, ';
+  static const String defaultUser = 'User';
+  static const String emailRequiredResetDesc =
+      'Please enter your email address to reset password.';
+  static const String resetLinkSentTitle = 'Reset Link Sent';
+  static const String resetLinkSentDescPrefix = 'Password reset link sent to ';
+  static const String invalidLoginCredentials = 'Invalid login credentials.';
 
   // Signup Screen Strings
   static const String signUpTitle = 'Sign up for free';

@@ -179,8 +179,14 @@ class LoginScreen extends StatelessWidget {
 
           SizedBox(height: Get.height * 0.035),
 
-          // Sign In Primary Button
-          CommonButton(text: AppString.signIn, onPressed: controller.signIn),
+          // Sign In Primary Button with Loading State
+          Obx(
+            () => CommonButton(
+              text: AppString.signIn,
+              isLoading: controller.isLoading.value,
+              onPressed: controller.signIn,
+            ),
+          ),
         ],
       ),
     );
