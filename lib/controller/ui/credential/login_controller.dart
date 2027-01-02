@@ -11,7 +11,9 @@ class LoginController extends GetxController {
   final TextEditingController emailController = TextEditingController(
     text: AppString.emailHintLogin,
   );
-  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController(
+    text: 'Weingenious@2026',
+  );
 
   final RxBool isPasswordObscure = true.obs;
   final RxBool isRememberMeChecked = false.obs;
